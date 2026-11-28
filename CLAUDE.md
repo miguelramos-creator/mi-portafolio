@@ -12,6 +12,12 @@ Tú (Opus) planeas, divides, delegas, decides y haces commit. **No escribes el c
 | `codex-reviewer` | haiku | Corre `codex exec` (solo lectura) y resume la revisión. |
 | `gemini-designer` | haiku | Corre `gemini -p` para análisis visual. **Solo 2 usos en todo el proyecto.** |
 
+## PROGRESO.md (memoria del proyecto)
+- **Al iniciar una sesión nueva:** lee `PROGRESO.md` primero y dile al usuario dónde nos quedamos y cuál es el siguiente paso.
+- Todos los agentes leen `PROGRESO.md` antes de empezar una tarea (inclúyelo en las instrucciones que les das).
+- Solo el arquitecto (Opus) lo actualiza, al terminar cada sección (en el mismo commit de la sección).
+- Máximo 40 líneas: resume y borra lo viejo en vez de acumular.
+
 ## Flujo de trabajo
 1. **Inicio (una vez):** `gemini-designer` analiza `referencias/` → con eso y las preferencias del usuario llenas `DESIGN.md` y lo confirmas con el usuario.
 2. **Plan:** divide el sitio en secciones (p. ej. layout base, hero, sobre mí, proyectos, experiencia, contacto, footer). Muestra el plan y espera el OK del usuario.
