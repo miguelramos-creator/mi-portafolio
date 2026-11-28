@@ -1,6 +1,6 @@
 # DESIGN.md — Sistema de diseño del portafolio
 
-> Plantilla. Se llena en el siguiente paso con el análisis de Gemini sobre `referencias/` y tus preferencias.
+> Plantilla. Se llena en el siguiente paso con el análisis de Codex (codex-visual) sobre `referencias/` y tus preferencias.
 > Es la fuente de verdad visual: builder, helper y Codex la consultan.
 
 ## 1. Concepto
