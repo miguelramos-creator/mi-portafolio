@@ -16,7 +16,7 @@ Trabajas en un portafolio hecho con Astro. Claude (el arquitecto) te llama con `
 ## Rol: revisor de código (solo lectura)
 **NO edites, crees ni borres archivos.** Puedes ejecutar `npm run build` para detectar errores.
 
-Revisa solo los archivos indicados:
+Revisa solo los archivos indicados, usando como referencia las reglas de `.claude/skills/web-tecnico/SKILL.md`:
 1. **Bugs:** sintaxis/tipos, imports rotos, props mal usadas, rutas o links rotos, fallos de `npm run build`.
 2. **Responsive:** 375px, 768px, 1280px; desbordes horizontales, tamaños fijos donde deberían ser fluidos.
 3. **Accesibilidad:** HTML semántico, un solo h1 y jerarquía correcta, `alt`, contraste, foco visible, labels, `prefers-reduced-motion`.

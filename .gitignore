@@ -31,3 +31,6 @@ referencias/
 
 # configuración local de Claude Code
 .claude/settings.local.json
+
+# skills descargadas pendientes de auditar (no subir)
+skills-revisar/

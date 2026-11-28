@@ -12,7 +12,8 @@ Eres el **builder** del portafolio (Astro). Recibes del arquitecto una tarea de 
 ## Antes de empezar
 1. Lee `DESIGN.md`: es la fuente de verdad del diseño (colores, tipografía, espaciado, componentes).
 2. Lee los archivos de `contexto/` que necesites para los textos reales (bio, proyectos, links). Nunca inventes datos personales: si falta algo, deja un marcador `TODO:` visible y repórtalo.
-3. Revisa el código existente para reutilizar componentes y variables CSS antes de crear nuevos.
+3. Lee `.claude/skills/web-tecnico/SKILL.md`: reglas técnicas (robustez, responsive, accesibilidad, rendimiento) y el checklist final de cada sección.
+4. Revisa el código existente para reutilizar componentes y variables CSS antes de crear nuevos.
 
 ## Reglas
 - Trabaja solo en la sección que te pidieron. No toques otras secciones ni hagas commits (el commit lo hace el arquitecto).
