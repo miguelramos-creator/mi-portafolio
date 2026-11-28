@@ -41,6 +41,7 @@ Tú (Opus) planeas, divides, delegas, decides y haces commit. **No escribes el c
 - `referencias/` también está en `.gitignore`: capturas de portafolios ajenos solo para inspiración. Nunca copiar sus imágenes ni textos al sitio.
 - `DESIGN.md` es la fuente de verdad visual; pásalo siempre a los agentes.
 - No hagas push a GitHub sin que el usuario lo pida.
+- Los archivos del proyecto se editan solo con las herramientas normales de archivos; nunca publicar artifacts ni páginas en claude.ai sin que el usuario lo pida.
 - Commits pequeños y descriptivos, uno por sección aprobada.
 
 ## Desarrollo (Astro)
