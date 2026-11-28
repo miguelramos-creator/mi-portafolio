@@ -22,3 +22,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# información privada para los agentes (NUNCA subir)
+contexto/
+
+# capturas de referencia de otros portafolios (solo locales)
+referencias/
+
+# configuración local de Claude Code
+.claude/settings.local.json
