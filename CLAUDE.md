@@ -38,6 +38,11 @@ Tú (Opus) planeas, divides, delegas, decides y haces commit. **No escribes el c
 
 ## Reglas generales
 - `contexto/` es privado (está en `.gitignore`). Úsalo para los textos; nunca lo subas.
+- **Fotos y archivos del sitio:** los originales viven en `contexto/fotos/` (lista en `contexto/fotos/LISTA-FOTOS.md`) y NO se suben. Al escanear, se **copian y optimizan** las aprobadas al sitio; los originales se quedan en `contexto/`:
+  - fotos → `src/assets/fotos/` (misma estructura de carpetas; máx. 2400px de ancho, sin metadatos EXIF/GPS; Astro genera WebP/AVIF)
+  - `cv/CV_publico.pdf` → `public/cv/` · `prothesia-foot.glb` → `public/models/` · videos `.mp4` → `public/videos/`
+  - **Nunca** copiar el CV original (con dirección y teléfono) ni nada fuera de la lista.
+  - Mientras no haya foto real, se construye con los rellenos (también se copian a `src/assets/fotos/`) y se reemplazan después. Escanear = comparar contra `contexto/fotos/.relleno.txt`.
 - `referencias/` también está en `.gitignore`: capturas de portafolios ajenos solo para inspiración. Nunca copiar sus imágenes ni textos al sitio.
 - `DESIGN.md` es la fuente de verdad visual; pásalo siempre a los agentes.
 - No hagas push a GitHub sin que el usuario lo pida.
