@@ -119,6 +119,12 @@ Escala (móvil → escritorio, con `clamp()`):
 ### Foto con descripción (Marco)
 - `<figure>` con imagen de radio 16px y `<figcaption>` debajo en `--color-muted`. Todas las fotos llevan descripción.
 
+### Visor 3D (CAD del Prothesia Foot)
+- El modelo va en formato **`.glb`** (glTF 2.0 binario, con compresión Draco, menos de 5 MB) y se muestra con el web component **`<model-viewer>`** de Google: el visitante puede girarlo, hacer zoom y verlo en pantalla completa.
+- Caja de proporción 4:3 con radio 16px, fondo `--color-surface` e iluminación neutra. Al cargar gira solo y despacio, pero se detiene en cuanto el usuario lo toca. Con `prefers-reduced-motion` no gira solo.
+- Mientras carga, o si no hay JS, se muestra una imagen fija (`poster`) del modelo con su `alt`. La librería se carga solo en esa página y cuando el visor entra en pantalla.
+- Indicación pequeña debajo: "Drag to rotate · Scroll to zoom" (desde los archivos de traducción).
+
 ### Contacto (Juxto)
 - Título enorme "Contact" en Bodoni Moda con un divisor debajo.
 - Dos columnas: tus datos a la izquierda y el formulario a la derecha.
@@ -163,7 +169,7 @@ Idiomas: **inglés principal** (`/`), español (`/es/`) y francés (`/fr/`), con
    - *Left brain* → research interests y skills apiladas (Juxto).
    - *Right brain* → gustos personales: "What I'm listening to" (portadas de álbumes en grid 2×2), libros, etc., con nombre y autor o año debajo (Carter about-2).
 3. **Projects**: intro centrada y proyectos de ingeniería organizados en tarjetas, en filas de 3 (Marco engineering), con los hovers de Juxto/Berlanga y el cursor "VIEW".
-   - **Página de cada proyecto** (Juxto atlas): título grande, texto que sale de detrás de las imágenes, **videos incrustados** (`<video>` propio o YouTube en modo lite) y al final **"Other projects"** con las mismas tarjetas y efectos.
+   - **Página de cada proyecto** (Juxto atlas): título grande, texto que sale de detrás de las imágenes, **videos incrustados** (`<video>` propio o YouTube en modo lite), **visor 3D** en Prothesia Foot, y al final **"Other projects"** con las mismas tarjetas y efectos.
 4. **Experience**: entradas de CV a dos columnas (Juxto), primero Experience y luego Education (Juxto education). Al final, botones "Download CV" (PDF) y "Contact", con vista previa del CV como imagen en la página (Marco resume).
 5. **Leadership**: carrusel de fotos con descripción (Marco + 3s). Debajo, tarjetas de cada organización.
    - **Página de cada organización** (estructura de Marco SHPE, con **tu propio contenido**): navegación entre organizaciones arriba, link de regreso, título grande serif, resumen y rol, foto principal con descripción, banda de métricas y galería de fotos, cada una con su descripción.
