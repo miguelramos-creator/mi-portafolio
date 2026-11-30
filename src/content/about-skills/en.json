@@ -1,0 +1,41 @@
+{
+  "intro": "The tools and methods I use to design, build and test devices.",
+  "items": [
+    {
+      "name": "Programming & analysis",
+      "summary": "Python, MATLAB and C++ for models and data.",
+      "detail": "Python (incl. parametric models in Blender), MATLAB, C++, IDL, ImageJ/Fiji, Mathcad, statistics, data acquisition",
+      "icon": "code"
+    },
+    {
+      "name": "CAD & design",
+      "summary": "Parts and drawings in SolidWorks and Blender.",
+      "detail": "SolidWorks, Autodesk, Blender, GD&T, engineering drawings",
+      "icon": "cad"
+    },
+    {
+      "name": "Fabrication",
+      "summary": "From printed electrodes to 3D-printed parts.",
+      "detail": "Printed electrodes (GNP, Ag/AgCl, MXene inks), cleanroom fabrication, PDMS casting, hydrogel synthesis, 3D printing (FDM, MJF/PA11), laser cutting",
+      "icon": "fabrication"
+    },
+    {
+      "name": "Instrumentation & testing",
+      "summary": "Signal acquisition, sensors and mechanical tests.",
+      "detail": "EMG and ultrasound Doppler acquisition, signal conditioning/filtering, piezoresistive and electrochemical sensors, Arduino, Raspberry Pi, LabVIEW, motion capture, tensile and stress–strain testing",
+      "icon": "instrumentation"
+    },
+    {
+      "name": "Lab practices",
+      "summary": "Safe, careful work at the bench and in the cleanroom.",
+      "detail": "Lab safety, cleanroom protocols, pipetting, soldering",
+      "icon": "lab"
+    },
+    {
+      "name": "Relevant coursework",
+      "summary": "Biomechanics, dynamics, materials and numerical methods.",
+      "detail": "Biomechanics, Dynamics, Mechanics of Materials, Numerical Methods, Instrumentation & Measurements, Circuit Theory, ODEs, Linear Algebra, Probability & Statistics; in progress: Dynamic Systems, Machine Design",
+      "icon": "coursework"
+    }
+  ]
+}

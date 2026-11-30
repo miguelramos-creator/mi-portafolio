@@ -1,5 +1,207 @@
 ---
-import ComingSoon from '../components/ComingSoon.astro';
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrainCard from '../components/BrainCard.astro';
+import { getLocaleFromUrl, t, localePath } from '../i18n/utils';
+import portrait from '../assets/fotos/yo/retrato.jpg';
+import c1 from '../assets/fotos/yo/collage-01.jpg';
+import c2 from '../assets/fotos/yo/collage-02.jpg';
+import c3 from '../assets/fotos/yo/collage-03.jpg';
+import c4 from '../assets/fotos/yo/collage-04.jpg';
+import c5 from '../assets/fotos/yo/collage-05.jpg';
+import c6 from '../assets/fotos/yo/collage-06.jpg';
+
+const locale = getLocaleFromUrl(Astro.url);
+const bio = (await getEntry('about-bio', locale)) ?? (await getEntry('about-bio', 'en'));
+const paragraphs = bio?.data.paragraphs ?? [];
+
+const collage = [
+  { src: c1, kind: 'portrait' },
+  { src: c2, kind: 'landscape' },
+  { src: c3, kind: 'portrait' },
+  { src: c4, kind: 'landscape' },
+  { src: c5, kind: 'portrait' },
+  { src: c6, kind: 'landscape' },
+];
 ---
 
-<ComingSoon titleKey="nav.about" />
+<BaseLayout locale={locale} title={`${t(locale, 'about.title')} | ${t(locale, 'site.title')}`}>
+  <div class="container page">
+    <section class="intro">
+      <figure class="portrait">
+        <Image
+          src={portrait}
+          alt={t(locale, 'about.photo.alt')}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 768px) 40vw, 90vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+      <div class="copy">
+        <h1 data-blur-in>{t(locale, 'about.title')}</h1>
+        <div class="bio" data-reveal>
+          {paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="collage" aria-label={t(locale, 'about.collage.label')}>
+      <ul role="list">
+        {
+          collage.map((item, i) => (
+            <li class={`item i${i + 1} ${item.kind}`} data-reveal style={`--d: ${i * 100}ms`}>
+              <Image
+                src={item.src}
+                alt={t(locale, 'about.collage.alt', { n: i + 1 })}
+                widths={[400, 800, 1200]}
+                sizes={
+                  item.kind === 'portrait'
+                    ? '(min-width: 768px) 22vw, 72vw'
+                    : '(min-width: 768px) 40vw, calc(100vw - 48px)'
+                }
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="brains" aria-label={t(locale, 'about.brains.label')}>
+      <div data-reveal>
+        <BrainCard
+          side="left"
+          href={localePath(locale, '/about/left-brain')}
+          title={t(locale, 'about.left.title')}
+          description={t(locale, 'about.left.desc')}
+          exploreLabel={t(locale, 'about.explore')}
+        />
+      </div>
+      <div data-reveal style="--d: 120ms">
+        <BrainCard
+          side="right"
+          href={localePath(locale, '/about/right-brain')}
+          title={t(locale, 'about.right.title')}
+          description={t(locale, 'about.right.desc')}
+          exploreLabel={t(locale, 'about.explore')}
+        />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-7) var(--section-gap);
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+  }
+
+  /* Intro a dos columnas */
+  .intro {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .portrait {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
+    overflow: clip;
+  }
+  .portrait :global(img),
+  .item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-width: 0;
+  }
+  .bio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 60ch;
+  }
+  @media (min-width: 768px) {
+    .intro {
+      grid-template-columns: 5fr 6fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .portrait {
+      max-width: none;
+    }
+    .copy {
+      padding-top: var(--space-5);
+    }
+  }
+
+  /* Collage asimétrico */
+  .collage ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .item {
+    min-width: 0;
+  }
+  .item.portrait {
+    width: 72%;
+    aspect-ratio: 4 / 5;
+  }
+  .item.landscape {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+  .i3 {
+    align-self: flex-end;
+  }
+  @media (min-width: 768px) {
+    .collage {
+      width: 75%;
+      margin-inline: auto;
+    }
+    .collage ul {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--space-5);
+      align-items: start;
+    }
+    .item.portrait,
+    .item.landscape {
+      width: 100%;
+      position: relative;
+    }
+    .i1 { grid-column: 1 / 5; grid-row: 1; z-index: 2; }
+    .i2 { grid-column: 4 / 11; grid-row: 1; margin-top: var(--space-9); }
+    .i3 { grid-column: 9 / 13; grid-row: 2; margin-top: calc(var(--space-8) * -1); z-index: 3; align-self: start; }
+    .i4 { grid-column: 1 / 8; grid-row: 2; margin-top: var(--space-7); }
+    .i5 { grid-column: 3 / 7; grid-row: 3; margin-top: calc(var(--space-6) * -1); z-index: 2; }
+    .i6 { grid-column: 6 / 13; grid-row: 3; margin-top: var(--space-8); }
+  }
+
+  /* Tarjetas Left / Right brain */
+  .brains {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .brains > div {
+    display: grid;
+  }
+  @media (min-width: 768px) {
+    .brains {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

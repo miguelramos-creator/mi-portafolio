@@ -1,0 +1,192 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SkillIcon from '../../components/SkillIcon.astro';
+import { getLocaleFromUrl, t, localePath } from '../../i18n/utils';
+
+const locale = getLocaleFromUrl(Astro.url);
+const research =
+  (await getEntry('about-research', locale)) ?? (await getEntry('about-research', 'en'));
+const skills = (await getEntry('about-skills', locale)) ?? (await getEntry('about-skills', 'en'));
+const items = research?.data.items ?? [];
+const skillList = skills?.data.items ?? [];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t(locale, 'about.left.title')} | ${t(locale, 'site.title')}`}
+>
+  <div class="container page">
+    <header class="head">
+      <a class="back" href={localePath(locale, '/about')}>{t(locale, 'about.back')}</a>
+      <h1 data-blur-in>{t(locale, 'about.left.title')}</h1>
+    </header>
+
+    <section class="research" aria-labelledby="research-title">
+      <h2 id="research-title" data-reveal>{t(locale, 'about.research.title')}</h2>
+      <ul class="research-list" role="list">
+        {
+          items.map((text, i) => (
+            <li data-reveal style={`--d: ${i * 80}ms`}>
+              {text}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="skills" aria-labelledby="skills-title">
+      <div class="skills-intro">
+        <h2 id="skills-title">{t(locale, 'about.skills.title')}</h2>
+        <p class="lead">{skills?.data.intro}</p>
+      </div>
+      <ul class="stack" role="list">
+        {
+          skillList.map((s, i) => (
+            <li class="skill" style={`--n: ${i}`}>
+              <div class="skill-text">
+                <h3>{s.name}</h3>
+                <p class="summary">{s.summary}</p>
+                <p class="detail">{s.detail}</p>
+              </div>
+              <SkillIcon name={s.icon} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-7) var(--section-gap);
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .back {
+    align-self: flex-start;
+    text-underline-offset: 4px;
+    color: var(--color-muted);
+  }
+  .back:hover {
+    color: var(--color-text);
+  }
+
+  .research {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .research-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .research-list li {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--fs-lead);
+    line-height: 1.4;
+  }
+  @media (min-width: 768px) {
+    .research {
+      grid-template-columns: 1fr 2fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+  }
+
+  /* Skills apiladas (CSS puro) */
+  .skills {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .skills-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .lead {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    color: var(--color-muted);
+    max-width: 28ch;
+  }
+  .stack {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .skill {
+    --card-bg: #eeeeee;
+    --card-fg: #121212;
+    --card-muted: #4a4a4a;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-5);
+    min-height: 140px;
+    padding: var(--space-5);
+    border-radius: 16px;
+    background: var(--card-bg);
+    color: var(--card-fg);
+    border: 1px solid transparent;
+  }
+  :global(:root[data-theme='light']) .skill {
+    --card-bg: #ffffff;
+    border-color: var(--color-border);
+  }
+  .skill-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .summary {
+    color: var(--card-fg);
+  }
+  .detail {
+    margin-top: var(--space-2);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--card-muted);
+  }
+  .skill :global(svg) {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    color: var(--card-fg);
+  }
+
+  @media (min-width: 900px) {
+    .skills {
+      grid-template-columns: 1fr 1.6fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .skill {
+      min-height: 220px;
+    }
+  }
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .skills-intro {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-5));
+    }
+    .skill {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-4) + var(--n) * var(--space-4));
+      margin-bottom: var(--space-6);
+    }
+  }
+</style>

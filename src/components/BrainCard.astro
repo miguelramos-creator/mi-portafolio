@@ -1,0 +1,165 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  exploreLabel: string;
+  side: 'left' | 'right';
+}
+const { href, title, description, exploreLabel, side } = Astro.props;
+
+// Dibujos lineales propios (viewBox 160x120). Hemisferio + circuitos / notas.
+const art: Record<Props['side'], string> = {
+  left: '<path d="M80 12C54 6 30 22 30 44c-12 8-14 26-4 36-2 16 12 28 26 26 8 8 22 8 28 0Z"/><path d="M80 12v94"/><path d="M62 38h-18v14M62 62H46M62 84H48l-8-10"/><circle cx="44" cy="52" r="3"/><circle cx="46" cy="62" r="3"/><circle cx="40" cy="74" r="3"/><path d="M96 40h22l10 10M96 64h36M96 88h20l10-10"/><circle cx="128" cy="50" r="3"/><circle cx="132" cy="64" r="3"/><circle cx="126" cy="78" r="3"/>',
+  right:
+    '<path d="M80 12c26-6 50 10 50 32 12 8 14 26 4 36 2 16-12 28-26 26-8 8-22 8-28 0Z"/><path d="M80 12v94"/><path d="M98 78V44l22-6v32"/><circle cx="92" cy="80" r="6"/><circle cx="114" cy="72" r="6"/><path d="M98 52l22-6"/><path d="M60 36c-6 0-10 4-10 10M60 62c-6 0-10 4-10 10"/><path d="M42 40v0M34 56v0" stroke-linecap="round"/>',
+};
+---
+
+<article class="card" data-side={side}>
+  <div class="text">
+    <h2 class="title"><a href={href}>{title}</a></h2>
+    <p class="desc">{description}</p>
+    <span class="explore label" aria-hidden="true">
+      <span class="line"></span><span class="word">{exploreLabel}</span>
+    </span>
+  </div>
+  <svg
+    class="art"
+    viewBox="0 0 160 120"
+    width="160"
+    height="120"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+    set:html={art[side]}
+  />
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-6);
+    min-height: 280px;
+    padding: var(--space-6);
+    border-radius: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    overflow: clip;
+    transition: transform 300ms var(--ease);
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .title {
+    font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+    line-height: 1.05;
+  }
+  .title a {
+    text-decoration: none;
+  }
+  /* Toda la tarjeta es clicable */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+  }
+  .title a:focus-visible {
+    outline: none;
+  }
+  .card:has(a:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .desc {
+    color: var(--color-muted);
+    max-width: 32ch;
+  }
+  .art {
+    align-self: flex-end;
+    width: clamp(110px, 40%, 160px);
+    height: auto;
+    color: var(--color-text);
+    opacity: 0.85;
+  }
+  .explore {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 20px;
+  }
+  .line {
+    display: block;
+    width: 48px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms var(--ease);
+  }
+  .word {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 250ms var(--ease) 250ms, transform 250ms var(--ease) 250ms;
+  }
+  /* En móvil/táctil no hay hover: la indicación se deja visible */
+  @media (hover: none) {
+    .line {
+      transform: none;
+    }
+    .word {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .card:hover .line,
+  .card:has(a:focus-visible) .line {
+    transform: scaleX(1);
+  }
+  .card:hover .word,
+  .card:has(a:focus-visible) .word {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-4px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover {
+      transform: none;
+    }
+    .line {
+      transform: scaleX(1);
+    }
+    .word {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (min-width: 768px) {
+    .card {
+      flex-direction: row;
+      align-items: flex-end;
+      min-height: 360px;
+    }
+    .text {
+      align-self: stretch;
+      justify-content: space-between;
+    }
+    .art {
+      width: clamp(100px, 35%, 160px);
+    }
+  }
+</style>
