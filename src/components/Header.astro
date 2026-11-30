@@ -214,16 +214,59 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     font-size: clamp(2.5rem, 9vw, 5rem);
     line-height: 1.2;
   }
-  .site-header[data-menu-ready] .menu a:hover,
-  .site-header[data-menu-ready] .menu a[aria-current='page'] {
+  /* Hover: rosa claro (oscuro) / subrayado (claro) */
+  .site-header[data-menu-ready] .menu a:hover {
     color: var(--color-accent);
     text-decoration: none;
   }
-  :global(html[data-theme='light']) .site-header[data-menu-ready] .menu a:hover,
-  :global(html[data-theme='light']) .site-header[data-menu-ready] .menu a[aria-current='page'] {
+  :global(html[data-theme='light']) .site-header[data-menu-ready] .menu a:hover {
     color: var(--color-text);
     text-decoration: underline;
     text-underline-offset: 8px;
+  }
+  /* Página actual: rosa profundo + punto delante (no depende solo del color) */
+  .site-header[data-menu-ready] .menu a[aria-current='page'],
+  :global(html[data-theme='light']) .site-header[data-menu-ready] .menu a[aria-current='page'] {
+    position: relative;
+    color: var(--color-accent-deep);
+    text-decoration: none;
+  }
+  .site-header[data-menu-ready] .menu a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    left: -0.4em;
+    top: 50%;
+    width: 0.17em;
+    height: 0.17em;
+    margin-top: -0.085em;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* Efecto al pulsar el nombre */
+  .logo {
+    display: inline-block;
+    transform-origin: left center;
+    transition: transform 200ms var(--ease), color 200ms var(--ease);
+  }
+  .logo:focus-visible {
+    color: var(--focus);
+  }
+  @media (hover: hover) {
+    .logo:hover {
+      color: var(--focus);
+    }
+  }
+  .logo:active {
+    color: var(--focus);
+    transform: scale(0.94);
+    transition-duration: 120ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo,
+    .logo:active {
+      transform: none;
+    }
   }
 </style>
 

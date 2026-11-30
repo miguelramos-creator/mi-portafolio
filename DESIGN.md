@@ -24,6 +24,7 @@ Base: Juxto. Toques de color: Carter. **Oscuro por defecto** para todos los visi
 | `--color-border` | `#2A2A2A` | `#D6D6D6` | Divisores | Juxto (`#282828`) / Marco (`#DADADD`) |
 | `--color-accent` | `#F2A7C5` | `#F2A7C5` | Botón de tema, círculo, detalles | Juxto |
 | `--color-on-accent` | `#121212` | `#121212` | Texto sobre rosa | — |
+| `--color-accent-deep` | `#D9578F` (5.1:1 sobre #121212) | `#C2185B` (5:1 sobre #EEEEEE) | Link de la página actual en el menú (distinto del hover) | Pedido del usuario |
 | `--focus` | `#F2A7C5` | `#C2185B` | Borde de foco al navegar con teclado (contraste ≥3:1) | Revisión de accesibilidad |
 
 **Colores de las carpetas** (Carter, solo en el inicio y como etiqueta de cada sección):
@@ -78,6 +79,8 @@ Escala (móvil → escritorio, con `clamp()`):
 ### Header y menú (Juxto)
 - Hamburguesa de 3 líneas (24×2px, separación 6px). Al abrir se convierte en **X**: la línea de arriba gira 45°, la del medio se desvanece y la de abajo gira -45°, en 300ms.
 - Menú a pantalla completa con los links grandes en Bodoni Moda y el efecto "Explore" en hover. Escape cierra, el foco queda atrapado dentro y `aria-expanded` se actualiza.
+- **Página actual vs hover** (links del menú): la página actual (`aria-current="page"`) va en `--color-accent-deep` (rosa profundo) sin subrayado y con un **punto** delante (no depende solo del color, no mueve el layout). El hover queda en rosa claro `--color-accent` (tema oscuro) o texto normal subrayado (tema claro).
+- **Clic en el nombre** (`.logo`): hover/foco con teclado cambian a `--focus` (rosa claro en oscuro, `#C2185B` en claro; hover solo con puntero). Al pulsar (`:active`) se encoge a `scale(0.94)` en 120ms y vuelve en 200ms con `--ease`. Con `prefers-reduced-motion`: sin escala, solo el color.
 
 ### Botón de tema (Juxto)
 - Cápsula de 64×34px con borde `--color-text` y un círculo rosa `--color-accent` de 26px.
