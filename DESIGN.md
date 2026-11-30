@@ -109,6 +109,7 @@ Escala (móvil → escritorio, con `clamp()`):
 - Rectángulo de fondo `#EEEEEE` (en claro, `#FFFFFF` con borde), radio 16px, padding 24px y alto mínimo 140px.
 - Nombre en h3 y una línea de descripción a la izquierda; logo o ícono de 64px a la derecha.
 - Software → su logo; skills que no son software → un ícono lineal.
+- Los íconos lineales llevan color (solo el ícono, la tarjeta no cambia): tokens `--skill-*` con trazo profundo derivado de la paleta (azul `#1F6FA8`, ocre `#8F6A00`, magenta `#C2185B`, pizarra `#5E6A75`, rosa `#A0447E`, violeta `#7B3FA0`), todos ≥ 4.2:1 sobre `#EEEEEE` y `#FFFFFF`, con relleno suave al 14% (duotono). Decorativos (`aria-hidden`).
 
 ### Entrada de CV (Juxto experiences/education)
 - Dos columnas: a la izquierda, título del puesto en h3, lugar y fecha en `--color-muted`, cada dato en su línea; a la derecha, un resumen de 2–3 líneas.
