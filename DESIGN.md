@@ -1,60 +1,194 @@
 # DESIGN.md — Sistema de diseño del portafolio
 
-> Plantilla. Se llena en el siguiente paso con el análisis de Codex (codex-visual) sobre `referencias/` y tus preferencias.
-> Es la fuente de verdad visual: builder, helper y Codex la consultan.
+> Fuente de verdad visual. builder, helper y Codex la siguen. Las reglas técnicas (accesibilidad, rendimiento) están en `.claude/skills/web-tecnico/SKILL.md`.
+> Referencias: **Juxto** (juxtostudio.com), **Carter** (carterkillin.com), **Marco** (m-melchor.github.io/preview), **Berlanga** (gerardoberlanga.com).
+> Todo se construye con **nuestro propio código y nuestro contenido**. De las referencias se toman ideas de estructura y comportamiento, nunca textos, imágenes ni código.
+> Las medidas en px de las capturas se dividieron entre ~2 (pantallas retina) para pasarlas a px CSS.
 
 ## 1. Concepto
-- Personalidad / sensación (ej. minimalista, editorial, técnico):
-- Referencias principales y qué se toma de cada una:
+Portafolio de ingeniería/investigación **minimalista y oscuro por defecto** (Juxto), con **toques de color lúdicos** solo en las carpetas del inicio (Carter) y **páginas de proyecto editoriales** con títulos serif grandes (Marco).
+- Pocas opciones a la vez: el visitante elige a dónde ir (Carter).
+- Texto corto y condensado (Juxto).
+- Movimiento suave, nunca molesto; todo funciona sin animaciones.
 
 ## 2. Colores
-| Token | HEX | Uso |
-|---|---|---|
-| `--color-bg` | | Fondo |
-| `--color-text` | | Texto principal |
-| `--color-muted` | | Texto secundario |
-| `--color-accent` | | Acento / links / botones |
-| `--color-border` | | Bordes y divisores |
+Base: Juxto. Toques de color: Carter. El tema se elige según el sistema del visitante y luego se recuerda lo que elija en el botón.
 
-- Modo: claro / oscuro / ambos
-
-## 3. Tipografía
-- Títulos: (familia, pesos)
-- Cuerpo: (familia, pesos)
-- Escala:
-
-| Nivel | Tamaño móvil | Tamaño escritorio | Peso | Interlineado |
+| Token | Oscuro | Claro | Uso | Origen |
 |---|---|---|---|---|
-| h1 | | | | |
-| h2 | | | | |
-| h3 | | | | |
-| cuerpo | | | | |
-| pequeño | | | | |
+| `--color-bg` | `#121212` | `#EEEEEE` | Fondo | Juxto |
+| `--color-text` | `#EEEEEE` | `#121212` | Texto principal | Juxto |
+| `--color-muted` | `#8A8A8A` | `#5C5C5C` | Fechas, lugares, pies de foto | Juxto (`#808080`/`#909090`, ajustado para contraste ≥ 4.5:1) |
+| `--color-surface` | `#1E1E1E` | `#FFFFFF` | Tarjetas, bandas | Juxto / Marco |
+| `--color-field` | `#262626` | `#FFFFFF` | Campos del formulario | Juxto contacto |
+| `--color-border` | `#2A2A2A` | `#D6D6D6` | Divisores | Juxto (`#282828`) / Marco (`#DADADD`) |
+| `--color-accent` | `#F2A7C5` | `#F2A7C5` | Botón de tema, círculo, detalles | Juxto |
+| `--color-on-accent` | `#121212` | `#121212` | Texto sobre rosa | — |
+
+**Colores de las carpetas** (Carter, solo en el inicio y como etiqueta de cada sección):
+
+| Sección | Color | Origen |
+|---|---|---|
+| About | `#49A5D9` azul | Carter |
+| Projects | `#FFF250` amarillo | Carter |
+| Experience | `#EA3598` rosa fuerte | Carter |
+| Leadership | `#A4A4A4` gris | Carter |
+| Contact | `#F2A7C5` rosa claro | Juxto (acento) |
+
+Reglas:
+- El rosa y el amarillo nunca se usan como color de **texto** sobre fondo claro (no hay contraste suficiente): solo como relleno, con contorno o texto `#121212` encima.
+- Las carpetas llevan contorno de 1.5 px en `--color-text` para verse bien en ambos temas (Carter usa contorno oscuro).
+
+## 3. Tipografía (Google Fonts, autoalojadas) — 2 familias
+Solo **2 familias** (regla de `web-tecnico`): Bodoni Moda + DM Sans. Se comparó tu nombre en Inter Tight 800 vs DM Sans 800/900 y se eligió **DM Sans 800**: misma familia que usa Juxto, una fuente menos que cargar.
+
+| Uso | Fuente | Peso | Estilo | Origen |
+|---|---|---|---|---|
+| Tu nombre / logo | **DM Sans** | 800 | minúsculas, tracking `-0.05em` | Logo de Juxto (Helvetica Neue Bold, de pago → DM Sans 800 apretada) |
+| Títulos de página y de sección | **Bodoni Moda** | 400 (500 en tamaños pequeños) | sentence case | Marco |
+| Cuerpo, menú, botones, formularios | **DM Sans** | 400 / 500 / 700 | — | Juxto (la usa en su sitio) |
+| Etiquetas pequeñas (fechas, "Explore", "VIEW") | DM Sans | 500 | MAYÚSCULAS, tracking `0.08em` | Juxto |
+
+Escala (móvil → escritorio, con `clamp()`):
+
+| Nivel | Móvil | Escritorio | Peso | Interlineado | Fuente |
+|---|---|---|---|---|---|
+| Nombre (hero) | 56px | 160px | 800 | 0.9 | DM Sans |
+| Título de página (h1) | 44px | 96px | 400 | 1.0 | Bodoni Moda |
+| Título de sección (h2) | 32px | 56px | 400 | 1.1 | Bodoni Moda |
+| Subtítulo / intro | 20px | 24px | 400 | 1.6 | DM Sans |
+| h3 (puesto, proyecto) | 20px | 22px | 700 | 1.3 | DM Sans |
+| Cuerpo | 16px | 18px | 400 | 1.65 | DM Sans |
+| Pequeño / etiqueta | 13px | 14px | 500 | 1.4 | DM Sans |
+| Número de métrica | 48px | 64px | 400 | 1.0 | Bodoni Moda |
 
 ## 4. Espaciado y layout
-- Escala de espaciado:
-- Ancho máximo del contenido:
-- Márgenes laterales (móvil / escritorio):
-- Espacio entre secciones:
-- Grid:
-- Breakpoints: 375 / 768 / 1280 px
+- Escala: `4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128` px (tokens `--space-1` … `--space-10`).
+- Ancho máximo del contenido: **1200px**, centrado (Juxto usa ~73 % del ancho).
+- Márgenes laterales: `clamp(20px, 6vw, 96px)`.
+- Espacio entre secciones: 64px móvil / 128px escritorio (Juxto ~90px CSS entre bloques, un poco más de aire).
+- Título de sección → contenido: 48px móvil / 80px escritorio (Juxto).
+- Grid: 12 columnas, gap 24px; dos columnas iguales con 64px de separación para About, Experience y Contact (Juxto).
+- Breakpoints: 375 / 768 / 1024 / 1280.
+- Header fijo de 72px: menú hamburguesa a la izquierda; a la derecha, selector de idioma `EN · ES · FR` y botón de tema (Juxto + tu pedido de idiomas).
 
 ## 5. Componentes
-- Navegación:
-- Botones:
-- Tarjetas de proyecto:
-- Links:
-- Footer:
+
+### Header y menú (Juxto)
+- Hamburguesa de 3 líneas (24×2px, separación 6px). Al abrir se convierte en **X**: la línea de arriba gira 45°, la del medio se desvanece y la de abajo gira -45°, en 300ms.
+- Menú a pantalla completa con los links grandes en Bodoni Moda y el efecto "Explore" en hover. Escape cierra, el foco queda atrapado dentro y `aria-expanded` se actualiza.
+
+### Botón de tema (Juxto)
+- Cápsula de 64×34px con borde `--color-text` y un círculo rosa `--color-accent` de 26px.
+- El círculo va a la izquierda en oscuro y a la derecha en claro (`translateX`, 300ms).
+- `role="switch"` + `aria-checked` + `aria-label`.
+
+### Selector de idioma (construido pero OCULTO por ahora)
+- Texto `EN · ES · FR` en etiqueta pequeña; el idioma activo subrayado.
+- Cambia a la misma página en el otro idioma.
+- Se construye completo con su diseño, pero **no se muestra** hasta que existan las traducciones. Ver sección 9.
+
+### Carpetas del inicio (Carter + íconos propios)
+- 5 carpetas SVG dibujadas por nosotros, de **150×100px** en escritorio y 2 por fila en móvil. Van en una fila centrada con 36px de separación y la etiqueta 16px debajo.
+- Cada carpeta lleva en la portada **el ícono de su sección**: About = cerebro, Projects = engrane/plano, Experience = maletín, Leadership = bandera, Contact = sobre.
+- Hover y foco: la tapa se levanta (`rotateX(-25deg)`, origen abajo), asoma una hoja 12px y la carpeta sube 4px, en 250ms. Al hacer clic se va a la sección.
+- Cada carpeta es un `<a>` con texto visible. El ícono es decorativo (`aria-hidden`).
+
+### Botones (Marco)
+- Forma de píldora (`border-radius: 999px`), altura mínima 46px, padding horizontal 24px, DM Sans 500.
+- **Sólido**: fondo `--color-text`, texto `--color-bg`. **Línea**: borde 1.5px `--color-text`.
+- Uso: "Download CV" (sólido) + "Contact" (línea), como Marco.
+
+### Tarjeta de proyecto (Juxto + Marco + Berlanga)
+- Imagen con radio de 16px. En escritorio, filas de 3 como Marco; Juxto usa 2 grandes, que se pueden usar para destacados.
+- **Con página propia** (Juxto): en hover la imagen escala a 1.03 y el título aparece debajo (opacidad + 8px hacia arriba). Toda la tarjeta es un link. El título también está en el HTML para que se vea en móvil, sin hover.
+- **Sin página propia** (Berlanga): en hover aparece encima una capa `rgba(0,0,0,.6)` con título y detalles centrados. En móvil esa capa se muestra al tocar.
+
+### Tarjeta de skill (Juxto)
+- Rectángulo de fondo `#EEEEEE` (en claro, `#FFFFFF` con borde), radio 16px, padding 24px y alto mínimo 140px.
+- Nombre en h3 y una línea de descripción a la izquierda; logo o ícono de 64px a la derecha.
+- Software → su logo; skills que no son software → un ícono lineal.
+
+### Entrada de CV (Juxto experiences/education)
+- Dos columnas: a la izquierda, título del puesto en h3, lugar y fecha en `--color-muted`, cada dato en su línea; a la derecha, un resumen de 2–3 líneas.
+- Divisor `--color-border` entre entradas y 64px de separación.
+
+### Métricas (Marco)
+- Banda `--color-surface` con 4 columnas (2 en móvil). Cada una lleva una línea superior de 1px, el número en Bodoni Moda y la etiqueta en DM Sans pequeño.
+
+### Foto con descripción (Marco)
+- `<figure>` con imagen de radio 16px y `<figcaption>` debajo en `--color-muted`. Todas las fotos llevan descripción.
+
+### Contacto (Juxto)
+- Título enorme "Contact" en Bodoni Moda con un divisor debajo.
+- Dos columnas: tus datos a la izquierda y el formulario a la derecha.
+- Formulario: nombre y correo en la misma fila; debajo, mensaje y enviar a todo el ancho.
+- Campos de 56px de alto (textarea de 160px), fondo `--color-field`, radio 16px, padding 16px y 20px entre campos. El botón enviar es claro, con radio 16px, como el de Juxto.
+- El envío del formulario necesita un servicio; se decide en la parte técnica.
+
+### Footer (Juxto endpage)
+- Banda de ancho completo con el tema invertido (claro en modo oscuro y viceversa).
+- Tu nombre en DM Sans 800 a la izquierda, en dos líneas. A la derecha, íconos vectoriales de **LinkedIn y Google Scholar** de 32px, en `--color-bg` de la banda.
+- Cada ícono lleva `aria-label`.
+
+### Cursor personalizado (Juxto)
+- Círculo de 16px blanco con `mix-blend-mode: difference`, así se ve negro sobre fondo claro y blanco sobre oscuro automáticamente.
+- Sobre una imagen o tarjeta clicable crece a 80px, se vuelve semitransparente y muestra **"VIEW"** dentro.
+- Solo en dispositivos con ratón (`(hover: hover) and (pointer: fine)`). En pantallas táctiles se usa el cursor normal.
+- Nunca oculta el foco de teclado. Con `prefers-reduced-motion`, el círculo se pega al ratón sin efecto de seguimiento retrasado.
 
 ## 6. Animaciones
-- Hover:
-- Transiciones (duración / easing):
-- Scroll:
-- Siempre respetar `prefers-reduced-motion`.
+Todas propias. Easing base: `cubic-bezier(0.2, 0.8, 0.2, 1)`. Con `prefers-reduced-motion: reduce`, **todo aparece sin movimiento** (regla de `web-tecnico`). Sin JavaScript, todo el contenido se ve.
+
+| Efecto | Cómo funciona (para recrearlo) | Dónde | Origen |
+|---|---|---|---|
+| **Texto que aparece desenfocado** | Cada línea o palabra empieza en `opacity:0; filter: blur(10px); translateY(10px)` y pasa a nítida en 700ms, con 80ms de retraso entre palabras. | Nombre e intro del inicio, títulos grandes | Juxto inicio (estados `blur(10px)` + `translateY(10px)` vistos en su HTML) |
+| **Aparición al hacer scroll** | Los bloques suben 40px y aparecen en 800ms al entrar en pantalla (`IntersectionObserver` con `rootMargin: 0 0 -8% 0`). El retraso escalonado se marca con `--d`. Solo se ocultan si existe la clase `.js` en `<html>`. | Todas las secciones | Juxto about/contact (`translateY(50px)`) + Marco (`.rise`, 28px, 800ms) |
+| **Texto que sale de detrás de la imagen** | El texto está dentro de un contenedor con `overflow: clip` y entra desde `translateY(100%)`, como una máscara, en 900ms al hacer scroll. | Páginas de proyecto | Juxto proyectos (estado inicial `perspective(1200px) translateY(40px)`) |
+| **Skills que se apilan** | La columna izquierda es `position: sticky`. Cada tarjeta de la derecha también es sticky, con `top` creciente (header + n·16px), así al hacer scroll suben y se apilan. Cuando termina la lista, el sticky se libera y aparece la siguiente sección. Es CSS puro, sin JS. | About (lado "left brain") | Juxto about-3/about-5 |
+| **"Explore" en hover** | Junto al título-link crece una línea de 0 a 48px (`scaleX`, origen izquierda, 300ms) y luego aparece la palabra "EXPLORE" (opacidad + 6px). También ocurre con foco de teclado. | Títulos de secciones dentro de las páginas, links del menú y "left/right brain" | Juxto about-2 |
+| **Hamburguesa → X** | Ver Header. 300ms. | Header | Juxto |
+| **Cambio de tema** | Los colores cambian con una transición de 400ms en `background-color` y `color`. Un script inline en `<head>` aplica el tema antes de pintar, para evitar el parpadeo. Con reduced-motion el cambio es instantáneo. | Global | Juxto inicio-3 |
+| **Carpeta que se abre** | Ver Carpetas. 250ms. | Inicio | Carter (concepto) |
+| **Carrusel de fotos** | Fundido cruzado de 0.8s entre fotos cada **3s**. Se pausa con hover o foco y tiene un botón visible de pausa/play. Con reduced-motion no avanza solo. | Leadership | Marco (`.slides img`, fundido de 0.8s) + tu pedido de 3s |
+| **Hover de proyecto** | Ver Tarjeta de proyecto. 300ms. | Projects, "Other projects" | Juxto / Berlanga (capa `rgba(0,0,0,.6)` vista en su CSS) |
+
+Solo se animan `transform`, `opacity` y `filter`. Si alguna animación necesita JS más allá de `IntersectionObserver`, se usa GSAP solo en esa página.
 
 ## 7. Páginas y secciones
-<!-- Orden de secciones del sitio. Ej: Hero → Sobre mí → Proyectos → Experiencia → Contacto -->
+Idiomas: **inglés principal** (`/`), español (`/es/`) y francés (`/fr/`), con i18n de Astro (ver sección 9; por ahora solo inglés está publicado). Orden del menú y de las carpetas: **About → Projects → Experience → Leadership → Contact**.
+
+1. **Inicio** (Carter): tu nombre grande y un subtítulo corto centrados, con texto desenfocado (Juxto). Debajo, las 5 carpetas. Nada más. Footer.
+2. **About**: foto con texto corto al lado (Juxto). Collage de imágenes asimétrico que ocupa ~75 % del ancho, con solapes y huecos (Carter about-1). Debajo, dos imágenes clicables, **Left brain** y **Right brain** (tu idea):
+   - *Left brain* → research interests y skills apiladas (Juxto).
+   - *Right brain* → gustos personales: "What I'm listening to" (portadas de álbumes en grid 2×2), libros, etc., con nombre y autor o año debajo (Carter about-2).
+3. **Projects**: intro centrada y proyectos de ingeniería organizados en tarjetas, en filas de 3 (Marco engineering), con los hovers de Juxto/Berlanga y el cursor "VIEW".
+   - **Página de cada proyecto** (Juxto atlas): título grande, texto que sale de detrás de las imágenes, **videos incrustados** (`<video>` propio o YouTube en modo lite) y al final **"Other projects"** con las mismas tarjetas y efectos.
+4. **Experience**: entradas de CV a dos columnas (Juxto), primero Experience y luego Education (Juxto education). Al final, botones "Download CV" (PDF) y "Contact", con vista previa del CV como imagen en la página (Marco resume).
+5. **Leadership**: carrusel de fotos con descripción (Marco + 3s). Debajo, tarjetas de cada organización.
+   - **Página de cada organización** (estructura de Marco SHPE, con **tu propio contenido**): navegación entre organizaciones arriba, link de regreso, título grande serif, resumen y rol, foto principal con descripción, banda de métricas y galería de fotos, cada una con su descripción.
+6. **Contact** (Juxto): ver componente Contacto.
 
 ## 8. Imágenes
-- Estilo de fotos / capturas:
-- Formato y ubicación: `src/assets/`
+- Fotos propias en `src/assets/`, siempre con `<Image />` de Astro (WebP/AVIF automático) y `alt` descriptivo.
+- Proporciones: tarjetas 4:3, collage libre, portadas de libros 2:3, álbumes 1:1.
+- El CV en PDF va en `public/`, con una imagen de vista previa en `src/assets/`.
+- Nunca usar imágenes de `referencias/` en el sitio.
+
+## 9. Idiomas (i18n) — estructura desde el inicio, contenido solo en inglés
+El contenido se escribe **primero solo en inglés**, pero la estructura multilingüe existe desde la primera sección para no rehacer nada después.
+
+1. **Configuración de Astro** (`astro.config.mjs`): `i18n` con `locales: ["en", "es", "fr"]`, `defaultLocale: "en"` y `routing.prefixDefaultLocale: false`. Así el inglés vive en `/`, el español en `/es/` y el francés en `/fr/`.
+2. **Cero textos escritos directo en los componentes.** Todo texto visible sale de archivos de traducción por idioma:
+   - `src/i18n/en.json`, `es.json`, `fr.json`, con las mismas claves (p. ej. `nav.about`, `home.subtitle`, `contact.form.send`).
+   - Un helper `t(locale, "clave")` en `src/i18n/utils.ts`. Si falta una clave en `es` o `fr`, usa la de `en`.
+   - Los textos largos (proyectos, experiencia, liderazgo) van en content collections con un archivo por idioma (p. ej. `src/content/projects/en/…`, `…/es/…`). Por ahora solo existe `en`.
+   - También se traducen `alt`, `aria-label`, `<title>`, meta description y `lang` del `<html>`.
+3. **Selector de idioma oculto, fácil de activar:**
+   - Una sola opción en `src/config/site.ts`: `showLanguageSwitcher: false` y `enabledLocales: ["en"]`.
+   - Con `false`, el selector no se muestra y las páginas `/es/` y `/fr/` no se generan, para que no haya páginas a medio traducir.
+   - Para activarlo: poner `showLanguageSwitcher: true` y añadir `"es"` y/o `"fr"` a `enabledLocales` cuando existan sus traducciones.
+4. **Primera tarea técnica del layout base:** builder construye esta estructura junto con el header. codex-reviewer verifica que no haya textos escritos directo en ningún componente.
+
+## 10. Pendiente de contenido (de `contexto/`)
+Nombre para mostrar y subtítulo, foto(s), proyectos, experiencia/educación, organizaciones de liderazgo y sus métricas, gustos (música, libros), links de LinkedIn y Google Scholar, y el CV en PDF.
