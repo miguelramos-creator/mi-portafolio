@@ -1,0 +1,79 @@
+---
+import { t } from '../i18n/utils';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  role="switch"
+  aria-checked="false"
+  aria-label={t(locale, 'theme.label')}
+  data-theme-toggle
+>
+  <span class="knob" aria-hidden="true"></span>
+</button>
+
+<style>
+  .theme-toggle {
+    position: relative;
+    width: 64px;
+    height: 34px;
+    flex: none;
+    border: 1.5px solid var(--color-text);
+    border-radius: 999px;
+    display: none;
+  }
+  :global(html.js) .theme-toggle {
+    display: block;
+  }
+  .knob {
+    position: absolute;
+    top: 50%;
+    /* Espacio interior: 61×31px (64×34 menos el borde de 1.5px).
+       Perilla de 26px → 2.5px de margen arriba, abajo y a los lados. */
+    left: 2.5px;
+    width: 26px;
+    height: 26px;
+    margin-top: -13px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    transition: transform 300ms var(--ease);
+  }
+  .theme-toggle[aria-checked='true'] .knob {
+    transform: translateX(30px);
+  }
+</style>
+
+<script>
+  function setupThemeToggle() {
+    try {
+      const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+      const sync = () => {
+        const light = document.documentElement.dataset.theme === 'light';
+        buttons.forEach((b) => b.setAttribute('aria-checked', String(light)));
+      };
+      sync();
+      buttons.forEach((b) =>
+        b.addEventListener('click', () => {
+          const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem('theme', next);
+          } catch {
+            /* almacenamiento no disponible */
+          }
+          sync();
+        }),
+      );
+    } catch {
+      /* el sitio sigue funcionando sin el botón */
+    }
+  }
+  setupThemeToggle();
+</script>

@@ -1,0 +1,64 @@
+---
+import { site } from '../config/site';
+import { t, localePath, stripLocale } from '../i18n/utils';
+import type { Locale, UiKey } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const current = stripLocale(Astro.url.pathname);
+const items = site.enabledLocales as Locale[];
+---
+
+{
+  site.showLanguageSwitcher && (
+    <nav class="lang" aria-label={t(locale, 'lang.label')}>
+      <ul>
+        {items.map((l) => (
+          <li>
+            <a
+              href={localePath(l, current)}
+              hreflang={l}
+              lang={l}
+              class:list={['label', { active: l === locale }]}
+              aria-current={l === locale ? 'true' : undefined}
+              aria-label={t(l, `lang.${l}` as UiKey)}
+            >
+              {l.toUpperCase()}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  ul {
+    display: flex;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+  }
+  li + li::before {
+    content: '·';
+    margin-right: var(--space-3);
+    color: var(--color-muted);
+  }
+  li {
+    display: flex;
+  }
+  a {
+    text-decoration: none;
+    color: var(--color-muted);
+  }
+  a:hover {
+    color: var(--color-text);
+  }
+  a.active {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

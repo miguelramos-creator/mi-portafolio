@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { t } from '../i18n/utils';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  locale?: Locale;
+}
+const { locale = 'en' } = Astro.props;
+const title = Astro.props.title ?? t(locale, 'site.title');
+const description = Astro.props.description ?? t(locale, 'site.description');
+---
+
+<!doctype html>
+<html lang={locale} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      // Antes del primer pintado: tema (oscuro por defecto) y clase js.
+      (function () {
+        var d = document.documentElement;
+        var theme = 'dark';
+        try {
+          if (localStorage.getItem('theme') === 'light') theme = 'light';
+        } catch (e) {}
+        d.dataset.theme = theme;
+        d.classList.add('js');
+        // Respaldo: si el script de animaciones no carga, todo se muestra.
+        setTimeout(function () {
+          if (!window.__anim) d.classList.remove('js');
+        }, 3000);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(locale, 'a11y.skip')}</a>
+    <Header locale={locale} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <script>
+      import '../scripts/animations';
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 100;
+    padding: var(--space-3) var(--space-5);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    border: 2px solid var(--focus);
+    font-weight: 500;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .skip:focus {
+    transform: none;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

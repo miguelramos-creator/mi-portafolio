@@ -24,6 +24,7 @@ Base: Juxto. Toques de color: Carter. **Oscuro por defecto** para todos los visi
 | `--color-border` | `#2A2A2A` | `#D6D6D6` | Divisores | Juxto (`#282828`) / Marco (`#DADADD`) |
 | `--color-accent` | `#F2A7C5` | `#F2A7C5` | Botón de tema, círculo, detalles | Juxto |
 | `--color-on-accent` | `#121212` | `#121212` | Texto sobre rosa | — |
+| `--focus` | `#F2A7C5` | `#C2185B` | Borde de foco al navegar con teclado (contraste ≥3:1) | Revisión de accesibilidad |
 
 **Colores de las carpetas** (Carter, solo en el inicio y como etiqueta de cada sección):
 
@@ -186,7 +187,7 @@ El contenido se escribe **primero solo en inglés**, pero la estructura multilin
 
 1. **Configuración de Astro** (`astro.config.mjs`): `i18n` con `locales: ["en", "es", "fr"]`, `defaultLocale: "en"` y `routing.prefixDefaultLocale: false`. Así el inglés vive en `/`, el español en `/es/` y el francés en `/fr/`.
 2. **Cero textos escritos directo en los componentes.** Todo texto visible sale de archivos de traducción por idioma:
-   - `src/i18n/en.json`, `es.json`, `fr.json`, con las mismas claves (p. ej. `nav.about`, `home.subtitle`, `contact.form.send`).
+   - `src/i18n/ui.ts`: un objeto por idioma (`en`, `es`, `fr`) con las mismas claves (p. ej. `nav.about`, `footer.copyright`); `t(locale, key, params?)` en `src/i18n/utils.ts` cae a inglés si falta una clave y reemplaza `{param}`.
    - Un helper `t(locale, "clave")` en `src/i18n/utils.ts`. Si falta una clave en `es` o `fr`, usa la de `en`.
    - Los textos largos (proyectos, experiencia, liderazgo) van en content collections con un archivo por idioma (p. ej. `src/content/projects/en/…`, `…/es/…`). Por ahora solo existe `en`.
    - También se traducen `alt`, `aria-label`, `<title>`, meta description y `lang` del `<html>`.

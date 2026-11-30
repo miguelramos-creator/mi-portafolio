@@ -1,0 +1,38 @@
+export const locales = ['en', 'es', 'fr'] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = 'en';
+
+const en = {
+  'site.title': 'Miguel Ramos | Biomechanical engineer',
+  'site.description':
+    'Portfolio of Miguel Ramos, a biomechanical engineer building low-cost devices that work with the body.',
+  'a11y.skip': 'Skip to content',
+  'nav.home': 'Home',
+  'nav.about': 'About',
+  'nav.projects': 'Projects',
+  'nav.experience': 'Experience',
+  'nav.leadership': 'Leadership',
+  'nav.contact': 'Contact',
+  'nav.label': 'Main navigation',
+  'nav.open': 'Open menu',
+  'nav.close': 'Close menu',
+  'theme.label': 'Light theme',
+  'lang.label': 'Language',
+  'lang.en': 'English',
+  'lang.es': 'Español',
+  'lang.fr': 'Français',
+  'footer.linkedin': 'LinkedIn profile',
+  'footer.scholar': 'Google Scholar profile',
+  'footer.social': 'Profiles',
+  'footer.copyright': '© {year} {name}. All rights reserved.',
+  'home.tagline': 'Biomechanical engineer building low-cost devices that work with the body.',
+  'home.test': 'Test text: fonts, colors and scroll reveal are working.',
+} as const;
+
+export type UiKey = keyof typeof en;
+
+// es y fr quedan parciales: lo que falte cae a inglés.
+const es: Partial<Record<UiKey, string>> = {};
+const fr: Partial<Record<UiKey, string>> = {};
+
+export const ui: Record<Locale, Partial<Record<UiKey, string>>> = { en, es, fr };

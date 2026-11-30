@@ -1,0 +1,115 @@
+---
+import { site } from '../config/site';
+import { t } from '../i18n/utils';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const year = new Date().getFullYear();
+const [first, ...rest] = site.displayName.split(' ');
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <p class="name">
+      <span>{first}</span>
+      <span>{rest.join(' ')}</span>
+    </p>
+    <div class="side">
+      <ul aria-label={t(locale, 'footer.social')}>
+        <li>
+          <a
+            href={site.links.linkedin}
+            target="_blank"
+            rel="noopener"
+            aria-label={t(locale, 'footer.linkedin')}
+          >
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"
+              ></path>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a
+            href={site.links.scholar}
+            target="_blank"
+            rel="noopener"
+            aria-label={t(locale, 'footer.scholar')}
+          >
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+              <path
+                d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"
+              ></path>
+            </svg>
+          </a>
+        </li>
+      </ul>
+      <p class="label copy">{t(locale, 'footer.copyright', { year, name: site.displayName })}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--section-gap);
+    background: var(--color-text);
+    color: var(--color-bg);
+    padding-block: var(--space-8);
+    transition: background-color 400ms var(--ease), color 400ms var(--ease);
+  }
+  .inner {
+    max-width: calc(var(--max-width) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+  .name {
+    display: flex;
+    flex-direction: column;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    text-transform: lowercase;
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-4);
+  }
+  ul {
+    display: flex;
+    gap: var(--space-5);
+    list-style: none;
+    padding: 0;
+  }
+  a {
+    display: block;
+    border-radius: 4px;
+  }
+  a:hover {
+    opacity: 0.7;
+  }
+  a:focus-visible {
+    outline-color: var(--color-bg);
+  }
+  .copy {
+    opacity: 0.75;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+  @media (max-width: 600px) {
+    .side {
+      align-items: flex-start;
+    }
+  }
+</style>

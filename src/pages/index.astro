@@ -1,11 +1,49 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+// Página temporal de la sección 1. El inicio real se construye en la sección 3.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { getLocaleFromUrl, t } from '../i18n/utils';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const locale = getLocaleFromUrl(Astro.url);
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout locale={locale}>
+  <section class="hero container">
+    <h1 class="name">
+      {site.displayName.split(' ').map((w) => <span data-blur-in>{w}</span>)}
+    </h1>
+    <p class="tagline" data-blur-in>{t(locale, 'home.tagline')}</p>
+    <p class="test" data-reveal>{t(locale, 'home.test')}</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    min-height: calc(100dvh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-6);
+    text-align: center;
+  }
+  .name {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: var(--fs-name);
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    text-transform: lowercase;
+  }
+  .tagline {
+    max-width: 32ch;
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+  }
+  .test {
+    color: var(--color-muted);
+    font-size: var(--fs-small);
+  }
+</style>

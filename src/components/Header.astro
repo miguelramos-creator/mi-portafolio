@@ -1,0 +1,282 @@
+---
+import { site } from '../config/site';
+import { t, localePath } from '../i18n/utils';
+import type { Locale, UiKey } from '../i18n/ui';
+import ThemeToggle from './ThemeToggle.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const sections = ['about', 'projects', 'experience', 'leadership', 'contact'] as const;
+const items = sections.map((s) => ({
+  href: localePath(locale, `/${s}`),
+  label: t(locale, `nav.${s}` as UiKey),
+}));
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<header class="site-header">
+  <div class="bar">
+    <button
+      type="button"
+      class="burger"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      aria-label={t(locale, 'nav.open')}
+      data-label-open={t(locale, 'nav.open')}
+      data-label-close={t(locale, 'nav.close')}
+      data-menu-toggle
+    >
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
+
+    <a class="logo" href={localePath(locale, '/')}>{site.displayName}</a>
+
+    <div class="tools">
+      <LanguageSwitcher locale={locale} />
+      <ThemeToggle locale={locale} />
+    </div>
+  </div>
+
+  <nav id="site-menu" class="menu" aria-label={t(locale, 'nav.label')} data-menu>
+    <ul>
+      {
+        items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={path === item.href ? 'page' : undefined}
+              data-menu-link
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  /* Modo base (sin JS o si el script falla): links visibles bajo la barra */
+  /* Siempre sticky y de 72px, con o sin JS: nunca cambia la altura en el flujo */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: var(--color-bg);
+    transition: background-color 400ms var(--ease);
+  }
+  .bar {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    max-width: calc(var(--max-width) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 1.375rem;
+    letter-spacing: -0.05em;
+    text-transform: lowercase;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .tools {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+  .burger {
+    display: none;
+  }
+  /* Los links viven dentro de la barra de 72px, entre el logo y las herramientas;
+     si no caben, hacen scroll horizontal (siguen accesibles con teclado). */
+  .menu {
+    position: absolute;
+    top: 0;
+    left: calc(var(--gutter) + 11rem);
+    right: calc(var(--gutter) + 6rem);
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-5);
+    margin-left: auto;
+  }
+  .menu a {
+    display: block;
+    white-space: nowrap;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .menu a:hover,
+  .menu a[aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Modo menú: solo cuando el script del header registró sus eventos */
+
+  /* Hamburguesa -> X */
+  .site-header[data-menu-ready] .burger {
+    position: relative;
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin-left: -10px;
+    flex: none;
+  }
+  .line {
+    position: absolute;
+    left: 10px;
+    width: 24px;
+    height: 2px;
+    background: var(--color-text);
+    transition: transform 300ms var(--ease), opacity 300ms var(--ease);
+  }
+  .line:nth-child(1) {
+    top: 15px;
+  }
+  .line:nth-child(2) {
+    top: 21px;
+  }
+  .line:nth-child(3) {
+    top: 27px;
+  }
+  .burger[aria-expanded='true'] .line:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .burger[aria-expanded='true'] .line:nth-child(2) {
+    opacity: 0;
+  }
+  .burger[aria-expanded='true'] .line:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Menú a pantalla completa */
+  .site-header[data-menu-ready] .menu {
+    position: fixed;
+    inset: 0;
+    height: auto;
+    z-index: -1;
+    padding: calc(var(--header-h) + var(--space-7)) var(--gutter) var(--space-7);
+    background: var(--color-bg);
+    display: flex;
+    align-items: safe center;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 300ms var(--ease), visibility 0s linear 300ms;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .site-header[data-menu-ready] .menu.is-open {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+  .site-header[data-menu-ready] ul {
+    display: block;
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+  .site-header[data-menu-ready] .menu a {
+    display: inline-block;
+    white-space: normal;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 9vw, 5rem);
+    line-height: 1.2;
+  }
+  .site-header[data-menu-ready] .menu a:hover,
+  .site-header[data-menu-ready] .menu a[aria-current='page'] {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  :global(html[data-theme='light']) .site-header[data-menu-ready] .menu a:hover,
+  :global(html[data-theme='light']) .site-header[data-menu-ready] .menu a[aria-current='page'] {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 8px;
+  }
+</style>
+
+<script>
+  function setupMenu() {
+    const header = document.querySelector<HTMLElement>('.site-header');
+    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const menu = document.querySelector<HTMLElement>('[data-menu]');
+    if (!header || !toggle || !menu) return;
+    const root = document.documentElement;
+    const links = Array.from(menu.querySelectorAll<HTMLAnchorElement>('[data-menu-link]'));
+    // Lo que queda fuera del menú mientras está abierto (la hamburguesa/X no).
+    const outside = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        'main, footer, .skip, .site-header .logo, .site-header .tools',
+      ),
+    );
+
+    const setOpen = (open: boolean, restoreFocus = true) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute(
+        'aria-label',
+        (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '',
+      );
+      menu.inert = !open;
+      outside.forEach((el) => (el.inert = open));
+      menu.classList.toggle('is-open', open);
+      root.style.overflow = open ? 'hidden' : '';
+      if (open) links[0]?.focus();
+      else if (restoreFocus) toggle.focus();
+    };
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    links.forEach((a) => a.addEventListener('click', () => setOpen(false, false)));
+
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (e.key === 'Tab') {
+        // Foco atrapado: botón + links del menú
+        const cycle = [toggle, ...links];
+        const idx = cycle.indexOf(document.activeElement as HTMLElement);
+        e.preventDefault();
+        const next = e.shiftKey
+          ? cycle[(idx <= 0 ? cycle.length : idx) - 1]
+          : cycle[(idx + 1) % cycle.length];
+        next.focus();
+      }
+    });
+
+    // Marca de "listo": solo después de registrar los eventos.
+    menu.inert = true;
+    header.setAttribute('data-menu-ready', '');
+  }
+  try {
+    setupMenu();
+  } catch {
+    /* sin menú interactivo, los links siguen visibles en el HTML */
+  }
+</script>
