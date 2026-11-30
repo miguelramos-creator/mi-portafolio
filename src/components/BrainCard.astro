@@ -12,7 +12,7 @@ const { href, title, description, exploreLabel, side } = Astro.props;
 const art: Record<Props['side'], string> = {
   left: '<path d="M80 12C54 6 30 22 30 44c-12 8-14 26-4 36-2 16 12 28 26 26 8 8 22 8 28 0Z"/><path d="M80 12v94"/><path d="M62 38h-18v14M62 62H46M62 84H48l-8-10"/><circle cx="44" cy="52" r="3"/><circle cx="46" cy="62" r="3"/><circle cx="40" cy="74" r="3"/><path d="M96 40h22l10 10M96 64h36M96 88h20l10-10"/><circle cx="128" cy="50" r="3"/><circle cx="132" cy="64" r="3"/><circle cx="126" cy="78" r="3"/>',
   right:
-    '<path d="M80 12c26-6 50 10 50 32 12 8 14 26 4 36 2 16-12 28-26 26-8 8-22 8-28 0Z"/><path d="M80 12v94"/><path d="M98 78V44l22-6v32"/><circle cx="92" cy="80" r="6"/><circle cx="114" cy="72" r="6"/><path d="M98 52l22-6"/><path d="M60 36c-6 0-10 4-10 10M60 62c-6 0-10 4-10 10"/><path d="M42 40v0M34 56v0" stroke-linecap="round"/>',
+    '<path d="M80 12c26-6 50 10 50 32 12 8 14 26 4 36 2 16-12 28-26 26-8 8-22 8-28 0Z"/><path d="M80 12v94"/><path d="M98 78V44l22-6v32"/><circle cx="92" cy="80" r="6"/><circle cx="114" cy="72" r="6"/><path d="M98 52l22-6"/><path d="M60 36c-6 0-10 4-10 10M60 62c-6 0-10 4-10 10"/><path d="M42 40v0M34 56v0" stroke-linecap="round"/><path d="M141.1 53.9A8 8 0 0 1 141.1 66.1M146.3 47.7A16 16 0 0 1 146.3 72.3M151.4 41.6A24 24 0 0 1 151.4 78.4"/>',
 };
 ---
 
@@ -96,12 +96,16 @@ const art: Record<Props['side'], string> = {
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
-    min-height: 20px;
+    min-height: 28px;
+  }
+  .word {
+    font-size: 1.0625rem;
+    letter-spacing: 0.14em;
   }
   .line {
     display: block;
-    width: 48px;
-    height: 1.5px;
+    width: 64px;
+    height: 2px;
     background: currentColor;
     transform: scaleX(0);
     transform-origin: left;

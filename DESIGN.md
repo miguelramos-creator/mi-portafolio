@@ -141,7 +141,7 @@ Escala (móvil → escritorio, con `clamp()`):
 ### Cursor personalizado (Juxto)
 - Círculo de 16px blanco con `mix-blend-mode: difference`, así se ve negro sobre fondo claro y blanco sobre oscuro automáticamente.
 - Sobre una imagen o tarjeta clicable crece a 80px, se vuelve semitransparente y muestra **"VIEW"** dentro.
-- Solo en dispositivos con ratón (`(hover: hover) and (pointer: fine)`). En pantallas táctiles se usa el cursor normal.
+- Solo en dispositivos con ratón (`(hover: hover) and (pointer: fine)`). En pantallas táctiles se usa el cursor normal. Con ratón se oculta la flecha del sistema (`cursor: none` vía clase `has-cursor` en `<html>`); los campos de texto conservan su cursor y ahí el círculo se oculta.
 - Nunca oculta el foco de teclado. Con `prefers-reduced-motion`, el círculo se pega al ratón sin efecto de seguimiento retrasado.
 
 ## 6. Animaciones
