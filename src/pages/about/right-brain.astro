@@ -1,5 +1,351 @@
 ---
-import ComingSoon from '../../components/ComingSoon.astro';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoverArt from '../../components/CoverArt.astro';
+import { getLocaleFromUrl, t, localePath } from '../../i18n/utils';
+
+const locale = getLocaleFromUrl(Astro.url);
+const data = (await getEntry('about-right', locale)) ?? (await getEntry('about-right', 'en'));
+const d = data!.data;
+
+// Íconos lineales propios (viewBox 48x48)
+const icons: Record<string, string> = {
+  guitar:
+    '<path d="M30 18l10-10M36 6l6 6"/><path d="M28 20c-4-2-8 0-9 4-5-1-10 3-9 9 1 6 8 9 14 6 5-3 7-8 6-12 4-1 6-5 4-8"/><circle cx="19" cy="31" r="2.5"/>',
+  vihuela:
+    '<path d="M32 16l9-9M37 5l6 6"/><path d="M29 19c-3-1-6 1-7 4-4 0-8 3-7 8 1 5 7 8 12 5 4-3 5-7 5-10 3-1 4-4 3-6"/><circle cx="22" cy="30" r="2"/>',
+  guitarron:
+    '<path d="M31 17l10-10M36 5l7 7"/><path d="M27 21c-4-3-10-1-12 3-6 0-11 5-9 11 2 6 10 9 17 5 5-3 6-8 5-12 4-1 6-5 4-8"/><circle cx="19" cy="33" r="3"/>',
+  vocals:
+    '<rect x="17" y="5" width="14" height="22" rx="7"/><path d="M11 22a13 13 0 0 0 26 0M24 35v8M17 43h14"/>',
+};
 ---
 
-<ComingSoon titleKey="about.right.title" />
+<BaseLayout
+  locale={locale}
+  title={`${t(locale, 'about.right.title')} | ${t(locale, 'site.title')}`}
+>
+  <div class="container page">
+    <header class="head">
+      <a class="back" href={localePath(locale, '/about')}>{t(locale, 'about.back')}</a>
+      <h1 data-blur-in>{t(locale, 'about.right.title')}</h1>
+      <p class="lead" data-reveal>{d.intro}</p>
+    </header>
+
+    <section class="block" aria-labelledby="listening-title">
+      <h2 id="listening-title" data-reveal>{t(locale, 'about.listening.title')}</h2>
+      <ul class="shelf albums" role="list">
+        {
+          d.albums.map((a, i) => (
+            <li data-reveal style={`--d: ${i * 80}ms`}>
+              <CoverArt title={a.title} ratio="1:1" variant={a.variant} motif={a.motif} />
+              <p class="item-title" lang={a.lang}>{a.title}</p>
+              <p class="item-sub">{a.artist}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="reading-title">
+      <h2 id="reading-title" data-reveal>{t(locale, 'about.reading.title')}</h2>
+      <ul class="shelf books" role="list">
+        {
+          d.books.map((b, i) => (
+            <li data-reveal style={`--d: ${i * 80}ms`}>
+              <CoverArt title={b.title} ratio="2:3" variant={b.variant} motif={b.motif} />
+              <p class="item-title" lang={b.lang}>
+                {b.title}
+              </p>
+              <p class="item-sub">{b.author}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="instruments-title">
+      <h2 id="instruments-title" data-reveal>{t(locale, 'about.instruments.title')}</h2>
+      <div class="split">
+        <ul class="chips" role="list">
+          {
+            d.instruments.map((ins, i) => (
+              <li class="chip" data-reveal style={`--d: ${i * 80}ms`}>
+                <svg
+                  viewBox="0 0 48 48"
+                  width="28"
+                  height="28"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                  set:html={icons[ins.icon]}
+                />
+                <span>{ins.name}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="note" data-reveal style="--d: 320ms">{d.instrumentsNote}</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="languages-title">
+      <h2 id="languages-title" data-reveal>{t(locale, 'about.languages.title')}</h2>
+      <ul class="langs" role="list">
+        {
+          d.languages.map((l, i) => (
+            <li data-reveal style={`--d: ${i * 80}ms`}>
+              <span class="lang-name">{l.name}</span>
+              <span class="level label">
+                <span class="sr-only">{t(locale, 'about.level', { level: l.level })}</span>
+                <span aria-hidden="true">{l.level}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="write-title">
+      <h2 id="write-title" data-reveal>{t(locale, 'about.write.title')}</h2>
+      <article class="write" data-reveal>
+        <a class="write-link" href={localePath(locale, '/projects#ecriture')}>
+          {t(locale, 'about.write.cta')}
+        </a>
+        <p class="write-text">{d.write.text}</p>
+        <span class="explore label" aria-hidden="true">
+          <span class="line"></span><span class="word">{t(locale, 'about.explore')}</span>
+        </span>
+      </article>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-7) var(--section-gap);
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .back {
+    align-self: flex-start;
+    text-underline-offset: 4px;
+    color: var(--color-muted);
+  }
+  .back:hover {
+    color: var(--color-text);
+  }
+  .lead {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    color: var(--color-muted);
+    max-width: 48ch;
+  }
+  .block {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  /* Estantes de portadas */
+  .shelf {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .shelf li {
+    min-width: 0;
+  }
+  .albums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .books {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 768px) {
+    .albums {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .books {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .books {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .item-title {
+    margin-top: var(--space-3);
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .item-sub {
+    font-size: var(--fs-small);
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+  }
+
+  /* Instrumentos */
+  .split {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+  .chips {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5) var(--space-3) var(--space-4);
+    border: 1.5px solid var(--color-text);
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .note {
+    color: var(--color-muted);
+    max-width: 40ch;
+  }
+  @media (min-width: 768px) {
+    .split {
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-8);
+    }
+  }
+
+  /* Idiomas */
+  .langs {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--color-border);
+    max-width: 640px;
+  }
+  .langs li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--fs-lead);
+  }
+  .level {
+    padding: var(--space-1) var(--space-3);
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    letter-spacing: 0.08em;
+  }
+
+  /* What I write: tarjeta clicable */
+  .write {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-6);
+    min-height: 260px;
+    padding: var(--space-6);
+    border-radius: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transition: transform 300ms var(--ease);
+  }
+  .write-text {
+    color: var(--color-muted);
+    max-width: 36ch;
+  }
+  .write-link {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+    line-height: 1.05;
+    text-decoration: none;
+    align-self: flex-start;
+  }
+  .write-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+  }
+  .write-link:focus-visible {
+    outline: none;
+  }
+  .write:has(.write-link:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .explore {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 20px;
+  }
+  .line {
+    display: block;
+    width: 48px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms var(--ease);
+  }
+  .word {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 250ms var(--ease) 250ms, transform 250ms var(--ease) 250ms;
+  }
+  @media (hover: none) {
+    .line {
+      transform: none;
+    }
+    .word {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .write:hover .line,
+  .write:has(.write-link:focus-visible) .line {
+    transform: scaleX(1);
+  }
+  .write:hover .word,
+  .write:has(.write-link:focus-visible) .word {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: hover) {
+    .write:hover {
+      transform: translateY(-4px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .write:hover {
+      transform: none;
+    }
+    .line {
+      transform: scaleX(1);
+    }
+    .word {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

@@ -28,4 +28,30 @@ const skills = defineCollection({
   }),
 });
 
-export const collections = { 'about-bio': bio, 'about-research': research, 'about-skills': skills };
+const cover = {
+  title: z.string(),
+  variant: z.enum(['blue', 'yellow', 'pink', 'gray', 'blush']),
+  motif: z.enum(['circle', 'stripes', 'dots', 'diagonal', 'arc']),
+};
+
+const right = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/about-right' }),
+  schema: z.object({
+    intro: z.string(),
+    albums: z.array(z.object({ ...cover, artist: z.string(), lang: z.string().optional() })),
+    books: z.array(z.object({ ...cover, author: z.string(), lang: z.string().optional() })),
+    instruments: z.array(
+      z.object({ name: z.string(), icon: z.enum(['guitar', 'vihuela', 'guitarron', 'vocals']) }),
+    ),
+    instrumentsNote: z.string(),
+    languages: z.array(z.object({ name: z.string(), level: z.string() })),
+    write: z.object({ text: z.string() }),
+  }),
+});
+
+export const collections = {
+  'about-bio': bio,
+  'about-research': research,
+  'about-skills': skills,
+  'about-right': right,
+};

@@ -1,0 +1,33 @@
+{
+  "intro": "Outside the lab, I play guitar, vihuela and guitarrón, read philosophy and psychology, and write about French history and literature. Here's what's on my desk right now.",
+  "albums": [
+    { "title": "Hasta la Raíz", "lang": "es", "artist": "Natalia Lafourcade", "variant": "blue", "motif": "circle" },
+    { "title": "Future Nostalgia", "artist": "Dua Lipa", "variant": "pink", "motif": "stripes" },
+    { "title": "Discovery", "artist": "Daft Punk", "variant": "yellow", "motif": "dots" },
+    { "title": "La Clique", "lang": "es", "artist": "Jhayco", "variant": "gray", "motif": "diagonal" }
+  ],
+  "books": [
+    { "title": "Flow", "author": "Mihaly Csikszentmihalyi", "variant": "yellow", "motif": "circle" },
+    { "title": "Les mots et les choses", "author": "Michel Foucault", "lang": "fr", "variant": "gray", "motif": "stripes" },
+    { "title": "Abrégé de psychologie", "author": "Jean Delay & Pierre Pichot", "lang": "fr", "variant": "blush", "motif": "arc" },
+    { "title": "Livewired", "author": "David Eagleman", "variant": "blue", "motif": "dots" },
+    { "title": "Las mentiras de mis maestros", "author": "Luis González de Alba", "lang": "es", "variant": "pink", "motif": "diagonal" }
+  ],
+  "instruments": [
+    { "name": "Guitar", "icon": "guitar" },
+    { "name": "Vihuela", "icon": "vihuela" },
+    { "name": "Guitarrón", "icon": "guitarron" },
+    { "name": "Vocals", "icon": "vocals" }
+  ],
+  "instrumentsNote": "I played with Mariachi Osos Dorados at Baylor.",
+  "languages": [
+    { "name": "Spanish", "level": "C2" },
+    { "name": "English", "level": "C2" },
+    { "name": "French", "level": "C1" },
+    { "name": "Portuguese", "level": "B1" },
+    { "name": "German", "level": "A1" }
+  ],
+  "write": {
+    "text": "Literary analysis essays and books on French history, written for my French major."
+  }
+}

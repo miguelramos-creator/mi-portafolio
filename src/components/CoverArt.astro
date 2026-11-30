@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  ratio?: '1:1' | '2:3';
+  variant?: 'blue' | 'yellow' | 'pink' | 'gray' | 'blush';
+  motif?: 'circle' | 'stripes' | 'dots' | 'diagonal' | 'arc';
+  /** Portada real (opcional). Si existe, reemplaza la portada tipográfica. */
+  image?: ImageMetadata;
+}
+const { title, subtitle, ratio = '1:1', variant = 'blue', motif = 'circle', image } = Astro.props;
+
+// Detalles gráficos simples (viewBox 100x100, se recortan con slice)
+const motifs: Record<NonNullable<Props['motif']>, string> = {
+  circle: '<circle cx="74" cy="30" r="22"/><circle cx="74" cy="30" r="10" fill="currentColor" stroke="none"/>',
+  stripes: '<path d="M-5 18h110M-5 28h110M-5 38h110M-5 48h110"/>',
+  dots: '<g fill="currentColor" stroke="none"><circle cx="60" cy="14" r="3"/><circle cx="74" cy="14" r="3"/><circle cx="88" cy="14" r="3"/><circle cx="60" cy="28" r="3"/><circle cx="74" cy="28" r="3"/><circle cx="88" cy="28" r="3"/><circle cx="60" cy="42" r="3"/><circle cx="74" cy="42" r="3"/><circle cx="88" cy="42" r="3"/></g>',
+  diagonal: '<path d="M40 -5L105 60M55 -5L105 45M70 -5L105 30M25 -5L105 75"/>',
+  arc: '<path d="M30 52a30 30 0 0 1 60 0"/><path d="M42 52a18 18 0 0 1 36 0"/><path d="M54 52a6 6 0 0 1 12 0"/>',
+};
+---
+
+{
+  image ? (
+    <div class="cover" data-ratio={ratio}>
+      <Image src={image} alt="" widths={[240, 480]} sizes="(min-width: 1024px) 20vw, 45vw" />
+    </div>
+  ) : (
+    <div class="cover typo" data-ratio={ratio} data-variant={variant} aria-hidden="true">
+      <svg
+        class="motif"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="xMaxYMin meet"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        focusable="false"
+        set:html={motifs[motif]}
+      />
+      <div class="inner">
+        <span class="name">{title}</span>
+        {subtitle && <span class="sub">{subtitle}</span>}
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .cover {
+    position: relative;
+    width: 100%;
+    overflow: clip;
+    border-radius: 8px;
+    container-type: inline-size;
+  }
+  .cover[data-ratio='1:1'] {
+    aspect-ratio: 1 / 1;
+  }
+  .cover[data-ratio='2:3'] {
+    aspect-ratio: 2 / 3;
+  }
+  .cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .typo {
+    --bg: #49a5d9;
+    --fg: #121212; /* siempre texto oscuro: contraste >= 4.5:1 en todos los fondos */
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid rgba(18, 18, 18, 0.25);
+  }
+  /* Interior: los cqw se resuelven contra .cover (el contenedor), no contra sí mismo */
+  .inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 2cqw;
+    padding: 8cqw;
+    min-width: 0;
+  }
+  .typo[data-variant='yellow'] {
+    --bg: #fff250;
+  }
+  .typo[data-variant='pink'] {
+    --bg: #ea3598;
+  }
+  .typo[data-variant='gray'] {
+    --bg: #a4a4a4;
+  }
+  .typo[data-variant='blush'] {
+    --bg: #f2a7c5;
+  }
+  /* El motivo vive solo arriba y el texto abajo: nunca se superponen */
+  .motif {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 38%;
+    opacity: 0.7;
+  }
+  .cover[data-ratio='2:3'] .motif {
+    height: 34%;
+  }
+  .name {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 11cqw;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .sub {
+    font-size: 5.5cqw;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>

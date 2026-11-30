@@ -40,6 +40,13 @@ const en = {
   'about.right.desc': 'Music, books, instruments, languages and what I write.',
   'about.research.title': 'Research interests',
   'about.skills.title': 'Skills',
+  'about.listening.title': "What I'm listening to",
+  'about.reading.title': "What I'm reading",
+  'about.instruments.title': 'Instruments I play',
+  'about.languages.title': 'Languages I speak',
+  'about.write.title': 'What I write',
+  'about.write.cta': 'Écriture',
+  'about.level': 'Level {level}',
   'soon.text': 'This section is coming soon.',
   'soon.back': '← Back home',
 } as const;
