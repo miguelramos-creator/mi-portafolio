@@ -26,7 +26,9 @@ const en = {
   'footer.social': 'Profiles',
   'footer.copyright': '© {year} {name}. All rights reserved.',
   'home.tagline': 'Biomechanical engineer building low-cost devices that work with the body.',
-  'home.test': 'Test text: fonts, colors and scroll reveal are working.',
+  'home.sections': 'Site sections',
+  'soon.text': 'This section is coming soon.',
+  'soon.back': '← Back home',
 } as const;
 
 export type UiKey = keyof typeof en;

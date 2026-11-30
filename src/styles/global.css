@@ -177,6 +177,12 @@ html.js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
+html.js [data-reveal]:focus-within,
+html.js [data-reveal]:focus-visible {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
 html.js [data-blur-in] {
   opacity: 0;
   filter: blur(10px);
