@@ -17,8 +17,8 @@ interface Props {
 const { locale, slug, title, dates, summary, tags, cover, coverAlt } = Astro.props;
 ---
 
-<article class="card" data-cursor="view">
-  <div class="media">
+<article class="card">
+  <div class="media" data-cursor="view">
     <Image
       src={cover}
       alt={coverAlt}

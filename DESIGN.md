@@ -144,7 +144,7 @@ Escala (móvil → escritorio, con `clamp()`):
 
 ### Cursor personalizado (Juxto)
 - Círculo de 16px blanco con `mix-blend-mode: difference`, así se ve negro sobre fondo claro y blanco sobre oscuro automáticamente.
-- Sobre una imagen o tarjeta clicable crece a 80px, se vuelve semitransparente y muestra **"VIEW"** dentro.
+- Sobre una **imagen** clicable (solo la imagen, no el título, fechas, resumen ni etiquetas) el punto se transforma en una **píldora** blanca de ~96×40px (`border-radius: 999px`) con **"VIEW"** en MAYÚSCULAS (DM Sans 700, 16px, tracking 0.04em, texto negro), manteniendo `mix-blend-mode: difference`. Transición de 250ms: el punto escala a 0 y la píldora aparece (scale 0.6→1 + opacidad); con `prefers-reduced-motion` el cambio es instantáneo. Se marca la imagen con `data-cursor="view"`.
 - Solo en dispositivos con ratón (`(hover: hover) and (pointer: fine)`). En pantallas táctiles se usa el cursor normal. Con ratón se oculta la flecha del sistema (`cursor: none` vía clase `has-cursor` en `<html>`); los campos de texto conservan su cursor y ahí el círculo se oculta.
 - Nunca oculta el foco de teclado. Con `prefers-reduced-motion`, el círculo se pega al ratón sin efecto de seguimiento retrasado.
 
