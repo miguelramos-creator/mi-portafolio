@@ -60,6 +60,12 @@ const path = Astro.url.pathname.replace(/\/$/, '');
       }
     </ul>
   </nav>
+  <!-- Síncrono (antes del primer pintado): activa el modo menú ya cerrado, sin destello.
+       Sin JS no se ejecuta y los links quedan en la barra. -->
+  <script is:inline>
+    document.currentScript.parentElement.setAttribute('data-menu-ready', '');
+    document.currentScript.previousElementSibling.inert = true;
+  </script>
 </header>
 
 <style>
@@ -182,9 +188,12 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     align-items: safe center;
     visibility: hidden;
     opacity: 0;
-    transition: opacity 300ms var(--ease), visibility 0s linear 300ms;
     overflow-x: hidden;
     overflow-y: auto;
+  }
+  /* Transiciones solo tras la primera interacción (nunca en la carga) */
+  .site-header[data-menu-ready][data-menu-anim] .menu {
+    transition: opacity 300ms var(--ease), visibility 0s linear 300ms;
   }
   .site-header[data-menu-ready] .menu.is-open {
     visibility: visible;
@@ -226,14 +235,13 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     if (!header || !toggle || !menu) return;
     const root = document.documentElement;
     const links = Array.from(menu.querySelectorAll<HTMLAnchorElement>('[data-menu-link]'));
-    // Lo que queda fuera del menú mientras está abierto (la hamburguesa/X no).
-    const outside = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        'main, footer, .skip, .site-header .logo, .site-header .tools',
-      ),
-    );
+    const logo = header.querySelector<HTMLAnchorElement>('.logo');
+    // Lo que queda fuera del menú mientras está abierto (la barra del header NO).
+    const outside = Array.from(document.querySelectorAll<HTMLElement>('main, footer, .skip'));
 
     const setOpen = (open: boolean, restoreFocus = true) => {
+      // Las transiciones se activan solo desde la primera interacción
+      header.setAttribute('data-menu-anim', '');
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute(
         'aria-label',
@@ -250,6 +258,9 @@ const path = Astro.url.pathname.replace(/\/$/, '');
 
     toggle.addEventListener('click', () => setOpen(!isOpen()));
     links.forEach((a) => a.addEventListener('click', () => setOpen(false, false)));
+    logo?.addEventListener('click', () => {
+      if (isOpen()) setOpen(false, false);
+    });
 
     document.addEventListener('keydown', (e) => {
       if (!isOpen()) return;
@@ -259,8 +270,12 @@ const path = Astro.url.pathname.replace(/\/$/, '');
         return;
       }
       if (e.key === 'Tab') {
-        // Foco atrapado: botón + links del menú
-        const cycle = [toggle, ...links];
+        // Foco atrapado: barra del header (botón, nombre, herramientas) + links del menú
+        const cycle = Array.from(
+          header.querySelectorAll<HTMLElement>(
+            '.bar a[href], .bar button:not([disabled]), .bar select, .bar [tabindex]:not([tabindex="-1"]), [data-menu-link]',
+          ),
+        ).filter((el) => el.getClientRects().length > 0);
         const idx = cycle.indexOf(document.activeElement as HTMLElement);
         e.preventDefault();
         const next = e.shiftKey
@@ -270,7 +285,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
       }
     });
 
-    // Marca de "listo": solo después de registrar los eventos.
+    // Ya registrados los eventos: el estado cerrado lo puso el script en línea.
     menu.inert = true;
     header.setAttribute('data-menu-ready', '');
   }
@@ -278,5 +293,8 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     setupMenu();
   } catch {
     /* sin menú interactivo, los links siguen visibles en el HTML */
+    document.querySelector('.site-header')?.removeAttribute('data-menu-ready');
+    const m = document.querySelector<HTMLElement>('[data-menu]');
+    if (m) m.inert = false;
   }
 </script>
