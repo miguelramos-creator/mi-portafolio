@@ -12,7 +12,7 @@ Portafolio de ingeniería/investigación **minimalista y oscuro por defecto** (J
 - Movimiento suave, nunca molesto; todo funciona sin animaciones.
 
 ## 2. Colores
-Base: Juxto. Toques de color: Carter. El tema se elige según el sistema del visitante y luego se recuerda lo que elija en el botón.
+Base: Juxto. Toques de color: Carter. **Oscuro por defecto** para todos los visitantes (no depende del sistema); el botón permite cambiar a claro y se recuerda la elección en sus siguientes visitas.
 
 | Token | Oscuro | Claro | Uso | Origen |
 |---|---|---|---|---|
