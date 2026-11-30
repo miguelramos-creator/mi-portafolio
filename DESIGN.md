@@ -45,7 +45,7 @@ Solo **2 familias** (regla de `web-tecnico`): Bodoni Moda + DM Sans. Se comparó
 | Uso | Fuente | Peso | Estilo | Origen |
 |---|---|---|---|---|
 | Tu nombre / logo | **DM Sans** | 800 | minúsculas, tracking `-0.05em` | Logo de Juxto (Helvetica Neue Bold, de pago → DM Sans 800 apretada) |
-| Títulos de página y de sección | **Bodoni Moda** | 400 (500 en tamaños pequeños) | sentence case | Marco |
+| Títulos de página y de sección | **Bodoni Moda** | **700** (negrita: se lee mejor en modo claro; probado en vista previa) | sentence case | Marco |
 | Cuerpo, menú, botones, formularios | **DM Sans** | 400 / 500 / 700 | — | Juxto (la usa en su sitio) |
 | Etiquetas pequeñas (fechas, "Explore", "VIEW") | DM Sans | 500 | MAYÚSCULAS, tracking `0.08em` | Juxto |
 
@@ -54,13 +54,13 @@ Escala (móvil → escritorio, con `clamp()`):
 | Nivel | Móvil | Escritorio | Peso | Interlineado | Fuente |
 |---|---|---|---|---|---|
 | Nombre (hero) | 56px | 160px | 800 | 0.9 | DM Sans |
-| Título de página (h1) | 44px | 96px | 400 | 1.0 | Bodoni Moda |
-| Título de sección (h2) | 32px | 56px | 400 | 1.1 | Bodoni Moda |
+| Título de página (h1) | 44px | 96px | 700 | 1.0 | Bodoni Moda |
+| Título de sección (h2) | 32px | 56px | 700 | 1.1 | Bodoni Moda |
 | Subtítulo / intro | 20px | 24px | 400 | 1.6 | DM Sans |
 | h3 (puesto, proyecto) | 20px | 22px | 700 | 1.3 | DM Sans |
 | Cuerpo | 16px | 18px | 400 | 1.65 | DM Sans |
 | Pequeño / etiqueta | 13px | 14px | 500 | 1.4 | DM Sans |
-| Número de métrica | 48px | 64px | 400 | 1.0 | Bodoni Moda |
+| Número de métrica | 48px | 64px | 700 | 1.0 | Bodoni Moda |
 
 ## 4. Espaciado y layout
 - Escala: `4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128` px (tokens `--space-1` … `--space-10`).
@@ -167,7 +167,7 @@ Idiomas: **inglés principal** (`/`), español (`/es/`) y francés (`/fr/`), con
 1. **Inicio** (Carter): tu nombre grande y un subtítulo corto centrados, con texto desenfocado (Juxto). Debajo, las 5 carpetas. Nada más. Footer.
 2. **About**: foto con texto corto al lado (Juxto). Collage de imágenes asimétrico que ocupa ~75 % del ancho, con solapes y huecos (Carter about-1). Debajo, dos imágenes clicables, **Left brain** y **Right brain** (tu idea):
    - *Left brain* → research interests y skills apiladas (Juxto).
-   - *Right brain* → gustos personales: "What I'm listening to" (portadas de álbumes en grid 2×2), libros, etc., con nombre y autor o año debajo (Carter about-2).
+   - *Right brain* → gustos personales (Carter about-2): "What I'm listening to" (4 álbumes, cuadrados), "What I'm reading" (5 libros, 2:3; en escritorio fila de 5, en móvil 2 columnas), instrumentos, idiomas y "What I write" (lleva a la sección Écriture de Projects). Nombre y autor o año debajo de cada portada.
 3. **Projects**: intro centrada y proyectos de ingeniería organizados en tarjetas, en filas de 3 (Marco engineering), con los hovers de Juxto/Berlanga y el cursor "VIEW".
    - **Página de cada proyecto** (Juxto atlas): título grande, texto que sale de detrás de las imágenes, **videos incrustados** (`<video>` propio o YouTube en modo lite), **visor 3D** en Prothesia Foot, y al final **"Other projects"** con las mismas tarjetas y efectos.
 4. **Experience**: entradas de CV a dos columnas (Juxto), primero Experience y luego Education (Juxto education). Al final, botones "Download CV" (PDF) y "Contact", con vista previa del CV como imagen en la página (Marco resume).
