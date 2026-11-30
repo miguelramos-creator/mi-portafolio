@@ -1,0 +1,119 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getLocaleFromUrl, t } from '../../i18n/utils';
+
+const locale = getLocaleFromUrl(Astro.url);
+const all = await getCollection('projects');
+const inLocale = all.filter((p) => p.id.startsWith(`${locale}/`));
+const projects = (inLocale.length ? inLocale : all.filter((p) => p.id.startsWith('en/'))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t(locale, 'nav.projects')} | ${t(locale, 'site.title')}`}
+>
+  <div class="container page">
+    <header class="head">
+      <h1 data-blur-in>{t(locale, 'nav.projects')}</h1>
+      <p class="lead" data-reveal>{t(locale, 'projects.intro')}</p>
+    </header>
+
+    <section class="engineering" aria-labelledby="engineering-title">
+      <h2 id="engineering-title" data-reveal>{t(locale, 'projects.engineering.title')}</h2>
+      <ul class="grid" role="list">
+        {
+          projects.map((p, i) => (
+            <li data-reveal style={`--d: ${(i % 3) * 80}ms`}>
+              <ProjectCard
+                locale={locale}
+                slug={p.id.split('/')[1]}
+                title={p.data.title}
+                dates={p.data.dates}
+                summary={p.data.summary}
+                tags={p.data.tags}
+                cover={p.data.cover}
+                coverAlt={p.data.coverAlt}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="ecriture" class="ecriture" aria-labelledby="ecriture-title">
+      <h2 id="ecriture-title" lang="fr" data-reveal>{t(locale, 'projects.ecriture.title')}</h2>
+      <p class="lead" data-reveal>{t(locale, 'projects.ecriture.intro')}</p>
+      <p class="soon" data-reveal>{t(locale, 'projects.ecriture.soon')}</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-7) var(--section-gap);
+    display: flex;
+    flex-direction: column;
+    gap: var(--title-gap);
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    text-align: center;
+  }
+  .lead {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    color: var(--color-muted);
+    max-width: 52ch;
+  }
+  .engineering {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+  .grid > li {
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Écriture: separada de ingeniería */
+  .ecriture {
+    scroll-margin-top: calc(var(--header-h) + var(--space-5));
+    margin-top: var(--section-gap);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .soon {
+    align-self: flex-start;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-muted);
+  }
+</style>

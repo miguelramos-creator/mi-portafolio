@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import ComingSoon from '../../components/ComingSoon.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('projects');
+  return all
+    .filter((p) => p.id.startsWith('en/'))
+    .map((p) => ({ params: { slug: p.id.split('/')[1] }, props: { title: p.data.title } }));
+}
+
+const { title } = Astro.props;
+---
+
+<ComingSoon title={title} backPath="/projects" backKey="projects.back" />

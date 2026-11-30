@@ -49,7 +49,25 @@ const right = defineCollection({
   }),
 });
 
+const projects = defineCollection({
+  // Un archivo por idioma y proyecto: src/content/projects/<locale>/<slug>.md
+  loader: glob({ pattern: '*/*.md', base: './src/content/projects' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      order: z.number(),
+      dates: z.string(),
+      role: z.string(),
+      org: z.string().optional(),
+      summary: z.string(),
+      tags: z.array(z.string()),
+      cover: image(),
+      coverAlt: z.string(),
+    }),
+});
+
 export const collections = {
+  projects,
   'about-bio': bio,
   'about-research': research,
   'about-skills': skills,

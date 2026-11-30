@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CustomCursor from '../components/CustomCursor.astro';
 import { t } from '../i18n/utils';
 import type { Locale } from '../i18n/ui';
 
@@ -49,6 +50,7 @@ const description = Astro.props.description ?? t(locale, 'site.description');
       <slot />
     </main>
     <Footer locale={locale} />
+    <CustomCursor locale={locale} />
     <script>
       import '../scripts/animations';
     </script>

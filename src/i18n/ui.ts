@@ -47,6 +47,16 @@ const en = {
   'about.write.title': 'What I write',
   'about.write.cta': 'Écriture',
   'about.level': 'Level {level}',
+  'projects.intro':
+    'From prosthetics to wearable biosensors and maternal–fetal monitoring, these are the projects where I work on keeping devices affordable and serviceable in low-resource settings.',
+  'projects.engineering.title': 'Engineering',
+  'projects.tags': 'Topics',
+  'projects.view': 'View',
+  'projects.back': '← Back to Projects',
+  'projects.ecriture.title': 'Écriture',
+  'projects.ecriture.intro':
+    'Essays in literary analysis and books on the history of France, written in French for my French major.',
+  'projects.ecriture.soon': 'The texts will be published here soon.',
   'soon.text': 'This section is coming soon.',
   'soon.back': '← Back home',
 } as const;

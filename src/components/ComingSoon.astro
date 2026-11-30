@@ -4,18 +4,24 @@ import { getLocaleFromUrl, t, localePath } from '../i18n/utils';
 import type { UiKey } from '../i18n/ui';
 
 interface Props {
-  titleKey: UiKey;
+  /** Clave de traducción del título (secciones). */
+  titleKey?: UiKey;
+  /** Título ya traducido (p. ej. el de un proyecto). Tiene prioridad sobre titleKey. */
+  title?: string;
+  /** Ruta de regreso (por defecto, el inicio) y la clave de su texto. */
+  backPath?: string;
+  backKey?: UiKey;
 }
-const { titleKey } = Astro.props;
+const { titleKey, title: titleText, backPath = '/', backKey = 'soon.back' } = Astro.props;
 const locale = getLocaleFromUrl(Astro.url);
-const title = t(locale, titleKey);
+const title = titleText ?? (titleKey ? t(locale, titleKey) : '');
 ---
 
 <BaseLayout locale={locale} title={`${title} | ${t(locale, 'site.title')}`}>
   <div class="soon container">
     <h1>{title}</h1>
     <p>{t(locale, 'soon.text')}</p>
-    <a href={localePath(locale, '/')}>{t(locale, 'soon.back')}</a>
+    <a href={localePath(locale, backPath)}>{t(locale, backKey)}</a>
   </div>
 </BaseLayout>
 
