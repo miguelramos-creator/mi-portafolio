@@ -1,0 +1,13 @@
+// Cloudflare Workers con archivos estáticos (sin código de servidor).
+// Cloudflare ejecuta `npm run build` (genera ./dist) y luego `npx wrangler deploy`.
+{
+  "name": "mi-portafolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Si una página no existe, se sirve dist/404.html con código 404 (la página 404 se crea en las tareas técnicas).
+    "not_found_handling": "404-page",
+    // /about/ y /about sirven la misma página sin redirecciones raras.
+    "html_handling": "auto-trailing-slash"
+  }
+}

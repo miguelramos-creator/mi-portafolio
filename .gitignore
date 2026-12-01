@@ -34,3 +34,6 @@ referencias/
 
 # skills descargadas pendientes de auditar (no subir)
 skills-revisar/
+
+# cache local de Cloudflare Wrangler
+.wrangler/
