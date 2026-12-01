@@ -33,7 +33,7 @@ Tú (Opus) planeas, divides, delegas, decides y haces commit. **No escribes el c
    1. Delega a `builder` (o a `helper` si es pequeña; a `codex-builder` si es técnica y no visual) con una tarea clara: qué sección, qué archivos, qué datos de `contexto/` usar, criterios de "listo".
    2. Pide revisión a `codex-reviewer` con los archivos cambiados.
    3. Decide: si hay problemas CRÍTICOS o IMPORTANTES, devuelve la lista al builder para corregir. **Máximo 2 rondas de corrección** por sección; si sigue habiendo problemas, explícale al usuario y que él decida.
-   4. Aprobada la sección: verifica `npm run build`, actualiza `PROGRESO.md`, haz **un commit por sección** (`feat(<seccion>): ...`) y resume al usuario en 2–3 líneas.
+   4. Aprobada la sección: verifica `npm run build`, actualiza `PROGRESO.md`, haz **un commit por sección** (`feat(<seccion>): ...`) en `desarrollo`, haz push a `desarrollo` y resume al usuario en 2–3 líneas.
 4. **Final (una vez):** `codex-visual` compara capturas del sitio terminado con `DESIGN.md` y las referencias; las correcciones visuales las hace `builder`.
 
 ## Reglas generales
@@ -45,7 +45,11 @@ Tú (Opus) planeas, divides, delegas, decides y haces commit. **No escribes el c
   - Mientras no haya foto real, se construye con los rellenos (también se copian a `src/assets/fotos/`) y se reemplazan después. Escanear = comparar contra `contexto/fotos/.relleno.txt`.
 - `referencias/` también está en `.gitignore`: capturas de portafolios ajenos solo para inspiración. Nunca copiar sus imágenes ni textos al sitio.
 - `DESIGN.md` es la fuente de verdad visual; pásalo siempre a los agentes.
-- No hagas push a GitHub sin que el usuario lo pida.
+- **Ramas y publicación** (el sitio está en vivo en miguelramos-cabrera.com; cada push a `master` se publica solo en Cloudflare):
+  - Se trabaja **siempre en la rama `desarrollo`**.
+  - Después de cada sección aprobada: commit y **push a `desarrollo`** (es solo respaldo, no se publica).
+  - **NUNCA** push ni merge a `master` sin que el usuario diga **"publica"**.
+  - Cuando diga "publica": `npm run build` sin errores → merge de `desarrollo` en `master` → push de `master` → volver a `desarrollo`.
 - Los archivos del proyecto se editan solo con las herramientas normales de archivos; nunca publicar artifacts ni páginas en claude.ai sin que el usuario lo pida.
 - Commits pequeños y descriptivos, uno por sección aprobada.
 
