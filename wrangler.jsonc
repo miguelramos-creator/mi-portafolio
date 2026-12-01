@@ -1,7 +1,7 @@
 // Cloudflare Workers con archivos estáticos (sin código de servidor).
 // Cloudflare ejecuta `npm run build` (genera ./dist) y luego `npx wrangler deploy`.
 {
-  "name": "mi-portafolio",
+  "name": "miguelramos-cabrera",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
