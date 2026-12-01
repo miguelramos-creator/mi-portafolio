@@ -86,6 +86,25 @@ const right = defineCollection({
   }),
 });
 
+const cvEntry = z.object({
+  title: z.string(),
+  place: z.string(),
+  location: z.string(),
+  dates: z.string(),
+  summary: z.string(),
+  // Slugs de proyectos relacionados (/projects/<slug>)
+  projects: z.array(z.string()),
+});
+
+const experience = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/experience' }),
+  schema: z.object({
+    intro: z.string(),
+    experience: z.array(cvEntry).min(1),
+    education: z.array(cvEntry).min(1),
+  }),
+});
+
 const projects = defineCollection({
   // Un archivo por idioma y proyecto: src/content/projects/<locale>/<slug>.md
   loader: glob({ pattern: '*/*.md', base: './src/content/projects' }),
@@ -112,4 +131,5 @@ export const collections = {
   'about-research': research,
   'about-skills': skills,
   'about-right': right,
+  experience,
 };

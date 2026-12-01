@@ -68,6 +68,12 @@ const en = {
   'projects.ecriture.intro':
     'Essays in literary analysis and books on the history of France, written in French for my French major.',
   'projects.ecriture.soon': 'The texts will be published here soon.',
+  'experience.experience.title': 'Experience',
+  'experience.education.title': 'Education',
+  'experience.related': 'Related project',
+  'experience.cv.download': 'Download CV',
+  'experience.cv.soon': 'CV coming soon',
+  'experience.cv.contact': 'Contact',
   'soon.text': 'This section is coming soon.',
   'soon.back': '← Back home',
 } as const;

@@ -1,0 +1,71 @@
+{
+  "intro": "Research roles and clinical and industry internships, followed by my education.",
+  "experience": [
+    {
+      "title": "Lead Researcher",
+      "place": "Baylor Research and Innovation Collaborative (BRIC)",
+      "location": "Waco, TX",
+      "dates": "Aug 2026 – Present",
+      "summary": "I develop a flexible piezoresistive sensor that gives prosthetic hands tactile feedback for grip control and slip detection. The sensing film is a porous MoS₂/graphene composite with a linear response and under 2% hysteresis. I'm now extending it into a four-quadrant shear sensor for the limb–socket interface, and a first-author manuscript is in preparation.",
+      "projects": ["tactile-sensor"]
+    },
+    {
+      "title": "R&D, Materials and Manufacturing Engineering Intern",
+      "place": "OMIUS",
+      "location": "Veracruz, MX",
+      "dates": "May – Aug 2026",
+      "summary": "I designed and validated an Arduino-based turbidity system to check solvent contamination. I also developed a multi-stage isopropyl alcohol purification process that cut water content from about 11% to 3–4% and reduced alcohol costs sixfold.",
+      "projects": ["omius-internship"]
+    },
+    {
+      "title": "Researcher and Lab Assistant",
+      "place": "Baylor Research and Innovation Collaborative (BRIC)",
+      "location": "Waco, TX",
+      "dates": "Jan 2025 – May 2026",
+      "summary": "I designed a reusable wearable cortisol biosensor with printed GNP, Ag/AgCl and MXene electrodes and cortisol-specific aptamers, to monitor stress through sweat. I also designed a microfluidic collector in SolidWorks, printed in PDMS in a cleanroom, and developed a porous chitosan hydrogel with a 500% absorption rate.",
+      "projects": ["cortisol-biosensor", "microfluidic-collector"]
+    },
+    {
+      "title": "Hearing Aid Specialist Intern",
+      "place": "Audiologica",
+      "location": "Veracruz, MX",
+      "dates": "Dec 2024 – Jan 2025",
+      "summary": "I performed 30+ diagnostic hearing evaluations and helped bring Video Frenzel goggles into vestibular diagnostics. I programmed and calibrated 25+ hearing aids using test data and patient feedback, and managed records for 50+ patients.",
+      "projects": []
+    },
+    {
+      "title": "Researcher and Lab Assistant",
+      "place": "Baylor University, Physics Department",
+      "location": "Waco, TX",
+      "dates": "May – Aug 2024",
+      "summary": "In a gait study, I evaluated how several prosthetic foot prototypes performed on different walking surfaces. I measured material deformation under load with marker-based motion capture processed in IDL, and analyzed the tensile and stress–strain behavior of the components to inform design decisions.",
+      "projects": []
+    },
+    {
+      "title": "Surgical Assistant and Clinic Manager",
+      "place": "La Luz Medical Clinic",
+      "location": "Veracruz, MX",
+      "dates": "May – Aug 2023",
+      "summary": "I assisted in 40+ laparoscopic procedures as camera operator. Under a surgeon's supervision, I modified the camera control software so an Xbox controller could position the camera freely instead of fixed presets, widening the usable field of view by about 35%. I also translated medical communication between Spanish, French, English and Portuguese.",
+      "projects": []
+    }
+  ],
+  "education": [
+    {
+      "title": "B.S. in Mechanical Engineering, Biomechanics concentration",
+      "place": "Baylor University",
+      "location": "Waco, TX",
+      "dates": "Expected May 2027",
+      "summary": "Secondary major in French and minor in Mathematics. I'm in the accelerated B.S./M.S. (4+1) program in Biomedical Engineering. GPA 3.70, Dean's List three times. Honor societies: Alpha Lambda Delta, Pi Tau Sigma (Mechanical Engineering) and Pi Delta Phi (French).",
+      "projects": []
+    },
+    {
+      "title": "Associate of Arts in Graphic Design",
+      "place": "Computación del Golfo",
+      "location": "Veracruz, MX",
+      "dates": "Dec 2021",
+      "summary": "",
+      "projects": []
+    }
+  ]
+}

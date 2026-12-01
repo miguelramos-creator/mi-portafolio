@@ -1,5 +1,213 @@
 ---
-import ComingSoon from '../components/ComingSoon.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+import { getEntry, getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLocaleFromUrl, t, localePath } from '../i18n/utils';
+
+const locale = getLocaleFromUrl(Astro.url);
+const entry = (await getEntry('experience', locale)) ?? (await getEntry('experience', 'en'));
+const d = entry!.data;
+
+// Títulos de proyectos para los enlaces relacionados
+const all = await getCollection('projects');
+const inLocale = all.filter((p) => p.id.startsWith(`${locale}/`));
+const pool = inLocale.length ? inLocale : all.filter((p) => p.id.startsWith('en/'));
+const projectTitle = (slug: string) => pool.find((p) => p.id.split('/')[1] === slug)?.data.title;
+
+// El botón de CV solo aparece como enlace si el PDF existe al compilar.
+const cvPath = '/cv/CV_publico.pdf';
+const hasCv = fs.existsSync(path.join(process.cwd(), 'public', 'cv', 'CV_publico.pdf'));
+
+const blocks = [
+  { key: 'experience', items: d.experience },
+  { key: 'education', items: d.education },
+] as const;
 ---
 
-<ComingSoon titleKey="nav.experience" />
+<BaseLayout
+  locale={locale}
+  title={`${t(locale, 'nav.experience')} | ${t(locale, 'site.title')}`}
+>
+  <div class="container page">
+    <header class="head">
+      <h1 data-blur-in>{t(locale, 'nav.experience')}</h1>
+      <p class="lead" data-reveal>{d.intro}</p>
+    </header>
+
+    {
+      blocks.map((b) => (
+        <section class="block" aria-labelledby={`${b.key}-title`}>
+          <h2 id={`${b.key}-title`} data-reveal>
+            {t(locale, `experience.${b.key}.title` as const)}
+          </h2>
+          <ul class="entries" role="list">
+            {b.items.map((e, i) => (
+              <li class="entry" data-reveal style={`--d: ${(i % 2) * 80}ms`}>
+                <div class="meta">
+                  <h3>{e.title}</h3>
+                  <p class="muted">{e.place}</p>
+                  <p class="muted">{e.location}</p>
+                  <p class="muted date">{e.dates}</p>
+                </div>
+                <div class="body">
+                  {e.summary && <p>{e.summary}</p>}
+                  {e.projects.length > 0 && (
+                    <ul class="related" role="list">
+                      {e.projects.map((slug) => {
+                        const title = projectTitle(slug);
+                        return (
+                          title && (
+                            <li>
+                              <span class="label muted">{t(locale, 'experience.related')}</span>
+                              <a href={localePath(locale, `/projects/${slug}`)}>{title}</a>
+                            </li>
+                          )
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <div class="actions" data-reveal>
+      {
+        hasCv ? (
+          <a class="btn solid" href={cvPath} download>
+            {t(locale, 'experience.cv.download')}
+          </a>
+        ) : (
+          <span class="btn solid disabled" aria-disabled="true">
+            {t(locale, 'experience.cv.soon')}
+          </span>
+        )
+      }
+      <a class="btn line" href={localePath(locale, '/contact')}>{t(locale, 'experience.cv.contact')}</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-7) var(--section-gap);
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .lead {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    color: var(--color-muted);
+    max-width: 52ch;
+  }
+  .block {
+    display: grid;
+    gap: var(--title-gap);
+  }
+  .entries {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-block: var(--space-7);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .meta h3 {
+    margin-bottom: var(--space-2);
+  }
+  .muted {
+    color: var(--color-muted);
+  }
+  .date {
+    font-weight: 500;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+  .related {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+  .related li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+  .related a {
+    text-underline-offset: 4px;
+    font-weight: 500;
+  }
+  @media (min-width: 768px) {
+    .entry {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+    }
+  }
+
+  /* Botones (DESIGN: píldora, 46px, sólido + línea) */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding-inline: var(--space-5);
+    border-radius: 999px;
+    border: 1.5px solid var(--color-text);
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 200ms var(--ease), background-color 200ms var(--ease);
+  }
+  .solid {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  .line {
+    background: transparent;
+    color: var(--color-text);
+  }
+  a.solid:hover {
+    opacity: 0.85;
+  }
+  .line:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  .btn.disabled {
+    background: transparent;
+    color: var(--color-muted);
+    border-color: var(--color-border);
+    border-style: dashed;
+    cursor: default;
+  }
+</style>
