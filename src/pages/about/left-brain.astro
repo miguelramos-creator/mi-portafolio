@@ -140,11 +140,13 @@ const skillList = skills?.data.items ?? [];
     border-radius: 16px;
     background: var(--card-bg);
     color: var(--card-fg);
-    border: 1px solid transparent;
+    border: 1px solid var(--card-border);
+    /* sombra sutil hacia arriba: marca la superposición al apilarse */
+    box-shadow: 0 -6px 14px -8px rgba(0, 0, 0, 0.45);
   }
   :global(:root[data-theme='light']) .skill {
     --card-bg: #ffffff;
-    border-color: var(--color-border);
+    box-shadow: none;
   }
   .skill-text {
     display: flex;

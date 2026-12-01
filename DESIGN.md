@@ -109,7 +109,7 @@ Escala (móvil → escritorio, con `clamp()`):
 - **Sin página propia** (Berlanga): en hover aparece encima una capa `rgba(0,0,0,.6)` con título y detalles centrados. En móvil esa capa se muestra al tocar.
 
 ### Tarjeta de skill (Juxto)
-- Rectángulo de fondo `#EEEEEE` (en claro, `#FFFFFF` con borde), radio 16px, padding 24px y alto mínimo 140px.
+- Rectángulo de fondo `#EEEEEE` (en claro, `#FFFFFF`), borde 1px con el token `--card-border` (`#BDBDBD` en oscuro, para separar las tarjetas al apilarse, más una sombra sutil hacia arriba; en claro = `--color-border`), radio 16px, padding 24px y alto mínimo 140px.
 - Nombre en h3 y una línea de descripción a la izquierda; logo o ícono de 64px a la derecha.
 - Software → su logo; skills que no son software → un ícono lineal.
 - Los íconos lineales llevan color (solo el ícono, la tarjeta no cambia): tokens `--skill-*` con trazo profundo derivado de la paleta (azul `#1F6FA8`, ocre `#8F6A00`, magenta `#C2185B`, pizarra `#5E6A75`, rosa `#A0447E`, violeta `#7B3FA0`), todos ≥ 4.2:1 sobre `#EEEEEE` y `#FFFFFF`, con relleno suave al 14% (duotono). Decorativos (`aria-hidden`).
