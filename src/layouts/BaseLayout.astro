@@ -10,8 +10,9 @@ interface Props {
   title?: string;
   description?: string;
   locale?: Locale;
+  noindex?: boolean;
 }
-const { locale = 'en' } = Astro.props;
+const { locale = 'en', noindex = false } = Astro.props;
 const title = Astro.props.title ?? t(locale, 'site.title');
 const description = Astro.props.description ?? t(locale, 'site.description');
 ---
@@ -25,6 +26,7 @@ const description = Astro.props.description ?? t(locale, 'site.description');
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="generator" content={Astro.generator} />
     <script is:inline>
       // Antes del primer pintado: tema (oscuro por defecto) y clase js.

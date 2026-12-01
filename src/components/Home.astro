@@ -1,0 +1,130 @@
+---
+import Folder from './Folder.astro';
+import { site } from '../config/site';
+import { getLocaleFromUrl, t, localePath } from '../i18n/utils';
+import type { UiKey } from '../i18n/ui';
+
+interface Props {
+  name?: string;
+  /** Tamaño de fuente opcional del nombre (por defecto var(--fs-name)). */
+  nameSize?: string;
+}
+const { name = site.displayName, nameSize } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+
+const nameWords = name.split(' ');
+const taglineWords = t(locale, 'home.tagline').split(' ');
+
+const folders = [
+  { key: 'about', color: 'var(--folder-about)', icon: 'brain' },
+  { key: 'projects', color: 'var(--folder-projects)', icon: 'gear' },
+  { key: 'experience', color: 'var(--folder-experience)', icon: 'briefcase' },
+  { key: 'leadership', color: 'var(--folder-leadership)', icon: 'flag' },
+  { key: 'contact', color: 'var(--folder-contact)', icon: 'envelope' },
+] as const;
+---
+
+<div class="home container">
+  <section class="hero">
+    <h1 class="name" style={nameSize ? `font-size: ${nameSize}` : undefined}>
+      {
+        nameWords.map((w, i) => (
+          <>
+            <span data-blur-in={i}>{w}</span>{' '}
+          </>
+        ))
+      }
+    </h1>
+    <p class="tagline">
+      {
+        taglineWords.map((w, i) => (
+          <>
+            <span class="word" data-blur-in={nameWords.length + i}>{w}</span>{' '}
+          </>
+        ))
+      }
+    </p>
+  </section>
+
+  <nav class="folders" aria-label={t(locale, 'home.sections')}>
+    <ul>
+      {
+        folders.map((f, i) => (
+          <li data-reveal style={`--d: ${i * 80}ms`}>
+            <Folder
+              href={localePath(locale, `/${f.key}`)}
+              label={t(locale, `nav.${f.key}` as UiKey)}
+              color={f.color}
+              icon={f.icon}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>
+
+<style>
+  .home {
+    min-height: calc(100dvh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-7);
+    padding-block: var(--space-6) var(--space-7);
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    text-align: center;
+  }
+  .name {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: var(--fs-name);
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    text-transform: lowercase;
+  }
+  .name span {
+    display: block;
+    white-space: nowrap;
+  }
+  .tagline {
+    max-width: 32ch;
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+  }
+  .word {
+    display: inline-block;
+  }
+  .folders ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-5) var(--space-5);
+    /* móvil: 2+2+1 (2 carpetas de 150px + hueco) */
+    max-width: calc(2 * 150px + var(--space-5) + 1px);
+    margin-inline: auto;
+  }
+  @media (min-width: 768px) {
+    /* 3+2 centrado */
+    .folders ul {
+      max-width: calc(3 * 150px + 2 * var(--space-5) + 1px);
+    }
+  }
+  @media (min-width: 1024px) {
+    /* 5 en una fila */
+    .folders ul {
+      max-width: none;
+      column-gap: 36px;
+    }
+  }
+</style>

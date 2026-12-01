@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Home from '../components/Home.astro';
+import { getLocaleFromUrl } from '../i18n/utils';
+
+const locale = getLocaleFromUrl(Astro.url);
+---
+
+<BaseLayout locale={locale} noindex>
+  <Home name="miguel ramos-cabrera" nameSize="clamp(2.5rem, 11vw, 8rem)" />
+</BaseLayout>
