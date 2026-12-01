@@ -14,7 +14,7 @@
       "place": "OMIUS",
       "location": "Veracruz, MX",
       "dates": "May – Aug 2026",
-      "summary": "I designed and validated an Arduino-based turbidity system to check solvent contamination. I also developed a multi-stage isopropyl alcohol purification process that cut water content from about 11% to 3–4% and reduced alcohol costs sixfold.",
+      "summary": "I designed and validated an Arduino-based turbidity system to check solvent contamination, and developed a multi-stage isopropyl alcohol purification process that cut water content from about 11% to 3–4% and alcohol costs sixfold. I set filter replacement intervals and solvent reuse criteria using pycnometry, UV detection, ImageJ/Fiji image analysis and saturation modeling.",
       "projects": ["omius-internship"]
     },
     {
@@ -57,6 +57,14 @@
       "location": "Waco, TX",
       "dates": "Expected May 2027",
       "summary": "Secondary major in French and minor in Mathematics. I'm in the accelerated B.S./M.S. (4+1) program in Biomedical Engineering. GPA 3.70, Dean's List three times. Honor societies: Alpha Lambda Delta, Pi Tau Sigma (Mechanical Engineering) and Pi Delta Phi (French).",
+      "projects": []
+    },
+    {
+      "title": "Baylor in Paris (study abroad)",
+      "place": "Cité Internationale Universitaire de Paris: Fondation des États-Unis",
+      "location": "Paris, FR",
+      "dates": "Summer 2024",
+      "summary": "",
       "projects": []
     },
     {

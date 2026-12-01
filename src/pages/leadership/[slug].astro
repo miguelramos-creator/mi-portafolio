@@ -60,6 +60,20 @@ const cols = metrics.length % 3 === 0 ? 3 : 4;
     <header class="head">
       <h1 data-blur-in>{data.title}</h1>
       <p class="lead" data-reveal>{data.summary}</p>
+      {
+        data.links && data.links.length > 0 && (
+          <ul class="links" role="list" data-reveal>
+            {data.links.map((l) => (
+              <li>
+                <a href={l.url} target="_blank" rel="noopener noreferrer">
+                  {l.label}
+                  <span class="visually-hidden"> {t(locale, 'link.newTab')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
       <dl class="meta" data-reveal>
         <div>
           <dt class="label">{t(locale, 'leadership.role')}</dt>
@@ -205,6 +219,26 @@ const cols = metrics.length % 3 === 0 ? 3 : 4;
     font-size: var(--fs-lead);
     line-height: 1.6;
     max-width: 52ch;
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .links a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 500;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .meta {
     display: grid;

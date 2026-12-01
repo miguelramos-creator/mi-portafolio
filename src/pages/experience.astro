@@ -78,15 +78,18 @@ const blocks = [
 
     <div class="actions" data-reveal>
       {
-        hasCv ? (
-          <a class="btn btn-solid" href={cvPath} download>
-            {t(locale, 'experience.cv.download')}
-          </a>
-        ) : (
-          <span class="btn btn-soon">{t(locale, 'experience.cv.soon')}</span>
+        hasCv && (
+          <>
+            <a class="btn btn-solid" href={localePath(locale, '/cv')}>
+              {t(locale, 'experience.cv.view')}
+            </a>
+            <a class="btn btn-line" href={cvPath} download="MiguelRamos_CV.pdf">
+              {t(locale, 'experience.cv.download')}
+            </a>
+          </>
         )
       }
-      <a class="btn btn-line"href={localePath(locale, '/contact')}>{t(locale, 'experience.cv.contact')}</a>
+      <a class="btn btn-line" href={localePath(locale, '/contact')}>{t(locale, 'experience.cv.contact')}</a>
     </div>
   </div>
 </BaseLayout>

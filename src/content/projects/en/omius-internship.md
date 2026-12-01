@@ -9,6 +9,17 @@ summary: "A multi-stage isopropyl alcohol purification process with an Arduino t
 tags: ["Arduino","Process engineering","Materials"]
 cover: ../../../assets/fotos/proyectos/omius-ipa/portada.jpg
 coverAlt: "Photo of the OMIUS internship project."
+gallery:
+  # TODO: fotos de relleno, reemplazar por las reales (turbidímetro, ImageJ/Fiji, filtración)
+  - image: ../../../assets/fotos/proyectos/omius-ipa/foto-01.jpg
+    alt: "The Arduino-based turbidimeter used to check solvent contamination."
+    caption: "Turbidimeter"
+  - image: ../../../assets/fotos/proyectos/omius-ipa/foto-02.jpg
+    alt: "Image analysis of solvent samples in ImageJ/Fiji."
+    caption: "Image analysis (ImageJ/Fiji)"
+  - image: ../../../assets/fotos/proyectos/omius-ipa/foto-03.jpg
+    alt: "The multi-stage filtration setup used to purify isopropyl alcohol."
+    caption: "Filtration system"
 ---
 
 ## IPA purification and turbidity system

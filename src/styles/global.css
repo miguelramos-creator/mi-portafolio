@@ -192,13 +192,6 @@ a.btn-solid:hover {
   background: var(--color-text);
   color: var(--color-bg);
 }
-.btn-soon {
-  background: transparent;
-  color: var(--color-muted);
-  border-color: var(--color-border);
-  border-style: dashed;
-  cursor: default;
-}
 
 .container {
   width: 100%;

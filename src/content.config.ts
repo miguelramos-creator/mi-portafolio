@@ -122,6 +122,8 @@ const projects = defineCollection({
       coverAlt: z.string(),
       // Ruta pública de un .glb (visor 3D); opcional.
       model: z.string().optional(),
+      // Fotos extra bajo la portada (opcional): hasta 3 en fila.
+      gallery: z.array(z.object({ image: image(), alt: z.string(), caption: z.string() })).optional(),
     }),
 });
 
@@ -137,6 +139,8 @@ const leadership = defineCollection({
       dates: z.string(),
       place: z.string(),
       summary: z.string(),
+      // Enlaces externos opcionales (p. ej. prensa): { label, url }.
+      links: z.array(z.object({ label: z.string(), url: z.string().url() })).optional(),
       cover: image(),
       hero: photo,
       // Fotos del carrusel de /leadership (opcional).

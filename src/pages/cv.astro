@@ -1,0 +1,150 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLocaleFromUrl, t, localePath } from '../i18n/utils';
+
+const locale = getLocaleFromUrl(Astro.url);
+const cvPath = '/cv/CV_publico.pdf';
+const hasCv = fs.existsSync(path.join(process.cwd(), 'public', 'cv', 'CV_publico.pdf'));
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t(locale, 'cv.title')} | ${t(locale, 'site.title')}`}
+  description={t(locale, 'cv.description')}
+>
+  <div class="container page">
+    <a class="back label" href={localePath(locale, '/experience')}>{t(locale, 'cv.back')}</a>
+
+    <header class="head">
+      <h1 data-blur-in>{t(locale, 'cv.title')}</h1>
+      {
+        hasCv ? (
+          <div class="actions" data-reveal>
+            <a class="btn btn-solid" href={cvPath} download="MiguelRamos_CV.pdf">
+              {t(locale, 'experience.cv.download')}
+            </a>
+            <a class="btn btn-line" href={cvPath} target="_blank" rel="noopener noreferrer">
+              {t(locale, 'cv.open')}
+              <span class="visually-hidden">{t(locale, 'link.newTab')}</span>
+            </a>
+          </div>
+        ) : (
+          <p class="soon" data-reveal>{t(locale, 'cv.soon')}</p>
+        )
+      }
+    </header>
+
+    {
+      hasCv && (
+        <div class="viewer" data-viewer>
+          <template data-viewer-tpl>
+            <object data={cvPath} type="application/pdf" title={t(locale, 'cv.frameTitle')}>
+              <p class="fallback">
+                <a class="btn btn-line" href={cvPath} target="_blank" rel="noopener noreferrer">
+                  {t(locale, 'cv.open')}
+                  <span class="visually-hidden">{t(locale, 'link.newTab')}</span>
+                </a>
+              </p>
+            </object>
+          </template>
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  // El PDF se incrusta solo en pantallas >= 768px (en móvil no se descarga dos veces).
+  const mq = window.matchMedia('(min-width: 768px)');
+  let onChange: (() => void) | null = null;
+  function initViewer() {
+    const box = document.querySelector<HTMLElement>('[data-viewer]');
+    const tpl = box?.querySelector<HTMLTemplateElement>('[data-viewer-tpl]');
+    if (!box || !tpl) return;
+    const sync = () => {
+      const obj = box.querySelector('object');
+      if (mq.matches && !obj) box.appendChild(tpl.content.cloneNode(true));
+      else if (!mq.matches && obj) obj.remove();
+    };
+    if (onChange) mq.removeEventListener('change', onChange);
+    onChange = sync;
+    mq.addEventListener('change', sync);
+    sync();
+  }
+  initViewer();
+  document.addEventListener('astro:page-load', initViewer);
+  document.addEventListener('astro:before-swap', () => {
+    if (onChange) mq.removeEventListener('change', onChange);
+    onChange = null;
+  });
+</script>
+
+<style>
+  .page {
+    padding-block: var(--space-6) var(--section-gap);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .back {
+    align-self: flex-start;
+    color: var(--color-muted);
+    text-decoration: none;
+    padding-block: var(--space-2);
+  }
+  .back:hover,
+  .back:focus-visible {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* Móvil: no se incrusta el PDF; se ofrece abrirlo en otra pestaña. */
+  .viewer {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .viewer {
+      display: block;
+      border-radius: 16px;
+      overflow: clip;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+    }
+    .viewer object {
+      display: block;
+      width: 100%;
+      height: 85vh;
+      height: 85svh;
+      min-height: 480px;
+    }
+  }
+  .soon {
+    color: var(--color-muted);
+    font-size: var(--fs-lead);
+  }
+  .fallback {
+    padding: var(--space-6);
+    display: grid;
+    place-items: center;
+    height: 100%;
+  }
+</style>

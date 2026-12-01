@@ -5,6 +5,9 @@ role: "President"
 dates: "Aug 2024 – Present"
 place: "Baylor University, Waco, Texas"
 summary: "I'm president of the Baylor chapter of the Society of Hispanic Professional Engineers. We sent our first delegation to the SHPE National Convention, mentor local kids in STEM and build engineering projects like a rover for a national challenge."
+links:
+  - label: "Read about our chapter in The Baylor Lariat"
+    url: "https://baylorlariat.com/2024/09/24/society-of-professional-hispanic-engineers-introduces-baylor-chapter/"
 cover: ../../../assets/fotos/leadership/shpe/portada.jpg
 hero:
   image: ../../../assets/fotos/leadership/shpe/hero.jpg
@@ -39,22 +42,6 @@ carousel:
     caption: "Baylor SHPE chapter."
   # TODO: foto de relleno, revisar descripción cuando sea la real
   - image: ../../../assets/fotos/leadership/shpe/carrusel-04.jpg
-    alt: "Photo from the Baylor SHPE chapter."
-    caption: "Baylor SHPE chapter."
-  # TODO: foto de relleno, revisar descripción cuando sea la real
-  - image: ../../../assets/fotos/leadership/shpe/carrusel-05.jpg
-    alt: "Photo from the Baylor SHPE chapter."
-    caption: "Baylor SHPE chapter."
-  # TODO: foto de relleno, revisar descripción cuando sea la real
-  - image: ../../../assets/fotos/leadership/shpe/carrusel-06.jpg
-    alt: "Photo from the Baylor SHPE chapter."
-    caption: "Baylor SHPE chapter."
-  # TODO: foto de relleno, revisar descripción cuando sea la real
-  - image: ../../../assets/fotos/leadership/shpe/carrusel-07.jpg
-    alt: "Photo from the Baylor SHPE chapter."
-    caption: "Baylor SHPE chapter."
-  # TODO: foto de relleno, revisar descripción cuando sea la real
-  - image: ../../../assets/fotos/leadership/shpe/carrusel-08.jpg
     alt: "Photo from the Baylor SHPE chapter."
     caption: "Baylor SHPE chapter."
 galleries:
