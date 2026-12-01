@@ -37,3 +37,7 @@ skills-revisar/
 
 # cache local de Cloudflare Wrangler
 .wrangler/
+
+# notas internas del proyecto (solo locales, no se publican)
+VERIFICAR.md
+PROGRESO.md
