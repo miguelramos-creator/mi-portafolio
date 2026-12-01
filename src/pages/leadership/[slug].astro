@@ -30,7 +30,11 @@ const metrics = data.metrics ?? [];
 const cols = metrics.length % 3 === 0 ? 3 : 4;
 ---
 
-<BaseLayout locale={locale} title={`${data.title} | ${t(locale, 'nav.leadership')} | ${t(locale, 'site.title')}`}>
+<BaseLayout
+  locale={locale}
+  title={`${data.title} | ${t(locale, 'nav.leadership')} | ${t(locale, 'site.title')}`}
+  description={data.summary}
+>
   <article class="container page">
     <div class="top">
       <a class="back label" href={localePath(locale, '/leadership')}>{t(locale, 'leadership.back')}</a>

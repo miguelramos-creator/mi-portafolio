@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n/utils';
+
+const locale = 'en';
+---
+
+<BaseLayout locale={locale} title={t(locale, 'notFound.pageTitle')} description={t(locale, 'notFound.text')} noindex>
+  <div class="container page">
+    <h1 data-blur-in>{t(locale, 'notFound.title')}</h1>
+    <p class="lead" data-reveal>{t(locale, 'notFound.text')}</p>
+    <div class="actions" data-reveal style="--d: 80ms">
+      <a class="btn btn-solid" href="/">{t(locale, 'notFound.home')}</a>
+      <a class="btn btn-line" href="/projects">{t(locale, 'notFound.projects')}</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    min-height: 60vh;
+    padding-block: var(--space-8) var(--section-gap);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-5);
+  }
+  .lead {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    color: var(--color-muted);
+    max-width: 40ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+</style>

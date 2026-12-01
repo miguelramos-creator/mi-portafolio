@@ -26,7 +26,11 @@ const collage = [
 ];
 ---
 
-<BaseLayout locale={locale} title={`${t(locale, 'about.title')} | ${t(locale, 'site.title')}`}>
+<BaseLayout
+  locale={locale}
+  title={`${t(locale, 'about.title')} | ${t(locale, 'site.title')}`}
+  description={t(locale, 'seo.about')}
+>
   <div class="container page">
     <section class="intro">
       <figure class="portrait">

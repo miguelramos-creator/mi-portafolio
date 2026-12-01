@@ -1,11 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Home from '../components/Home.astro';
-import { getLocaleFromUrl } from '../i18n/utils';
+import { site } from '../config/site';
+import { getLocaleFromUrl, t } from '../i18n/utils';
 
 const locale = getLocaleFromUrl(Astro.url);
+const description = t(locale, 'site.description');
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Miguel Ramos',
+  url: new URL('/', Astro.site ?? Astro.url).href,
+  jobTitle: 'Biomechanical engineer',
+  description,
+  email: site.email,
+  sameAs: [site.links.linkedin, site.links.scholar],
+};
 ---
 
-<BaseLayout locale={locale}>
+<BaseLayout locale={locale} description={description} jsonLd={person}>
   <Home />
 </BaseLayout>

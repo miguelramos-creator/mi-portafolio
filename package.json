@@ -10,9 +10,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "fotos": "node scripts/copiar-fotos.mjs"
+    "fotos": "node scripts/copiar-fotos.mjs",
+    "og": "node scripts/og-image.mjs",
+    "favicons": "node scripts/favicons.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
     "@fontsource/bodoni-moda": "^5.3.0",
     "@fontsource/dm-sans": "^5.3.0",
     "@google/model-viewer": "^4.4.0",

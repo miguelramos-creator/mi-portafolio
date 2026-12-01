@@ -3,7 +3,7 @@
 > Última actualización: 2026-12-01
 
 ## Estado actual
-Secciones 1–10 terminadas. Publicado en miguelramos-cabrera.com (GitHub público miguelramos-creator/mi-portafolio; Worker `miguelramos-cabrera`, `wrangler.jsonc`, assets ./dist). **PROGRESO.md y VERIFICAR.md son solo locales** (en .gitignore y borrados del historial antes de subir; respaldo en bundle). Usuario revisando con `VERIFICAR.md` (añadir cada sección nueva). Fotos con relleno. Nombre decidido: "miguel ramos" (se borró /prueba-inicio; `Home.astro` y la prop `noindex` de BaseLayout se quedan). S5 confirmada por el usuario.
+Secciones 1–11 terminadas. Publicado en miguelramos-cabrera.com (GitHub público miguelramos-creator/mi-portafolio; Worker `miguelramos-cabrera`, `wrangler.jsonc`, assets ./dist). **PROGRESO.md y VERIFICAR.md son solo locales** (en .gitignore y borrados del historial antes de subir; respaldo en bundle). Usuario revisando con `VERIFICAR.md` (añadir cada sección nueva). Fotos con relleno. Nombre decidido: "miguel ramos" (se borró /prueba-inicio; `Home.astro` y la prop `noindex` de BaseLayout se quedan). S5 confirmada por el usuario.
 
 ## Plan de construcción (aprobado 2026-11-30)
 1 Base · 2 Copia de fotos · 3 Inicio · 4 About · 5 Right brain · 6 Projects · 7 Página de proyecto + visor 3D · 8 Experience · 9 Leadership · 10 Contact (preguntar servicio de envío) · 11 Técnicas (404, SEO, sitemap) · 12 Revisión final.
@@ -18,6 +18,7 @@ Secciones 1–10 terminadas. Publicado en miguelramos-cabrera.com (GitHub públi
 - **S8 Experience:** colección `experience` (en.json): 6 puestos (BRIC ×2, OMIUS, Audiologica, Gait study, La Luz) con links "Related project" + Education (Baylor, Computación del Golfo). Botón CV solo si existe `public/cv/CV_publico.pdf` (si no, "CV coming soon"). Pendiente: usuario revisa resúmenes e intro.
 - **S9 Leadership:** colección `leadership` (yaml: shpe, mariachi), `/leadership` (`PhotoCarousel` 3s, pausa, aria-live solo manual, cleanup en astro:before-swap; tarjetas = `ProjectCard` con `base`/`sizes`), `/leadership/[slug]` (nav entre orgs, rol, foto principal, métricas SHPE 6 del CV en 3 col, galerías). Pendiente: alt/captions reales al llegar fotos; usuario decide si las métricas de año (2025/2026) se quedan.
 - **S10 Contact:** `/contact` (Juxto: datos hello@ + Waco + LinkedIn/Scholar; form oculto sin JS + `<noscript>` mailto; validación en puntos de código igual que el Worker; Turnstile `data-action="contact"`, clave pública `PUBLIC_TURNSTILE_SITE_KEY` con fallback a la de prueba). `worker/index.ts`: POST /api/contact solo urlencoded ≤16 KiB, Origin permitido, Turnstile (timeout 5 s, hostname+action con clave real), `send_email` binding EMAIL → Gmail (destination_address en `wrangler.jsonc`), Reply-To visitante; resto → ASSETS. Secreto `TURNSTILE_SECRET` lo crea el usuario.
+- **S11 Técnicas:** `site` + `@astrojs/sitemap` (sin 404), `public/robots.txt` (Disallow /api/), head de BaseLayout con description/canonical/og/twitter/theme-color (props `description`, `image`), JSON-LD Person en home, og:image por proyecto = su portada; `404.astro` (noindex); `public/og-image.png` (`npm run og`), favicons propios (`npm run favicons`).
 
 ## Decisiones importantes
 - **Ramas:** en vivo en miguelramos-cabrera.com (push a `master` = publicar). Trabajar en `desarrollo`; tras cada sección aprobada commit + push a `desarrollo` (respaldo). NUNCA push/merge a `master` sin "publica"; entonces: build OK → merge desarrollo→master → push → volver a desarrollo.
@@ -25,15 +26,14 @@ Secciones 1–10 terminadas. Publicado en miguelramos-cabrera.com (GitHub públi
 - Privado fuera de Git: `contexto/`, `referencias/`, `skills-revisar/`. Fotos: originales en contexto/fotos → se copian y optimizan a `src/assets/fotos/` (sin EXIF); CV_publico.pdf, .glb y videos → `public/`. Nunca el CV original.
 - Diseño: base Juxto (#121212 / #EEEEEE + rosa #F2A7C5), carpetas con colores de Carter. **Oscuro por defecto**, botón a claro. Fuentes (solo 2): Bodoni Moda **700** en títulos + DM Sans (nombre en 800).
 - Inicio: nombre + frase + 5 carpetas con ícono por sección. Orden: About → Projects → Experience → Leadership → Contact. i18n desde el inicio (en principal; es/fr después); todo texto en archivos de traducción; selector construido pero oculto.
-- Gait study y cámara laparoscópica solo en Experience (no en Projects).
-- Leadership: SHPE (página con todo lo de la organización; 6 métricas, el rover como actividad) + Mariachi.
+- Gait study y cámara laparoscópica solo en Experience (no en Projects). Leadership: SHPE (página con todo lo de la organización; 6 métricas, el rover como actividad) + Mariachi.
 - Contacto público: solo email del CV + "Waco, TX". Frase hero: "Biomechanical engineer building low-cost devices that work with the body."
 - **Skills:** biblioteca en `%USERPROFILE%\skills-biblioteca\` (`originales\` ⏳/✅, `mis-skills\`, `INDICE.md`). Buscar primero en mis-skills, luego solo ✅ de originales; candidatas → `skills-revisar/`; instalar solo con OK del usuario; nunca usar ⏳. Instaladas: `web-tecnico`, `escritura-humana` (2026-11-30). **Reversible:** textos previos guardados en el tag git `textos-antes-escritura-humana`; cada pasada de la skill va en su propio commit `style(textos): ...` (sin mezclar con código) para poder hacer `git revert` y volver al estilo antiguo si el usuario lo pide.
 - Tono: profesional cercano, primera persona, nada inventado, sin presumir. Prothesia CAD: `.glb` + `<model-viewer>`.
 - **Rutas (revisar en cada sección y antes de publicar):** ningún archivo del sitio (src/, public/, astro.config) apunta a `contexto/`, `referencias/` ni `skills-revisar/` (solo `scripts/copiar-fotos.mjs` lee contexto/fotos, y no es parte del sitio); nombres de archivo con mayúsculas/minúsculas idénticas al código (Cloudflare usa Linux; git aquí tiene `ignorecase=true`: renombrar solo mayúsculas con `git mv`). Verificado antes de publicar (2026-12-01): 0 refs privadas, 72 refs OK, 129 archivos en git iguales a disco, fotos sin EXIF.
 
 ## Siguiente paso
-Conectar Cloudflare (paso a paso con el usuario) → S9 Leadership → S10 Contact (decidir servicio del formulario). Usuario revisa VERIFICAR.md S1–S4, S6–S8.
+Usuario: configurar Cloudflare (Turnstile + TURNSTILE_SECRET + PUBLIC_TURNSTILE_SITE_KEY), probar formulario en la vista previa de `desarrollo`, revisar VERIFICAR.md S8–S11 y decir "publica". Luego S12 revisión final (codex-visual).
 
 ## Problemas pendientes
 - PowerShell bloquea npm.ps1 → usar `npm.cmd`. Tras cambiar `content.config.ts`, si el dev muestra páginas/listas vacías (pero el build sí): `astro dev stop`, borrar `node_modules/.astro` y `.astro/data-store.json`, `astro dev --background`. Codex en Windows: rutas absolutas (error 267); `codex exec -i`: prompt ANTES de las `-i`.

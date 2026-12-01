@@ -137,6 +137,9 @@ Escala (móvil → escritorio, con `clamp()`):
 - Campos de 56px de alto (textarea de 160px), fondo `--color-field`, radio 16px, padding 16px y 20px entre campos. El botón enviar es claro, con radio 16px, como el de Juxto.
 - El envío del formulario necesita un servicio; se decide en la parte técnica.
 
+### 404, imagen OG y favicon
+- **404** (`src/pages/404.astro`): h1 "404" en Bodoni, frase corta, botón sólido a Home y de línea a Projects; `noindex`. **Imagen OG** `public/og-image.png` (1200×630, fondo #121212, nombre DM Sans 800, frase, dominio y acento #F2A7C5), generada con `npm run og`. **Favicon**: monograma "m" oscuro sobre cuadro rosa #F2A7C5 (se ve igual en pestañas claras y oscuras), `public/favicon.svg`, `favicon.ico` (16/32/48) y `apple-touch-icon.png` (180), generados con `npm run favicons`.
+
 ### Footer (Juxto endpage)
 - Banda de ancho completo con el tema invertido (claro en modo oscuro y viceversa).
 - Tu nombre en DM Sans 800 a la izquierda, en dos líneas. A la derecha, íconos vectoriales de **LinkedIn y Google Scholar** de 32px, en `--color-bg` de la banda.

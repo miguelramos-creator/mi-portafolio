@@ -19,7 +19,11 @@ const orgs = slugs
 const photos = orgs.flatMap((o) => o.entry.data.carousel ?? []);
 ---
 
-<BaseLayout locale={locale} title={`${t(locale, 'nav.leadership')} | ${t(locale, 'site.title')}`}>
+<BaseLayout
+  locale={locale}
+  title={`${t(locale, 'nav.leadership')} | ${t(locale, 'site.title')}`}
+  description={t(locale, 'seo.leadership')}
+>
   <div class="container page">
     <header class="head">
       <h1 data-blur-in>{t(locale, 'nav.leadership')}</h1>
