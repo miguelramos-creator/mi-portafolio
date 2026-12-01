@@ -1,6 +1,7 @@
 ---
 title: "Wearable Cortisol Biosensor"
-order: 6
+group: "research"
+order: 3
 dates: "Jan 2025 – May 2026"
 role: "Researcher and Lab Assistant"
 org: "Baylor Research and Innovation Collaborative (BRIC)"

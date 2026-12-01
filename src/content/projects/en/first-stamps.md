@@ -1,6 +1,7 @@
 ---
 title: "Newborn Chromosomal Screening"
-order: 2
+group: "research"
+order: 1
 dates: "Sep 2026 – Present"
 role: "Biomedical Design Engineer and Team Lead (5-person team, industry-sponsored)"
 

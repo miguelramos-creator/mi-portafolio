@@ -1,5 +1,6 @@
 ---
 title: "Low-cost K3 Prosthetic Foot"
+group: "professional"
 order: 1
 dates: "Aug 2026 – Present"
 role: "Biomedical Design Engineer and Project Lead"
@@ -7,6 +8,7 @@ summary: "A monolithic, 3D-printed energy-storage-and-return foot with K3-level 
 tags: ["Prosthetics","Blender + Python","MJF 3D printing (PA11)"]
 cover: ../../../assets/fotos/proyectos/prothesia-foot/portada.jpg
 coverAlt: "Photo of the prosthetic foot project."
+model: "/models/prothesia-foot.glb"
 ---
 
 ## The problem

@@ -1,6 +1,7 @@
 ---
 title: "Point-of-Care Fetal Doppler"
-order: 3
+group: "engineering"
+order: 1
 dates: "Oct 2025 – May 2026"
 role: "Biomedical Engineer and Field Researcher"
 

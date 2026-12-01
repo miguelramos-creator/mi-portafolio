@@ -7,9 +7,13 @@ import { getLocaleFromUrl, t } from '../../i18n/utils';
 const locale = getLocaleFromUrl(Astro.url);
 const all = await getCollection('projects');
 const inLocale = all.filter((p) => p.id.startsWith(`${locale}/`));
-const projects = (inLocale.length ? inLocale : all.filter((p) => p.id.startsWith('en/'))).sort(
+const projects = (inLocale.length ? inLocale : all.filter((p) => p.id.startsWith("en/"))).sort(
   (a, b) => a.data.order - b.data.order,
 );
+const groups = (["research", "engineering", "professional"] as const).map((key) => ({
+  key,
+  items: projects.filter((p) => p.data.group === key),
+}));
 ---
 
 <BaseLayout
@@ -22,27 +26,20 @@ const projects = (inLocale.length ? inLocale : all.filter((p) => p.id.startsWith
       <p class="lead" data-reveal>{t(locale, 'projects.intro')}</p>
     </header>
 
-    <section class="engineering" aria-labelledby="engineering-title">
-      <h2 id="engineering-title" data-reveal>{t(locale, 'projects.engineering.title')}</h2>
-      <ul class="grid" role="list">
-        {
-          projects.map((p, i) => (
-            <li data-reveal style={`--d: ${(i % 3) * 80}ms`}>
-              <ProjectCard
-                locale={locale}
-                slug={p.id.split('/')[1]}
-                title={p.data.title}
-                dates={p.data.dates}
-                summary={p.data.summary}
-                tags={p.data.tags}
-                cover={p.data.cover}
-                coverAlt={p.data.coverAlt}
-              />
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+    {
+      groups.map((g) => (
+        <section class="group" aria-labelledby={`group-${g.key}`}>
+          <h2 id={`group-${g.key}`} data-reveal>{t(locale, `projects.group.${g.key}` as const)}</h2>
+          <ul class="grid" role="list">
+            {g.items.map((p, i) => (
+              <li data-reveal style={`--d: ${(i % 3) * 80}ms`}>
+                <ProjectCard locale={locale} slug={p.id.split("/")[1]} title={p.data.title} cover={p.data.cover} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
 
     <section id="ecriture" class="ecriture" aria-labelledby="ecriture-title">
       <h2 id="ecriture-title" lang="fr" data-reveal>{t(locale, 'projects.ecriture.title')}</h2>
@@ -59,6 +56,9 @@ const projects = (inLocale.length ? inLocale : all.filter((p) => p.id.startsWith
     flex-direction: column;
     gap: var(--title-gap);
   }
+  .page > .group + .group {
+    margin-top: calc(var(--section-gap) - var(--title-gap));
+  }
   .head {
     display: flex;
     flex-direction: column;
@@ -72,7 +72,7 @@ const projects = (inLocale.length ? inLocale : all.filter((p) => p.id.startsWith
     color: var(--color-muted);
     max-width: 52ch;
   }
-  .engineering {
+  .group {
     display: flex;
     flex-direction: column;
     gap: var(--space-5);

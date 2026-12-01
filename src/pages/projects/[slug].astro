@@ -1,15 +1,385 @@
 ---
-import { getCollection } from 'astro:content';
-import ComingSoon from '../../components/ComingSoon.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getLocaleFromUrl, t, localePath } from '../../i18n/utils';
 
 export async function getStaticPaths() {
   const all = await getCollection('projects');
-  return all
-    .filter((p) => p.id.startsWith('en/'))
-    .map((p) => ({ params: { slug: p.id.split('/')[1] }, props: { title: p.data.title } }));
+  const en = all.filter((p) => p.id.startsWith('en/'));
+  return en.map((p) => ({ params: { slug: p.id.split('/')[1] }, props: { project: p } }));
 }
 
-const { title } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+
+// "Other projects": primero los del mismo grupo, luego el resto; máximo 3.
+const others = (await getCollection('projects'))
+  .filter((p) => p.id.startsWith('en/') && p.id !== project.id)
+  .sort(
+    (a, b) =>
+      Number(b.data.group === data.group) - Number(a.data.group === data.group) ||
+      a.data.order - b.data.order,
+  )
+  .slice(0, 3);
+
+// Visor 3D: solo si el .glb existe en public/ (si no, se reserva el espacio).
+const modelPath = data.model;
+const modelExists = modelPath
+  ? fs.existsSync(path.join(process.cwd(), 'public', modelPath.replace(/^\//, '')))
+  : false;
 ---
 
-<ComingSoon title={title} backPath="/projects" backKey="projects.back" />
+<BaseLayout locale={locale} title={`${data.title} | ${t(locale, 'site.title')}`}>
+  <article class="container page">
+    <a class="back label" href={localePath(locale, '/projects')}>{t(locale, 'projects.back')}</a>
+
+    <header class="head">
+      <h1 data-blur-in>{data.title}</h1>
+      <p class="lead" data-reveal>{data.summary}</p>
+      <dl class="meta" data-reveal>
+        <div>
+          <dt class="label">{t(locale, 'projects.dates')}</dt>
+          <dd>{data.dates}</dd>
+        </div>
+        <div>
+          <dt class="label">{t(locale, 'projects.role')}</dt>
+          <dd>{data.role}</dd>
+        </div>
+        {
+          data.org && (
+            <div>
+              <dt class="label">{t(locale, 'projects.org')}</dt>
+              <dd>{data.org}</dd>
+            </div>
+          )
+        }
+      </dl>
+      <ul class="tags" role="list" aria-label={t(locale, 'projects.tags')} data-reveal>
+        {data.tags.map((tag) => <li class="label">{tag}</li>)}
+      </ul>
+    </header>
+
+    <figure class="cover">
+      <Image
+        src={data.cover}
+        alt={data.coverAlt}
+        widths={[640, 1024, 1600]}
+        sizes="(min-width: 1344px) 1200px, calc(100vw - 12vw)"
+        width={1600}
+        height={1200}
+        loading="eager"
+        fetchpriority="high"
+        class="cover-img"
+      />
+    </figure>
+
+    {
+      modelPath && (
+        <section class="model" aria-labelledby="model-title">
+          <h2 id="model-title" class="visually-hidden">
+            {t(locale, 'projects.model.title')}
+          </h2>
+          {modelExists ? (
+            <div class="model-box" data-model-box>
+              <model-viewer
+                data-src={modelPath}
+                alt={t(locale, 'projects.model.alt')}
+                camera-controls
+                auto-rotate
+                touch-action="pan-y"
+                shadow-intensity="0.6"
+                class="viewer"
+              >
+                <p slot="poster" class="placeholder">
+                  {t(locale, 'projects.model.title')}
+                </p>
+              </model-viewer>
+              <button type="button" class="fs-btn label" data-fullscreen hidden>
+                {t(locale, 'projects.model.fullscreen')}
+              </button>
+            </div>
+          ) : (
+            <div class="model-box placeholder-box">
+              <p class="placeholder">{t(locale, 'projects.model.soon')}</p>
+            </div>
+          )}
+          {modelExists && <p class="hint label">{t(locale, 'projects.model.hint')}</p>}
+        </section>
+      )
+    }
+
+    <div class="prose" data-reveal>
+      <Content />
+    </div>
+
+    <section class="others" aria-labelledby="others-title">
+      <h2 id="others-title" data-reveal>{t(locale, 'projects.other')}</h2>
+      <ul class="grid" role="list">
+        {
+          others.map((p, i) => (
+            <li data-reveal style={`--d: ${i * 80}ms`}>
+              <ProjectCard
+                locale={locale}
+                slug={p.id.split('/')[1]}
+                title={p.data.title}
+                cover={p.data.cover}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
+
+<script>
+  // Visor 3D: la librería se descarga solo cuando el visor se acerca a la pantalla.
+  const box = document.querySelector<HTMLElement>('[data-model-box]');
+  const viewer = box?.querySelector<HTMLElement>('model-viewer');
+  if (box && viewer) {
+    let started = false;
+    const start = async () => {
+      if (started) return;
+      started = true;
+      try {
+        await import('@google/model-viewer');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) viewer.removeAttribute('auto-rotate');
+        viewer.addEventListener('camera-change', (e) => {
+          if ((e as CustomEvent).detail?.source === 'user-interaction') {
+            viewer.removeAttribute('auto-rotate');
+          }
+        });
+        viewer.setAttribute('src', viewer.getAttribute('data-src') ?? '');
+        const btn = box.querySelector<HTMLButtonElement>('[data-fullscreen]');
+        if (btn && document.fullscreenEnabled && box.requestFullscreen) {
+          btn.hidden = false;
+          btn.addEventListener('click', async () => {
+            try {
+              await box.requestFullscreen();
+            } catch {
+              /* sin pantalla completa */
+            }
+          });
+        }
+      } catch {
+        /* si falla la carga, queda el espacio reservado */
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((en) => en.isIntersecting)) {
+            io.disconnect();
+            void start();
+          }
+        },
+        { rootMargin: '200px 0px', threshold: 0.01 },
+      );
+      io.observe(box);
+    } else {
+      void start();
+    }
+  }
+</script>
+
+<style>
+  .page {
+    padding-block: var(--space-6) var(--section-gap);
+    display: flex;
+    flex-direction: column;
+    gap: var(--title-gap);
+  }
+  .back {
+    align-self: flex-start;
+    color: var(--color-muted);
+    text-decoration: none;
+    padding-block: var(--space-2);
+  }
+  .back:hover,
+  .back:focus-visible {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .head h1 {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .lead {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    max-width: 52ch;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-4) var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+  .meta dt {
+    color: var(--color-muted);
+    margin-bottom: var(--space-1);
+  }
+  .meta dd {
+    margin: 0;
+  }
+  .tags {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .tags li {
+    padding: 2px var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+  .cover {
+    margin: 0;
+    border-radius: 16px;
+    overflow: clip;
+    background: var(--color-surface);
+  }
+  .cover-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  @media (min-width: 1024px) {
+    .cover-img {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .model {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .model-box {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    overflow: clip;
+    background: var(--color-surface);
+  }
+  .model-box:fullscreen {
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+  .viewer {
+    display: block;
+    width: 100%;
+    height: 100%;
+    --poster-color: transparent;
+  }
+  .placeholder-box {
+    display: grid;
+    place-items: center;
+  }
+  .placeholder {
+    color: var(--color-muted);
+    text-align: center;
+    padding: var(--space-4);
+    display: grid;
+    place-items: center;
+    height: 100%;
+  }
+  .hint {
+    color: var(--color-muted);
+  }
+  .fs-btn {
+    position: absolute;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    min-height: 40px;
+    padding: 0 var(--space-4);
+    border: 1.5px solid var(--color-text);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .fs-btn[hidden] {
+    display: none;
+  }
+
+  .prose {
+    max-width: 68ch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .prose :global(h2) {
+    margin-top: var(--space-5);
+  }
+  .prose :global(h3) {
+    margin-top: var(--space-3);
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(p),
+  .prose :global(li) {
+    line-height: 1.65;
+  }
+  .prose :global(ul) {
+    padding-left: 1.25em;
+  }
+  .prose :global(a) {
+    text-decoration: underline;
+  }
+
+  .others {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+  }
+  .grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+  .grid > li {
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

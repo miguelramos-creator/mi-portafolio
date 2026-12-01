@@ -92,6 +92,7 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      group: z.enum(['research', 'engineering', 'professional']),
       order: z.number(),
       dates: z.string(),
       role: z.string(),
@@ -100,6 +101,8 @@ const projects = defineCollection({
       tags: z.array(z.string()),
       cover: image(),
       coverAlt: z.string(),
+      // Ruta pública de un .glb (visor 3D); opcional.
+      model: z.string().optional(),
     }),
 });
 

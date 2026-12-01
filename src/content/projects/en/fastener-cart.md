@@ -1,6 +1,7 @@
 ---
 title: "Autonomous Fastener-Nut Assembly Cart"
-order: 4
+group: "engineering"
+order: 2
 dates: "Aug – Dec 2025"
 role: "Program Manager"
 
