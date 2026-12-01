@@ -105,7 +105,7 @@ Escala (móvil → escritorio, con `clamp()`):
 
 ### Tarjeta de proyecto (Juxto + Marco + Berlanga)
 - Imagen con radio de 16px. En escritorio, filas de 3 como Marco; Juxto usa 2 grandes, que se pueden usar para destacados.
-- **Con página propia** (Juxto): en hover la imagen escala a 1.03 y el título aparece debajo (opacidad + 8px hacia arriba). Toda la tarjeta es un link. El título también está en el HTML para que se vea en móvil, sin hover.
+- **Con página propia** (decisión del usuario, 2026-11-30): la tarjeta muestra **solo la imagen**, sin texto debajo (fechas, resumen y tags van en la página del proyecto). En hover o foco por teclado la imagen escala a 1.03 y sale desde la esquina inferior izquierda, encima de la foto, una **tira sólida** `--color-accent` con el título en `--color-on-accent` (300ms, solo transform/opacity). En pantallas sin hover (`hover: none`) la tira está siempre visible. Toda la tarjeta es un solo link y el título está siempre en el HTML (nombre accesible).
 - **Sin página propia** (Berlanga): en hover aparece encima una capa `rgba(0,0,0,.6)` con título y detalles centrados. En móvil esa capa se muestra al tocar.
 
 ### Tarjeta de skill (Juxto)
@@ -175,7 +175,7 @@ Idiomas: **inglés principal** (`/`), español (`/es/`) y francés (`/fr/`), con
    - **Mariachi (instrumentos):** `--mariachi-green` #154734 (fondo de la ficha) y `--mariachi-gold` #FFB81C (dibujo y nombre), iguales en claro y oscuro; contraste dorado/verde ≈ 6:1. Solo los instrumentos marcados `mariachi: true` en el JSON (Guitar, Vihuela, Guitarrón, Vocals) los usan, agrupados primero junto a la nota "Mariachi Osos Dorados at Baylor"; el resto usa el estilo normal.
    - *Left brain* → research interests y skills apiladas (Juxto).
    - *Right brain* → gustos personales (Carter about-2): "What I'm listening to" (4 álbumes, cuadrados), "What I'm reading" (5 libros, 2:3; en escritorio fila de 5, en móvil 2 columnas), instrumentos, idiomas y "What I write" (lleva a la sección Écriture de Projects). Nombre y autor o año debajo de cada portada.
-3. **Projects**: intro centrada y proyectos de ingeniería organizados en tarjetas, en filas de 3 (Marco engineering), con los hovers de Juxto/Berlanga y el cursor "VIEW".
+3. **Projects**: intro centrada y proyectos en **3 grupos con su h2: Research, Engineering, Professional** (campo `group` de la colección), en tarjetas de solo imagen en filas de 3 (Marco engineering), con la tira-título en hover/foco y el cursor "VIEW". Al final, la sección Écriture.
    - **Página de cada proyecto** (Juxto atlas): título grande, texto que sale de detrás de las imágenes, **videos incrustados** (`<video>` propio o YouTube en modo lite), **visor 3D** en Prothesia Foot, y al final **"Other projects"** con las mismas tarjetas y efectos.
 4. **Experience**: entradas de CV a dos columnas (Juxto), primero Experience y luego Education (Juxto education). Al final, botones "Download CV" (PDF) y "Contact", con vista previa del CV como imagen en la página (Marco resume).
 5. **Leadership**: carrusel de fotos con descripción (Marco + 3s). Debajo, tarjetas de cada organización.
