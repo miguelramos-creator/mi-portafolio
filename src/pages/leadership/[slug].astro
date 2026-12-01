@@ -26,8 +26,8 @@ const current = pick(slug as string);
 if (!current) return Astro.redirect(localePath(locale, '/leadership'));
 const { data } = current;
 const metrics = data.metrics ?? [];
-// 6 → 3×2, 4 → 4 columnas; otros: 4 columnas (se rellena el resto)
-const cols = metrics.length % 3 === 0 ? 3 : 4;
+// 6 → 3×2, 4 → 4 columnas, 5 → 6 columnas (3 arriba + 2 centradas abajo)
+const cols = metrics.length === 5 ? 5 : metrics.length % 3 === 0 ? 3 : 4;
 ---
 
 <BaseLayout
@@ -231,6 +231,12 @@ const cols = metrics.length % 3 === 0 ? 3 : 4;
     text-decoration: underline;
     text-underline-offset: 4px;
     font-weight: 500;
+    transition: color 200ms var(--ease);
+  }
+  /* --focus = rosa claro en oscuro, rosa fuerte en claro (contraste AA) */
+  .links a:hover,
+  .links a:focus-visible {
+    color: var(--focus);
   }
   .visually-hidden {
     position: absolute;
@@ -302,9 +308,15 @@ const cols = metrics.length % 3 === 0 ? 3 : 4;
   .value {
     font-family: var(--font-serif);
     font-weight: 700;
-    font-size: var(--fs-metric);
+    font-size: clamp(1.75rem, 7.5vw, var(--fs-metric));
+    white-space: nowrap;
     line-height: 1;
     overflow-wrap: anywhere;
+  }
+  @media (min-width: 768px) {
+    .value {
+      white-space: normal;
+    }
   }
   .mlabel {
     margin-top: var(--space-2);
@@ -318,6 +330,15 @@ const cols = metrics.length % 3 === 0 ? 3 : 4;
     }
     .metrics-list.cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .metrics-list.cols-5 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .metrics-list.cols-5 li {
+      grid-column: span 2;
+    }
+    .metrics-list.cols-5 li:nth-child(4) {
+      grid-column: 2 / span 2;
     }
     .metrics-list.cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));

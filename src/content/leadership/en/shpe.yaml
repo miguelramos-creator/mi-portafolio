@@ -1,10 +1,10 @@
 # Datos de SHPE. Cifras del CV (sección Organizations), no inventar.
 title: "SHPE"
 order: 1
-role: "President"
+role: "President and Founder"
 dates: "Aug 2024 – Present"
 place: "Baylor University, Waco, Texas"
-summary: "I'm president of the Baylor chapter of the Society of Hispanic Professional Engineers. We sent our first delegation to the SHPE National Convention, mentor local kids in STEM and build engineering projects like a rover for a national challenge."
+summary: "I founded the Baylor chapter of the Society of Hispanic Professional Engineers and serve as its president. In our first year we sent our first delegation to the SHPE National Convention, and we mentor local kids in STEM."
 links:
   - label: "Read about our chapter in The Baylor Lariat"
     url: "https://baylorlariat.com/2024/09/24/society-of-professional-hispanic-engineers-introduces-baylor-chapter/"
@@ -23,8 +23,6 @@ metrics:
     label: "Delegation to the SHPE National Convention, within our first year"
   - value: "30"
     label: "Elementary students mentored through Inspiración–Waco"
-  - value: "2025"
-    label: "IAM3D Additive Manufacturing Challenge with a joint SHPE–ASME team"
   - value: "2026"
     label: "Kevin P. Jackson Excellence in Student Leadership Award, Baylor"
 carousel:
@@ -75,21 +73,6 @@ galleries:
       - image: ../../../assets/fotos/leadership/shpe/inspiracion-03.jpg
         alt: "Mentoring session with elementary students in Inspiración–Waco."
         caption: "Inspiración–Waco mentoring session."
-  - title: "IAM3D rover"
-    text: "I led a joint SHPE–ASME team in the 2025 IAM3D Additive Manufacturing Challenge, managing the design, build and testing of a wireless-controlled mechanical rover. As Mechanical Design Lead, I oversaw rapid prototyping, fixture development and the test infrastructure we used to iterate on the design."
-    photos:
-      # TODO: foto de relleno, revisar descripción cuando sea la real
-      - image: ../../../assets/fotos/leadership/shpe/rover-01.jpg
-        alt: "The wireless-controlled rover built for the 2025 IAM3D challenge."
-        caption: "Rover for the 2025 IAM3D challenge, built with the joint SHPE–ASME team."
-      # TODO: foto de relleno, revisar descripción cuando sea la real
-      - image: ../../../assets/fotos/leadership/shpe/rover-02.jpg
-        alt: "The wireless-controlled rover built for the 2025 IAM3D challenge."
-        caption: "Rover for the 2025 IAM3D challenge, built with the joint SHPE–ASME team."
-      # TODO: foto de relleno, revisar descripción cuando sea la real
-      - image: ../../../assets/fotos/leadership/shpe/rover-03.jpg
-        alt: "The wireless-controlled rover built for the 2025 IAM3D challenge."
-        caption: "Rover for the 2025 IAM3D challenge, built with the joint SHPE–ASME team."
   - title: "Chapter events"
     photos:
       # TODO: foto de relleno, revisar descripción cuando sea la real

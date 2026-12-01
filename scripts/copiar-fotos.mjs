@@ -12,12 +12,63 @@ const extensiones = new Set(['.jpg', '.jpeg', '.png', '.webp', '.heic']);
 const rellenos = new Map();
 const fotos = new Map();
 
-const estadoOrigen = await siExiste(() => lstat(origen));
-if (!estadoOrigen?.isDirectory() || estadoOrigen.isSymbolicLink()) {
-  console.warn('Se omite contexto/fotos porque falta o no es un directorio directo.');
-  process.exit(0);
+// Écriture: contexto/escritos → PDF a public/escritos/, portadas a src/assets/escritos/
+const origenEscritos = join(raiz, 'contexto', 'escritos');
+const estadoEscritos = await siExiste(() => lstat(origenEscritos));
+if (estadoEscritos?.isDirectory() && !estadoEscritos.isSymbolicLink()) {
+  const escritosReal = await realpath(origenEscritos);
+  const validarEscrito = async (ruta) => {
+    let carpeta = escritosReal;
+    let entrada;
+    for (const nombre of ruta.split('/')) {
+      const archivo = join(carpeta, nombre);
+      const estado = await siExiste(() => lstat(archivo));
+      const real = estado && (await siExiste(() => realpath(archivo)));
+      if (!estado || !real || estado.isSymbolicLink()) return;
+      const desde = relative(escritosReal, real);
+      if (desde === '..' || desde.startsWith(`..${sep}`) || isAbsolute(desde)) return;
+      entrada = { archivo: real, estado };
+      carpeta = real;
+    }
+    return entrada;
+  };
+  const escritos = [
+    ['ensayos/ensayo-01-loin-de-mon-pere-ru.pdf', 'ecriture-essai-loin-de-mon-pere-ru.pdf'],
+    ['libros/libro-01-french-civilization.pdf', 'ecriture-french-civilization-for-dummies.pdf'],
+    ['proyectos/geographie-de-l-histoire.pdf', 'ecriture-geographie-de-l-histoire.pdf'],
+  ];
+  for (const [ruta, nombre] of escritos) {
+    const entrada = await validarEscrito(ruta);
+    if (!entrada?.estado.isFile()) continue;
+    const objetivo = join(publico, 'escritos', nombre);
+    await mkdir(dirname(objetivo), { recursive: true });
+    await copyFile(entrada.archivo, objetivo);
+    console.log(`Escrito copiado: public/escritos/${nombre}`);
+  }
+  const portadas = [
+    ['ensayos/ensayo-01-portada.jpg', 'ecriture-essai-loin-de-mon-pere-ru.jpg'],
+    ['libros/libro-01-portada.jpg', 'ecriture-french-civilization-for-dummies.jpg'],
+    ['proyectos/geographie-portada.jpg', 'ecriture-geographie-de-l-histoire.jpg'],
+  ];
+  for (const [ruta, nombre] of portadas) {
+    const entrada = await validarEscrito(ruta);
+    if (!entrada?.estado.isFile()) continue;
+    const objetivo = join(raiz, 'src', 'assets', 'escritos', nombre);
+    await mkdir(dirname(objetivo), { recursive: true });
+    await sharp(entrada.archivo)
+      .rotate()
+      .resize({ width: 2400, withoutEnlargement: true })
+      .jpeg({ quality: 85, mozjpeg: true })
+      .toFile(objetivo);
+    console.log(`Portada copiada: src/assets/escritos/${nombre}`);
+  }
 }
-const origenReal = await realpath(origen);
+
+
+const estadoOrigen = await siExiste(() => lstat(origen));
+const hayFotos = Boolean(estadoOrigen?.isDirectory() && !estadoOrigen.isSymbolicLink());
+if (!hayFotos) console.warn('Se omite contexto/fotos porque falta o no es un directorio directo.');
+const origenReal = hayFotos ? await realpath(origen) : origen;
 
 async function validarEntrada(carpeta, nombre) {
   const archivo = join(carpeta, nombre);
@@ -45,7 +96,7 @@ async function validarRuta(ruta) {
   return entrada;
 }
 
-const manifiesto = await validarRuta('.relleno.txt');
+const manifiesto = hayFotos ? await validarRuta('.relleno.txt') : undefined;
 const contenido = manifiesto?.estado.isFile()
   ? await siExiste(() => readFile(manifiesto.archivo, 'utf8'))
   : '';
@@ -112,7 +163,7 @@ async function copiarExtra(ruta, salida) {
   console.log(`Extra copiado: public/${salida}`);
 }
 
-for (const carpeta of ['yo', 'proyectos', 'leadership']) {
+for (const carpeta of hayFotos ? ['yo', 'proyectos', 'leadership'] : []) {
   const entrada = await validarRuta(carpeta);
   if (entrada?.estado.isDirectory()) await recorrer(carpeta, entrada.archivo);
 }
@@ -137,6 +188,7 @@ for (const foto of fotos.values()) {
   else reales.push(foto.salida);
 }
 
+if (hayFotos) {
 await copiarExtra('cv/CV_publico.pdf', 'cv/CV_publico.pdf');
 await copiarExtra('proyectos/prothesia-foot/cad/prothesia-foot.glb', 'models/prothesia-foot.glb');
 
@@ -146,6 +198,7 @@ for (const video of videos) {
   if (!video.startsWith('.') && extname(video).toLowerCase() === '.mp4') {
     await copiarExtra(`videos/${video}`, `videos/${video}`);
   }
+}
 }
 
 console.log(`Fotos copiadas: ${reales.length} reales y ${cantidadRellenos} de relleno.`);

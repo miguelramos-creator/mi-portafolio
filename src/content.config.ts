@@ -105,6 +105,28 @@ const experience = defineCollection({
   }),
 });
 
+const ecriture = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/ecriture' }),
+  schema: ({ image }) =>
+    z.object({
+      items: z.array(
+        z.object({
+          slug: z.string(),
+          type: z.string(),
+          title: z.string(),
+          lang: z.string(),
+          course: z.string().optional(),
+          date: z.string().optional(),
+          description: z.string(),
+          pdf: z.string().regex(/^\/escritos\/[a-z0-9-]+\.pdf$/),
+          cover: image(),
+          coverAlt: z.string(),
+          pages: z.number(),
+        }),
+      ),
+    }),
+});
+
 const projects = defineCollection({
   // Un archivo por idioma y proyecto: src/content/projects/<locale>/<slug>.md
   loader: glob({ pattern: '*/*.md', base: './src/content/projects' }),
@@ -162,4 +184,5 @@ export const collections = {
   'about-skills': skills,
   'about-right': right,
   experience,
+  ecriture,
 };

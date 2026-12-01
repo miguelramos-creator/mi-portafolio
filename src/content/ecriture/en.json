@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "slug": "essai-loin-de-mon-pere-ru",
+      "type": "Literary essay",
+      "title": "Famille, identité et histoire : un regard croisé sur Loin de mon père et Ru",
+      "lang": "fr",
+      "course": "FRE 3310, final project",
+      "date": "Dec 2024",
+      "description": "A comparative reading of Véronique Tadjo's Loin de mon père and Kim Thúy's Ru: how war, migration and cultural expectations shape the bond between parents and children, and the identity of each protagonist.",
+      "pdf": "/escritos/ecriture-essai-loin-de-mon-pere-ru.pdf",
+      "cover": "../../assets/escritos/ecriture-essai-loin-de-mon-pere-ru.jpg",
+      "coverAlt": "First page of the literary essay on Loin de mon père and Ru.",
+      "pages": 11
+    },
+    {
+      "slug": "french-civilization-for-dummies",
+      "type": "Illustrated book",
+      "title": "French Civilization for Dummies",
+      "lang": "en",
+      "course": "French Civilization, Dr. Abell",
+      "date": "Spring 2025",
+      "description": "A magazine-style guide to French history in twelve illustrated pages, from Gaul and Charlemagne to the Hundred Years' War, the Reformation, the Revolution, Napoleon and the Trois Glorieuses.",
+      "pdf": "/escritos/ecriture-french-civilization-for-dummies.pdf",
+      "cover": "../../assets/escritos/ecriture-french-civilization-for-dummies.jpg",
+      "coverAlt": "Cover of the illustrated book French Civilization for Dummies.",
+      "pages": 12
+    },
+    {
+      "slug": "geographie-de-l-histoire",
+      "type": "Creative project",
+      "title": "La géographie de l'histoire",
+      "lang": "fr",
+      "course": "FRE 3338, Contemporary France",
+      "date": "Spring 2026",
+      "description": "Eight fictional postcards written from across the French-speaking world, from Thiaroye in 1944 and Algiers in 1958 to Mexico City in 1968, Mayotte and New Caledonia, each telling a moment of history through a personal letter.",
+      "pdf": "/escritos/ecriture-geographie-de-l-histoire.pdf",
+      "cover": "../../assets/escritos/ecriture-geographie-de-l-histoire.jpg",
+      "coverAlt": "A set of fictional postcards from the project La géographie de l'histoire.",
+      "pages": 17
+    }
+  ]
+}
