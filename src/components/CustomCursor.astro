@@ -6,11 +6,15 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
+const letters = [...t(locale, 'projects.view')];
+const center = (letters.length - 1) / 2;
 ---
 
 <div class="cursor" aria-hidden="true" data-cursor-el>
-  <div class="dot"></div>
-  <div class="pill"><span class="cursor-text">{t(locale, 'projects.view')}</span></div>
+  <div class="shape"></div>
+  <span class="cursor-text">
+    {letters.map((ch, i) => <span class="ch" style={`--o:${center - i}`}>{ch}</span>)}
+  </span>
 </div>
 
 <style>
@@ -29,29 +33,22 @@ const { locale } = Astro.props;
     transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0);
     transition: opacity 200ms var(--ease);
   }
-  /* Dos capas (solo transform/opacity): punto de 16px y píldora 96x40 con "VIEW". */
-  .dot {
-    position: absolute;
-    top: 12px;
-    left: 40px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: #fff;
-    transition: transform 250ms var(--ease), opacity 250ms var(--ease);
-  }
-  .pill {
+  /* UNA sola forma blanca 96x40 recortada con clip-path: en reposo es el círculo de 16px y
+     se abre hasta la píldora (el radio no se deforma, a diferencia de scale). */
+  .shape {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 999px;
     background: #fff;
-    transform: scale(0.6);
-    opacity: 0;
-    transition: transform 250ms var(--ease), opacity 250ms var(--ease);
+    clip-path: inset(12px 40px 12px 40px round 999px);
+    /* Salir: la forma se encoge con un pequeño retraso (primero se juntan las letras). */
+    transition: clip-path 320ms var(--ease) 100ms;
   }
   .cursor-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: #000;
     font-family: var(--font-sans);
     font-weight: 700;
@@ -59,6 +56,13 @@ const { locale } = Astro.props;
     line-height: 1;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+  }
+  .ch {
+    display: block;
+    opacity: 0;
+    /* Cerradas: las letras se apilan en el centro. */
+    transform: translate3d(var(--dx, calc(var(--o) * 0.75em)), 0, 0);
+    transition: transform 220ms var(--ease), opacity 160ms var(--ease);
   }
   @media (hover: hover) and (pointer: fine) {
     .cursor.is-on {
@@ -68,13 +72,20 @@ const { locale } = Astro.props;
     .cursor.is-hidden {
       opacity: 0;
     }
-    .cursor.is-view .dot {
-      transform: scale(0);
-      opacity: 0;
+    .cursor.is-view .shape {
+      clip-path: inset(0 0 0 0 round 999px);
+      /* Entrar: la forma crece sin retraso. */
+      transition: clip-path 320ms var(--ease);
     }
-    .cursor.is-view .pill {
-      transform: scale(1);
+    .cursor.is-view .ch {
       opacity: 1;
+      transform: none;
+      /* Entrar: las letras salen del centro con ~100ms de retraso. */
+      transition: transform 240ms var(--ease) 100ms, opacity 200ms var(--ease) 100ms;
+    }
+    /* Reentrada durante el cierre: las letras ya están en movimiento, sin retraso. */
+    .cursor.is-view.is-leaving .ch {
+      transition: transform 240ms var(--ease), opacity 200ms var(--ease);
     }
     /* La flecha del sistema solo se oculta mientras el círculo está visible (clase puesta por el script). */
     :global(html.has-cursor),
@@ -92,8 +103,11 @@ const { locale } = Astro.props;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .dot,
-    .pill {
+    .shape,
+    .ch,
+    .cursor.is-view .shape,
+    .cursor.is-view .ch,
+    .cursor.is-view.is-leaving .ch {
       transition: none;
     }
   }
@@ -106,7 +120,7 @@ const { locale } = Astro.props;
     const el = document.querySelector<HTMLElement>('[data-cursor-el]');
     if (!el) return;
     const mql = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMql = window.matchMedia('(prefers-reduced-motion: reduce)');
     const root = document.documentElement;
     const TEXT_FIELDS = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
     const NATIVE = 'iframe, video[controls]';
@@ -126,6 +140,9 @@ const { locale } = Astro.props;
     // Oculta el círculo y devuelve la flecha del sistema.
     const hide = () => {
       shown = false;
+      lastVx = NaN;
+      lastVy = NaN;
+      lastScroll = NaN;
       root.classList.remove('has-cursor');
       el.classList.add('is-hidden');
     };
@@ -147,6 +164,31 @@ const { locale } = Astro.props;
         }
       };
 
+    // Centra cada letra en el centro real de la forma al cerrarse (anchos distintos por letra).
+    const chars = Array.from(el.querySelectorAll<HTMLElement>('.ch'));
+    const measure = () => {
+      const box = el.querySelector<HTMLElement>('.cursor-text');
+      if (!box || !box.clientWidth) return false; // oculto: aún no se puede medir
+      const c = box.clientWidth / 2;
+      chars.forEach((ch) => ch.style.setProperty('--dx', `${c - (ch.offsetLeft + ch.offsetWidth / 2)}px`));
+      return true;
+    };
+    let measured = false;
+    document.fonts?.ready.then(() => {
+      measured = measure();
+    });
+    let leaveTimer = 0;
+    const setView = (on: boolean) => {
+      const was = el.classList.contains('is-view');
+      if (on === was) return;
+      if (!on) {
+        el.classList.add('is-leaving');
+        clearTimeout(leaveTimer);
+        leaveTimer = window.setTimeout(() => el.classList.remove('is-leaving'), 450);
+      }
+      el.classList.toggle('is-view', on);
+    };
+
     // is-view se decide por la posición del puntero (no por el target): el enlace
     // estirado de las tarjetas tapa .media, pero elementsFromPoint ve ambos.
     let px = -1;
@@ -160,7 +202,7 @@ const { locale } = Astro.props;
       try {
         if (dead) return;
         if (!shown || px < 0) {
-          el.classList.remove('is-view');
+          setView(false);
           return;
         }
         const sc = window.scrollY;
@@ -169,7 +211,7 @@ const { locale } = Astro.props;
         lastVy = py;
         lastScroll = sc;
         const hit = document.elementsFromPoint(px, py).some((n) => n.matches?.('[data-cursor="view"]'));
-        el.classList.toggle('is-view', hit);
+        setView(hit);
       } catch {
         kill();
       }
@@ -178,15 +220,22 @@ const { locale } = Astro.props;
       if (!viewRaf && !dead) viewRaf = requestAnimationFrame(updateView);
     };
 
-    const tick = () => {
+    // Seguimiento independiente de los FPS: el factor depende del tiempo entre frames.
+    const BASE = 0.38; // fracción de distancia recorrida por cada 16.67 ms
+    let last = 0;
+    const tick = (now: number) => {
       try {
         if (dead) return;
-        x += (tx - x) * 0.2;
-        y += (ty - y) * 0.2;
+        const dt = Math.min(Math.max(now - (last || now - 16.67), 1), 50);
+        last = now;
+        const k = 1 - Math.pow(1 - BASE, dt / 16.67);
+        x += (tx - x) * k;
+        y += (ty - y) * k;
         if (Math.abs(tx - x) < 0.1 && Math.abs(ty - y) < 0.1) {
           x = tx;
           y = ty;
           raf = 0;
+          last = 0;
         } else {
           raf = requestAnimationFrame(tick);
         }
@@ -202,6 +251,7 @@ const { locale } = Astro.props;
       y = ty;
       paint();
       el.classList.add('is-on');
+      if (!measured) measured = measure();
       el.classList.remove('is-hidden');
       shown = true;
       root.classList.add('has-cursor');
@@ -226,11 +276,12 @@ const { locale } = Astro.props;
         }
         if (!shown) show();
         el.classList.toggle('is-hidden', !!target?.closest?.(TEXT_FIELDS));
-        if (reduce) {
+        if (reduceMql.matches) {
           x = tx;
           y = ty;
           paint();
         } else if (!raf) {
+          last = performance.now();
           raf = requestAnimationFrame(tick);
         }
       }),
@@ -241,7 +292,7 @@ const { locale } = Astro.props;
       guard((e: PointerEvent) => {
         const target = e.target as Element | null;
         if (e.pointerType !== 'mouse') {
-          el.classList.remove('is-view');
+          setView(false);
           return;
         }
         if (target?.closest?.(NATIVE)) hide();
@@ -277,6 +328,18 @@ const { locale } = Astro.props;
       'keydown',
       guard((e: KeyboardEvent) => {
         if (['Tab', 'Escape', 'Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) hide();
+      }),
+    );
+    reduceMql.addEventListener?.(
+      'change',
+      guard(() => {
+        if (!reduceMql.matches) return;
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        last = 0;
+        x = tx;
+        y = ty;
+        paint();
       }),
     );
     mql.addEventListener?.(
