@@ -1,7 +1,7 @@
 ---
 title: "MoS₂/Graphene Tactile Sensor"
 group: "research"
-order: 2
+order: 1
 dates: "Aug 2026 – Present"
 role: "Lead Researcher"
 org: "Baylor Research and Innovation Collaborative (BRIC)"
