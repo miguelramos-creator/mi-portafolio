@@ -49,9 +49,36 @@ const right = defineCollection({
   schema: z.object({
     intro: z.string(),
     albums: z.array(z.object({ ...cover, artist: z.string(), lang: z.string().optional() })),
-    books: z.array(z.object({ ...cover, author: z.string(), lang: z.string().optional() })),
+    books: z.array(
+      z.object({
+        ...cover,
+        fullTitle: z.string().optional(),
+        author: z.string(),
+        lang: z.string().optional(),
+      }),
+    ),
     instruments: z.array(
-      z.object({ name: z.string(), icon: z.enum(['guitar', 'vihuela', 'guitarron', 'vocals']) }),
+      z.object({
+        name: z.string(),
+        icon: z.enum([
+          'guitar',
+          'vihuela',
+          'guitarron',
+          'vocals',
+          'drums',
+          'cajon',
+          'acousticBass',
+          'electricBass',
+          'electricGuitar',
+          'piano',
+          'harmonica',
+          'ukulele',
+          'jarana',
+          'marimba',
+        ]),
+        lang: z.string().optional(),
+        mariachi: z.boolean().optional(),
+      }),
     ),
     instrumentsNote: z.string(),
     languages: z.array(z.object({ name: z.string(), level: z.string() })),

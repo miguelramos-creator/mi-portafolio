@@ -10,14 +10,24 @@
     { "title": "Flow", "author": "Mihaly Csikszentmihalyi", "variant": "yellow", "motif": "circle" },
     { "title": "Les mots et les choses", "author": "Michel Foucault", "lang": "fr", "variant": "gray", "motif": "stripes" },
     { "title": "Abrégé de psychologie", "author": "Jean Delay & Pierre Pichot", "lang": "fr", "variant": "blush", "motif": "arc" },
-    { "title": "Livewired", "author": "David Eagleman", "variant": "blue", "motif": "dots" },
+    { "title": "Livewired", "fullTitle": "Livewired: The Inside Story of the Ever-Changing Brain", "author": "David Eagleman", "variant": "blue", "motif": "dots" },
     { "title": "Las mentiras de mis maestros", "author": "Luis González de Alba", "lang": "es", "variant": "pink", "motif": "diagonal" }
   ],
   "instruments": [
-    { "name": "Guitar", "icon": "guitar" },
-    { "name": "Vihuela", "icon": "vihuela" },
-    { "name": "Guitarrón", "icon": "guitarron" },
-    { "name": "Vocals", "icon": "vocals" }
+    { "name": "Guitar", "icon": "guitar", "mariachi": true },
+    { "name": "Vihuela", "icon": "vihuela", "mariachi": true },
+    { "name": "Guitarrón", "icon": "guitarron", "lang": "es", "mariachi": true },
+    { "name": "Vocals", "icon": "vocals", "mariachi": true },
+    { "name": "Drums", "icon": "drums" },
+    { "name": "Cajón", "icon": "cajon", "lang": "es" },
+    { "name": "Acoustic bass", "icon": "acousticBass" },
+    { "name": "Electric bass", "icon": "electricBass" },
+    { "name": "Electric guitar", "icon": "electricGuitar" },
+    { "name": "Piano", "icon": "piano" },
+    { "name": "Harmonica", "icon": "harmonica" },
+    { "name": "Ukulele", "icon": "ukulele" },
+    { "name": "Jarana", "icon": "jarana", "lang": "es" },
+    { "name": "Marimba", "icon": "marimba" }
   ],
   "instrumentsNote": "I played with Mariachi Osos Dorados at Baylor.",
   "languages": [

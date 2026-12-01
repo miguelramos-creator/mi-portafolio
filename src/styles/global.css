@@ -21,6 +21,9 @@
   /* Dibujos de cerebro (BrainCard) */
   --brain-left: #49a5d9;
   --brain-right: #f2a7c5;
+  /* Mariachi Osos Dorados (Baylor): iguales en claro y oscuro */
+  --mariachi-green: #154734;
+  --mariachi-gold: #ffb81c;
   color-scheme: dark;
 
   /* Carpetas */
