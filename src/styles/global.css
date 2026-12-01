@@ -18,6 +18,9 @@
   --color-on-accent: #121212;
   --color-accent-deep: #d9578f; /* página actual del menú; 5.1:1 sobre #121212 */
   --focus: #f2a7c5;
+  /* Dibujos de cerebro (BrainCard) */
+  --brain-left: #49a5d9;
+  --brain-right: #f2a7c5;
   color-scheme: dark;
 
   /* Carpetas */
@@ -72,6 +75,8 @@
   --card-border: var(--color-border);
   --color-accent-deep: #c2185b; /* 5:1 sobre #eeeeee */
   --focus: #c2185b; /* 5:1 sobre #eeeeee */
+  --brain-left: #1f6fa8; /* azul profundo sobre blanco */
+  --brain-right: #c2185b; /* magenta profundo sobre blanco */
   color-scheme: light;
 }
 
