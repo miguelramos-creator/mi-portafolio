@@ -3,7 +3,7 @@
 > Última actualización: 2026-12-01
 
 ## Estado actual
-Secciones 1–9 terminadas. Publicado en miguelramos-cabrera.com (GitHub público miguelramos-creator/mi-portafolio; Worker `miguelramos-cabrera`, `wrangler.jsonc`, assets ./dist). **PROGRESO.md y VERIFICAR.md son solo locales** (en .gitignore y borrados del historial antes de subir; respaldo en bundle). Usuario revisando con `VERIFICAR.md` (añadir cada sección nueva). Fotos con relleno. Nombre decidido: "miguel ramos" (se borró /prueba-inicio; `Home.astro` y la prop `noindex` de BaseLayout se quedan). S5 confirmada por el usuario.
+Secciones 1–10 terminadas. Publicado en miguelramos-cabrera.com (GitHub público miguelramos-creator/mi-portafolio; Worker `miguelramos-cabrera`, `wrangler.jsonc`, assets ./dist). **PROGRESO.md y VERIFICAR.md son solo locales** (en .gitignore y borrados del historial antes de subir; respaldo en bundle). Usuario revisando con `VERIFICAR.md` (añadir cada sección nueva). Fotos con relleno. Nombre decidido: "miguel ramos" (se borró /prueba-inicio; `Home.astro` y la prop `noindex` de BaseLayout se quedan). S5 confirmada por el usuario.
 
 ## Plan de construcción (aprobado 2026-11-30)
 1 Base · 2 Copia de fotos · 3 Inicio · 4 About · 5 Right brain · 6 Projects · 7 Página de proyecto + visor 3D · 8 Experience · 9 Leadership · 10 Contact (preguntar servicio de envío) · 11 Técnicas (404, SEO, sitemap) · 12 Revisión final.
@@ -17,14 +17,14 @@ Secciones 1–9 terminadas. Publicado en miguelramos-cabrera.com (GitHub públic
 - **S7 Página de proyecto:** `/projects/[slug]` con datos de la tarjeta + cuerpo markdown + "Other projects". Visor `<model-viewer>` (npm `@google/model-viewer`, import diferido) vía campo `model`; si falta el .glb en `public/` muestra "3D model coming soon". Pendiente: `poster` real cuando exista el .glb; `org` opcional (no inventar).
 - **S8 Experience:** colección `experience` (en.json): 6 puestos (BRIC ×2, OMIUS, Audiologica, Gait study, La Luz) con links "Related project" + Education (Baylor, Computación del Golfo). Botón CV solo si existe `public/cv/CV_publico.pdf` (si no, "CV coming soon"). Pendiente: usuario revisa resúmenes e intro.
 - **S9 Leadership:** colección `leadership` (yaml: shpe, mariachi), `/leadership` (`PhotoCarousel` 3s, pausa, aria-live solo manual, cleanup en astro:before-swap; tarjetas = `ProjectCard` con `base`/`sizes`), `/leadership/[slug]` (nav entre orgs, rol, foto principal, métricas SHPE 6 del CV en 3 col, galerías). Pendiente: alt/captions reales al llegar fotos; usuario decide si las métricas de año (2025/2026) se quedan.
+- **S10 Contact:** `/contact` (Juxto: datos hello@ + Waco + LinkedIn/Scholar; form oculto sin JS + `<noscript>` mailto; validación en puntos de código igual que el Worker; Turnstile `data-action="contact"`, clave pública `PUBLIC_TURNSTILE_SITE_KEY` con fallback a la de prueba). `worker/index.ts`: POST /api/contact solo urlencoded ≤16 KiB, Origin permitido, Turnstile (timeout 5 s, hostname+action con clave real), `send_email` binding EMAIL → Gmail (destination_address en `wrangler.jsonc`), Reply-To visitante; resto → ASSETS. Secreto `TURNSTILE_SECRET` lo crea el usuario.
 
 ## Decisiones importantes
 - **Ramas:** en vivo en miguelramos-cabrera.com (push a `master` = publicar). Trabajar en `desarrollo`; tras cada sección aprobada commit + push a `desarrollo` (respaldo). NUNCA push/merge a `master` sin "publica"; entonces: build OK → merge desarrollo→master → push → volver a desarrollo.
 - Opus arquitecto; builder (sonnet) todo lo visual; helper (haiku) tareas chicas; Codex: revisar, analizar imágenes, tareas técnicas no visuales. Un agente edita a la vez; 1 intento por llamada a Codex (máx. 3 min); máx. 2 rondas de corrección; 1 commit por sección.
 - Privado fuera de Git: `contexto/`, `referencias/`, `skills-revisar/`. Fotos: originales en contexto/fotos → se copian y optimizan a `src/assets/fotos/` (sin EXIF); CV_publico.pdf, .glb y videos → `public/`. Nunca el CV original.
 - Diseño: base Juxto (#121212 / #EEEEEE + rosa #F2A7C5), carpetas con colores de Carter. **Oscuro por defecto**, botón a claro. Fuentes (solo 2): Bodoni Moda **700** en títulos + DM Sans (nombre en 800).
-- Inicio: nombre + frase + 5 carpetas con ícono por sección. Orden: About → Projects → Experience → Leadership → Contact.
-- i18n desde el inicio (en principal; es/fr después); todo texto en archivos de traducción; selector construido pero oculto.
+- Inicio: nombre + frase + 5 carpetas con ícono por sección. Orden: About → Projects → Experience → Leadership → Contact. i18n desde el inicio (en principal; es/fr después); todo texto en archivos de traducción; selector construido pero oculto.
 - Gait study y cámara laparoscópica solo en Experience (no en Projects).
 - Leadership: SHPE (página con todo lo de la organización; 6 métricas, el rover como actividad) + Mariachi.
 - Contacto público: solo email del CV + "Waco, TX". Frase hero: "Biomechanical engineer building low-cost devices that work with the body."

@@ -1,13 +1,20 @@
-// Cloudflare Workers con archivos estáticos (sin código de servidor).
+// Cloudflare Workers con archivos estáticos y un endpoint de contacto.
 // Cloudflare ejecuta `npm run build` (genera ./dist) y luego `npx wrangler deploy`.
 {
   "name": "miguelramos-cabrera",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // Si una página no existe, se sirve dist/404.html con código 404 (la página 404 se crea en las tareas técnicas).
     "not_found_handling": "404-page",
     // /about/ y /about sirven la misma página sin redirecciones raras.
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // TURNSTILE_SECRET se crea como secreto en el panel de Cloudflare y se guarda fuera de este archivo.
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "miguelramoscabrera12@gmail.com" }
+  ]
 }

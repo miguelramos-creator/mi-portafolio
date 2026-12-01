@@ -1,5 +1,476 @@
 ---
-import ComingSoon from '../components/ComingSoon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLocaleFromUrl, t } from '../i18n/utils';
+import { site } from '../config/site';
+
+const locale = getLocaleFromUrl(Astro.url);
+const mailto = `mailto:${site.email}`;
+
+// Mensajes que usa el script (todo el texto sale de ui.ts).
+const msgs = {
+  sending: t(locale, 'contact.sending'),
+  send: t(locale, 'contact.send'),
+  sent: t(locale, 'contact.sent'),
+  invalid: t(locale, 'contact.error.invalid'),
+  captcha: t(locale, 'contact.error.captcha'),
+  tooLarge: t(locale, 'contact.error.tooLarge'),
+  unavailable: t(locale, 'contact.error.unavailable'),
+  email: site.email,
+};
 ---
 
-<ComingSoon titleKey="nav.contact" />
+<BaseLayout locale={locale} title={`${t(locale, 'nav.contact')} | ${t(locale, 'site.title')}`}>
+  <div class="container page">
+    <header class="head">
+      <h1 data-blur-in>{t(locale, 'contact.title')}</h1>
+      <p class="lead" data-reveal>{t(locale, 'contact.intro')}</p>
+      <hr class="divider" />
+    </header>
+
+    <div class="cols">
+      <div class="info" data-reveal>
+        <dl>
+          <div>
+            <dt class="label">{t(locale, 'contact.email.label')}</dt>
+            <dd><a href={mailto}>{site.email}</a></dd>
+          </div>
+          <div>
+            <dt class="label">{t(locale, 'contact.location.label')}</dt>
+            <dd>{t(locale, 'contact.location.value')}</dd>
+          </div>
+          <div>
+            <dt class="label">{t(locale, 'contact.profiles.label')}</dt>
+            <dd>
+              <ul role="list" class="profiles">
+                <li>
+                  <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+                    {t(locale, 'contact.linkedin')}
+                  </a>
+                </li>
+                <li>
+                  <a href={site.links.scholar} target="_blank" rel="noopener noreferrer">
+                    {t(locale, 'contact.scholar')}
+                  </a>
+                </li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="formwrap" data-reveal style="--d: 80ms">
+        <form
+          id="contact-form"
+          method="post"
+          action="/api/contact"
+          aria-label={t(locale, 'contact.form.label')}
+          data-msgs={JSON.stringify(msgs)}
+        >
+          <div class="row">
+            <div class="field">
+              <label for="cf-name">{t(locale, 'contact.name')}</label>
+              <input
+                id="cf-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                maxlength="100"
+                aria-describedby="cf-name-err"
+                data-err={t(locale, 'contact.err.name')}
+              />
+              <p class="err" id="cf-name-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="cf-email">{t(locale, 'contact.emailField')}</label>
+              <input
+                id="cf-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                maxlength="254"
+                aria-describedby="cf-email-err"
+                data-err={t(locale, 'contact.err.email')}
+              />
+              <p class="err" id="cf-email-err" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cf-message">{t(locale, 'contact.message')}</label>
+            <textarea
+              id="cf-message"
+              name="message"
+              required
+              minlength="10"
+              maxlength="5000"
+              rows="6"
+              aria-describedby="cf-message-err"
+              data-err={t(locale, 'contact.err.message')}></textarea>
+            <p class="err" id="cf-message-err" hidden></p>
+          </div>
+
+          <div class="trap" aria-hidden="true">
+            <input type="text" name="company" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="captcha">
+            <div
+              class="cf-turnstile"
+              data-sitekey={site.turnstileSiteKey}
+              data-theme="auto"
+              data-action="contact"
+            >
+            </div>
+          </div>
+
+          <button class="btn btn-solid submit" type="submit" id="cf-submit">
+            {t(locale, 'contact.send')}
+          </button>
+
+          <p id="cf-status" class="status" role="status" aria-live="polite" tabindex="-1"></p>
+        </form>
+        <noscript>
+          <p class="status" data-kind="error">
+            {t(locale, 'contact.noscript')}
+            <a href={mailto}>{site.email}</a>.
+          </p>
+        </noscript>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</BaseLayout>
+
+<script>
+  function initContact() {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    if (!form || form.dataset.ready === '1') return;
+    form.dataset.ready = '1';
+
+    const status = document.getElementById('cf-status') as HTMLElement;
+    const submit = document.getElementById('cf-submit') as HTMLButtonElement;
+    let msgs: Record<string, string> = {};
+    try {
+      msgs = JSON.parse(form.dataset.msgs || '{}');
+    } catch {
+      /* sin mensajes */
+    }
+
+    const showStatus = (kind: 'ok' | 'error', text: string, withMail = false) => {
+      status.textContent = '';
+      status.dataset.kind = kind;
+      status.append(text);
+      if (withMail && msgs.email) {
+        const a = document.createElement('a');
+        a.href = `mailto:${msgs.email}`;
+        a.textContent = msgs.email;
+        status.append(' ', a, '.');
+      }
+    };
+
+    const showCode = (code: string) => {
+      if (code === 'invalid') showStatus('error', msgs.invalid);
+      else if (code === 'captcha') showStatus('error', msgs.captcha);
+      else if (code === 'too_large') showStatus('error', msgs.tooLarge);
+      else showStatus('error', msgs.unavailable, true);
+    };
+
+    // Resultado tras el envío sin JS (redirige a ?sent=1 o ?error=codigo)
+    try {
+      const params = new URLSearchParams(location.search);
+      if (params.get('sent') === '1') showStatus('ok', msgs.sent);
+      else if (params.get('error')) showCode(params.get('error') as string);
+    } catch {
+      /* ignorar */
+    }
+
+    try {
+      const fields = Array.from(
+        form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]'),
+      );
+      const errOf = (f: Element) => document.getElementById(`${f.id}-err`) as HTMLElement;
+
+      // Mismas reglas que el Worker, sobre el valor recortado.
+      const localRe = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/i;
+      const labelRe = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i;
+      const validEmail = (v: string) => {
+        const [local, domain, extra] = v.split('@');
+        if (v.length > 254 || !local || local.length > 64 || !domain || extra !== undefined) return false;
+        if (!localRe.test(local)) return false;
+        const labels = domain.split('.');
+        return labels.length >= 2 && labels[labels.length - 1].length >= 2 && labels.every((l) => labelRe.test(l));
+      };
+      // Longitud en puntos de código tras recortar, igual que el Worker (no UTF-16).
+      const len = (s: string) => [...s.trim()].length;
+      const validTrimmed = (f: HTMLInputElement | HTMLTextAreaElement) => {
+        const v = f.value.trim();
+        if (f.name === 'name') return len(v) >= 1 && len(v) <= 100 && !/[\r\n]/.test(f.value);
+        if (f.name === 'email') return validEmail(v);
+        return len(v) >= 10 && len(v) <= 5000;
+      };
+
+      const mark = (f: HTMLInputElement | HTMLTextAreaElement, ok: boolean, text?: string) => {
+        const err = errOf(f);
+        err.hidden = ok;
+        err.textContent = ok ? '' : `⚠ ${text ?? f.dataset.err ?? f.validationMessage}`;
+        if (ok) f.removeAttribute('aria-invalid');
+        else f.setAttribute('aria-invalid', 'true');
+        return ok;
+      };
+
+      // Con noValidate, la validación es solo la propia (no minlength/maxlength nativos).
+      const check = (f: HTMLInputElement | HTMLTextAreaElement) => mark(f, validTrimmed(f));
+      const messageField = document.getElementById('cf-message') as HTMLTextAreaElement;
+      const tooBig = () =>
+        new TextEncoder().encode(new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString())
+          .length > 16000;
+
+      form.noValidate = true;
+      fields.forEach((f) => {
+        f.addEventListener('blur', () => {
+          if (f.value) check(f);
+        });
+        f.addEventListener('input', () => {
+          if (f.getAttribute('aria-invalid')) check(f);
+        });
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        status.textContent = '';
+        delete status.dataset.kind;
+
+        const bad = fields.filter((f) => !check(f));
+        if (bad.length) {
+          bad[0].focus();
+          showStatus('error', msgs.invalid);
+          return;
+        }
+        if (tooBig()) {
+          mark(messageField, false, msgs.tooLarge);
+          showStatus('error', msgs.tooLarge);
+          messageField.focus();
+          return;
+        }
+
+        submit.disabled = true;
+        submit.textContent = msgs.sending;
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            // El Worker solo acepta application/x-www-form-urlencoded (incluye cf-turnstile-response).
+            body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>),
+            headers: { Accept: 'application/json' },
+          });
+          let data: { ok?: boolean; error?: string; fields?: string[] } = {};
+          try {
+            data = await res.json();
+          } catch {
+            /* respuesta no JSON */
+          }
+          if (data.ok) {
+            form.reset();
+            showStatus('ok', msgs.sent);
+          } else {
+            showCode(data.error ?? 'send_failed');
+            if (data.error === 'too_large') {
+              mark(messageField, false, msgs.tooLarge);
+              messageField.focus();
+            }
+            if (data.error === 'invalid' && Array.isArray(data.fields)) {
+              const bad = fields.filter((f) => data.fields!.includes(f.name));
+              bad.forEach((f) => mark(f, false));
+              bad[0]?.focus();
+            }
+          }
+        } catch {
+          showCode('send_failed');
+        } finally {
+          submit.disabled = false;
+          submit.textContent = msgs.send;
+          try {
+            (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+          } catch {
+            /* el widget aún no cargó */
+          }
+        }
+      });
+    } catch {
+      /* sin mejora: el formulario sigue funcionando con POST normal */
+    }
+  }
+
+  initContact();
+  document.addEventListener('astro:page-load', initContact);
+</script>
+
+<style>
+  .page {
+    padding-block: var(--space-7) var(--section-gap);
+    display: flex;
+    flex-direction: column;
+    gap: var(--title-gap);
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .lead {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    color: var(--color-muted);
+    max-width: 52ch;
+  }
+  .divider {
+    width: 100%;
+    margin: var(--space-3) 0 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+  .info dl {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .info dt {
+    color: var(--color-muted);
+    margin-bottom: var(--space-2);
+  }
+  .info dd {
+    margin: 0;
+    font-size: var(--fs-lead);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .info a {
+    text-underline-offset: 4px;
+  }
+  .profiles {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  form {
+    /* DESIGN (Contacto): 20px entre campos; no hay token de 20px, se define aquí. */
+    --field-gap: 20px;
+    display: grid;
+    gap: var(--field-gap);
+    min-width: 0;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: var(--field-gap);
+  }
+  /* Sin JS el formulario no funciona (Turnstile): se muestra solo cuando el script lo activa. */
+  form:not([data-ready]) {
+    display: none;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  label {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  input,
+  textarea {
+    width: 100%;
+    min-height: 56px;
+    padding: var(--space-4);
+    background: var(--color-field);
+    color: var(--color-text);
+    border: 1px solid var(--color-muted);
+    border-radius: var(--space-4);
+    transition: border-color 200ms var(--ease);
+  }
+  textarea {
+    min-height: 160px;
+    resize: vertical;
+  }
+  input:hover,
+  textarea:hover {
+    border-color: var(--color-text);
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-color: var(--focus);
+  }
+  input[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    border-color: var(--color-accent-deep);
+    border-width: 2px;
+  }
+  .err {
+    font-size: var(--fs-small);
+    color: var(--color-accent-deep);
+    font-weight: 500;
+  }
+  .err[hidden] {
+    display: none;
+  }
+
+  /* Honeypot: fuera de vista y fuera del flujo */
+  .trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .captcha {
+    max-width: 100%;
+    min-height: 65px;
+    overflow: clip;
+  }
+  .submit {
+    width: 100%;
+    border-radius: var(--space-4);
+    cursor: pointer;
+  }
+  .submit:hover:not(:disabled) {
+    opacity: 0.85;
+  }
+  .submit:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .status {
+    min-height: 1.65em;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .status[data-kind='error'] {
+    color: var(--color-accent-deep);
+  }
+  .status :global(a) {
+    text-underline-offset: 4px;
+  }
+
+  @media (min-width: 1024px) {
+    .cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+      align-items: start;
+    }
+  }
+</style>
