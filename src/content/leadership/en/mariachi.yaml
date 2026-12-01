@@ -1,0 +1,28 @@
+# Datos de Mariachi Osos Dorados. Del CV (Organizations): secretario, 50+ bookings. Sin métricas.
+title: "Mariachi Osos Dorados"
+order: 2
+role: "Secretary"
+dates: "Aug 2023 – May 2025"
+place: "Baylor University, Waco, Texas"
+summary: "I was secretary of the Mariachi Osos Dorados ensemble at Baylor. I played guitar, vihuela and guitarrón, sang, and managed over 50 bookings."
+cover: ../../../assets/fotos/leadership/mariachi/portada.jpg
+hero:
+  image: ../../../assets/fotos/leadership/mariachi/portada.jpg
+  # TODO: foto de relleno, revisar descripción cuando sea la real
+  alt: "The Mariachi Osos Dorados ensemble at Baylor."
+  caption: "Mariachi Osos Dorados at Baylor University."
+galleries:
+  - title: "Photos"
+    photos:
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/mariachi/foto-01.jpg
+        alt: "Mariachi Osos Dorados performing at Baylor."
+        caption: "Mariachi Osos Dorados at Baylor."
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/mariachi/foto-02.jpg
+        alt: "Mariachi Osos Dorados performing at Baylor."
+        caption: "Mariachi Osos Dorados at Baylor."
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/mariachi/foto-03.jpg
+        alt: "Mariachi Osos Dorados performing at Baylor."
+        caption: "Mariachi Osos Dorados at Baylor."

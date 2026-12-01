@@ -125,8 +125,34 @@ const projects = defineCollection({
     }),
 });
 
+const leadership = defineCollection({
+  // Un archivo por idioma y organización: src/content/leadership/<locale>/<slug>.yaml
+  loader: glob({ pattern: '*/*.yaml', base: './src/content/leadership' }),
+  schema: ({ image }) => {
+    const photo = z.object({ image: image(), alt: z.string(), caption: z.string() });
+    return z.object({
+      title: z.string(),
+      order: z.number(),
+      role: z.string(),
+      dates: z.string(),
+      place: z.string(),
+      summary: z.string(),
+      cover: image(),
+      hero: photo,
+      // Fotos del carrusel de /leadership (opcional).
+      carousel: z.array(photo).optional(),
+      // Banda de métricas (opcional): solo cifras reales del CV.
+      metrics: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
+      galleries: z.array(
+        z.object({ title: z.string(), text: z.string().optional(), photos: z.array(photo).min(1) }),
+      ),
+    });
+  },
+});
+
 export const collections = {
   projects,
+  leadership,
   'about-bio': bio,
   'about-research': research,
   'about-skills': skills,

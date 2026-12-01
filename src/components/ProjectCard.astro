@@ -9,19 +9,22 @@ interface Props {
   slug: string;
   title: string;
   cover: ImageMetadata;
+  /** Ruta base opcional (por defecto /projects); p. ej. "/leadership". */
+  base?: string;
+  sizes?: string;
 }
-const { locale, slug, title, cover } = Astro.props;
+const { locale, slug, title, cover, base = '/projects', sizes = '(min-width: 1344px) 384px, (min-width: 1024px) calc((100vw - 12vw - 48px) / 3), (min-width: 640px) calc((100vw - 12vw - 24px) / 2), calc(100vw - 40px)' } = Astro.props;
 ---
 
 <article class="card">
-  <a class="link" href={localePath(locale, `/projects/${slug}`)}>
+  <a class="link" href={localePath(locale, `${base}/${slug}`)}>
   <div class="media" data-cursor="view">
     <!-- Decorativa: el link ya tiene el título como texto. -->
     <Image
       src={cover}
       alt=""
       widths={[400, 800, 1200]}
-      sizes="(min-width: 1344px) 384px, (min-width: 1024px) calc((100vw - 12vw - 48px) / 3), (min-width: 640px) calc((100vw - 12vw - 24px) / 2), calc(100vw - 40px)"
+      sizes={sizes}
       width={800}
       height={600}
       class="img"

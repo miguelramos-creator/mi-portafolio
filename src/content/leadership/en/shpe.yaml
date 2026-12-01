@@ -1,0 +1,119 @@
+# Datos de SHPE. Cifras del CV (sección Organizations), no inventar.
+title: "SHPE"
+order: 1
+role: "President"
+dates: "Aug 2024 – Present"
+place: "Baylor University, Waco, Texas"
+summary: "I'm president of the Baylor chapter of the Society of Hispanic Professional Engineers. We sent our first delegation to the SHPE National Convention, mentor local kids in STEM and build engineering projects like a rover for a national challenge."
+cover: ../../../assets/fotos/leadership/shpe/portada.jpg
+hero:
+  image: ../../../assets/fotos/leadership/shpe/hero.jpg
+  # TODO: foto de relleno, revisar descripción cuando sea la real
+  alt: "Members of the Baylor SHPE chapter together."
+  caption: "The Baylor chapter of the Society of Hispanic Professional Engineers."
+metrics:
+  - value: "14"
+    label: "Members on the executive board I direct"
+  - value: "$25,000"
+    label: "Secured to sponsor our first National Convention delegation"
+  - value: "1st"
+    label: "Delegation to the SHPE National Convention, within our first year"
+  - value: "30"
+    label: "Elementary students mentored through Inspiración–Waco"
+  - value: "2025"
+    label: "IAM3D Additive Manufacturing Challenge with a joint SHPE–ASME team"
+  - value: "2026"
+    label: "Kevin P. Jackson Excellence in Student Leadership Award, Baylor"
+carousel:
+  # TODO: foto de relleno, revisar descripción cuando sea la real
+  - image: ../../../assets/fotos/leadership/shpe/carrusel-01.jpg
+    alt: "Photo from the Baylor SHPE chapter."
+    caption: "Baylor SHPE chapter."
+  # TODO: foto de relleno, revisar descripción cuando sea la real
+  - image: ../../../assets/fotos/leadership/shpe/carrusel-02.jpg
+    alt: "Photo from the Baylor SHPE chapter."
+    caption: "Baylor SHPE chapter."
+  # TODO: foto de relleno, revisar descripción cuando sea la real
+  - image: ../../../assets/fotos/leadership/shpe/carrusel-03.jpg
+    alt: "Photo from the Baylor SHPE chapter."
+    caption: "Baylor SHPE chapter."
+  # TODO: foto de relleno, revisar descripción cuando sea la real
+  - image: ../../../assets/fotos/leadership/shpe/carrusel-04.jpg
+    alt: "Photo from the Baylor SHPE chapter."
+    caption: "Baylor SHPE chapter."
+  # TODO: foto de relleno, revisar descripción cuando sea la real
+  - image: ../../../assets/fotos/leadership/shpe/carrusel-05.jpg
+    alt: "Photo from the Baylor SHPE chapter."
+    caption: "Baylor SHPE chapter."
+  # TODO: foto de relleno, revisar descripción cuando sea la real
+  - image: ../../../assets/fotos/leadership/shpe/carrusel-06.jpg
+    alt: "Photo from the Baylor SHPE chapter."
+    caption: "Baylor SHPE chapter."
+  # TODO: foto de relleno, revisar descripción cuando sea la real
+  - image: ../../../assets/fotos/leadership/shpe/carrusel-07.jpg
+    alt: "Photo from the Baylor SHPE chapter."
+    caption: "Baylor SHPE chapter."
+  # TODO: foto de relleno, revisar descripción cuando sea la real
+  - image: ../../../assets/fotos/leadership/shpe/carrusel-08.jpg
+    alt: "Photo from the Baylor SHPE chapter."
+    caption: "Baylor SHPE chapter."
+galleries:
+  - title: "National Convention"
+    text: "Our first delegation to the SHPE National Convention, fully sponsored with $25,000 in funding that we secured within the chapter's first year."
+    photos:
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/shpe/convencion-01.jpg
+        alt: "Baylor SHPE delegation at the SHPE National Convention."
+        caption: "First Baylor delegation at the SHPE National Convention."
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/shpe/convencion-02.jpg
+        alt: "Baylor SHPE delegation at the SHPE National Convention."
+        caption: "First Baylor delegation at the SHPE National Convention."
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/shpe/convencion-03.jpg
+        alt: "Baylor SHPE delegation at the SHPE National Convention."
+        caption: "First Baylor delegation at the SHPE National Convention."
+  - title: "Inspiración–Waco"
+    text: "I mentored 30 elementary students through Inspiración–Waco to encourage early interest in STEM."
+    photos:
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/shpe/inspiracion-01.jpg
+        alt: "Mentoring session with elementary students in Inspiración–Waco."
+        caption: "Inspiración–Waco mentoring session."
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/shpe/inspiracion-02.jpg
+        alt: "Mentoring session with elementary students in Inspiración–Waco."
+        caption: "Inspiración–Waco mentoring session."
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/shpe/inspiracion-03.jpg
+        alt: "Mentoring session with elementary students in Inspiración–Waco."
+        caption: "Inspiración–Waco mentoring session."
+  - title: "IAM3D rover"
+    text: "I led a joint SHPE–ASME team in the 2025 IAM3D Additive Manufacturing Challenge, managing the design, build and testing of a wireless-controlled mechanical rover. As Mechanical Design Lead, I oversaw rapid prototyping, fixture development and the test infrastructure we used to iterate on the design."
+    photos:
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/shpe/rover-01.jpg
+        alt: "The wireless-controlled rover built for the 2025 IAM3D challenge."
+        caption: "Rover for the 2025 IAM3D challenge, built with the joint SHPE–ASME team."
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/shpe/rover-02.jpg
+        alt: "The wireless-controlled rover built for the 2025 IAM3D challenge."
+        caption: "Rover for the 2025 IAM3D challenge, built with the joint SHPE–ASME team."
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/shpe/rover-03.jpg
+        alt: "The wireless-controlled rover built for the 2025 IAM3D challenge."
+        caption: "Rover for the 2025 IAM3D challenge, built with the joint SHPE–ASME team."
+  - title: "Chapter events"
+    photos:
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/shpe/evento-01.jpg
+        alt: "Baylor SHPE chapter event."
+        caption: "Baylor SHPE chapter event."
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/shpe/evento-02.jpg
+        alt: "Baylor SHPE chapter event."
+        caption: "Baylor SHPE chapter event."
+      # TODO: foto de relleno, revisar descripción cuando sea la real
+      - image: ../../../assets/fotos/leadership/shpe/evento-03.jpg
+        alt: "Baylor SHPE chapter event."
+        caption: "Baylor SHPE chapter event."
