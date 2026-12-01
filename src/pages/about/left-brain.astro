@@ -2,12 +2,14 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SkillIcon from '../../components/SkillIcon.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
 import { getLocaleFromUrl, t, localePath } from '../../i18n/utils';
 
 const locale = getLocaleFromUrl(Astro.url);
 const research =
   (await getEntry('about-research', locale)) ?? (await getEntry('about-research', 'en'));
 const skills = (await getEntry('about-skills', locale)) ?? (await getEntry('about-skills', 'en'));
+const idPrefix = 'research'; // único por lista en la página
 const items = research?.data.items ?? [];
 const skillList = skills?.data.items ?? [];
 ---
@@ -24,14 +26,8 @@ const skillList = skills?.data.items ?? [];
 
     <section class="research" aria-labelledby="research-title">
       <h2 id="research-title" data-reveal>{t(locale, 'about.research.title')}</h2>
-      <ul class="research-list" role="list">
-        {
-          items.map((text, i) => (
-            <li data-reveal style={`--d: ${i * 80}ms`}>
-              {text}
-            </li>
-          ))
-        }
+      <ul class="research-list" role="list" data-research>
+        {items.map((it, i) => <ResearchCard id={`${idPrefix}-${i}`} {...it} />)}
       </ul>
     </section>
 
@@ -57,6 +53,25 @@ const skillList = skills?.data.items ?? [];
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  // Mejora progresiva: sin JS los detalles quedan visibles; con JS se cierran y se alternan.
+  // El estado cerrado lo pone el CSS (html.js); aquí solo se habilita el botón y se marca data-open.
+  document.querySelectorAll<HTMLElement>('[data-research]').forEach((list) => {
+    list.querySelectorAll<HTMLElement>('.rc').forEach((card) => {
+      const btn = card.querySelector<HTMLButtonElement>('.rc-main')!;
+      const panel = card.querySelector<HTMLElement>('.rc-panel')!;
+      const set = (open: boolean) => {
+        btn.setAttribute('aria-expanded', String(open));
+        card.toggleAttribute('data-open', open);
+        panel.toggleAttribute('inert', !open);
+      };
+      btn.disabled = false;
+      set(false);
+      btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    });
+  });
+</script>
 
 <style>
   .page {
@@ -87,14 +102,8 @@ const skillList = skills?.data.items ?? [];
     list-style: none;
     padding: 0;
     display: grid;
-    gap: 0;
-    border-top: 1px solid var(--color-border);
-  }
-  .research-list li {
-    padding-block: var(--space-5);
-    border-bottom: 1px solid var(--color-border);
-    font-size: var(--fs-lead);
-    line-height: 1.4;
+    gap: var(--space-4);
+    align-items: start;
   }
   @media (min-width: 768px) {
     .research {

@@ -1,8 +1,46 @@
 {
   "items": [
-    "Prosthetics: tactile feedback, limb–socket shear sensing, energy-storage-and-return feet",
-    "Wearable biosensors: sweat cortisol, printed electrodes, hydrogel interfaces",
-    "Maternal–fetal monitoring for low-resource settings",
-    "Low-cost, serviceable medical devices"
+    {
+      "title": "Biomechanics",
+      "summary": "How what we wear loads and moves the body, and how to turn that into machines that work with it.",
+      "detail": [
+        "I'm interested in the biomechanics of what we wear: below- and above-knee prostheses, orthoses ranging from full-body exoskeletons to powered ankle exoskeletons, and footwear designed around the kinematics and kinetics of high-performance athletes.",
+        "Understanding how these devices load and move the body is, to me, the path toward biomimetic machines that assist the human body, and one day connect to it seamlessly and enhance it."
+      ]
+    },
+    {
+      "title": "Prosthetics",
+      "summary": "Improving the connection between the soft human body and the hard machine, and bringing it to everyone.",
+      "detail": [
+        "I'm drawn to the interface between the soft human body and the hard machine, and to making that connection better: tactile feedback, myoneural interfaces such as the Agonist-Antagonist Myoneural Interface (AMI), and Targeted Muscle Reinnervation. I also care about movement and design, so that a prosthesis user's gait comes closer to that of someone without one.",
+        "I'm also interested in the prosthetic liner, the layer where skin and socket meet: mapping it in 3D in real time with shear sensors to prevent friction lesions on the skin and achieve a better fit.",
+        "At the same time, I want to improve prosthetic design for low-resource environments and underserved communities, using tools like additive manufacturing to reach more people. My hope is that these two areas stop being opposite ends of the spectrum, and that bionic prostheses become available to everyone, including in low-resource areas."
+      ]
+    },
+    {
+      "title": "Wearable biosensors",
+      "summary": "Sensors we wear, and eventually clothing that senses, for early detection and injury prevention in athletes.",
+      "detail": [
+        "I'm interested in wearable biosensors both for earlier disease detection and for a deeper understanding of physiology, especially in high-performance athletes, where detecting key biomarkers could help prevent injuries. I'm drawn to non-invasive approaches that use biofluids like sweat, with hydrogel interfaces or microfluidics to improve how the sample is retained and released for reliable sensing.",
+        "What excites me most is embedding biosensors in textiles: smart clothing where the garment itself becomes the sensing area. That includes printed electrodes and how they integrate with threads, the geometry of making the thread and fabric part of the sensor, and stimuli-responsive, shape-changing polymeric materials and smart fibers, such as supramolecular shape-memory polymers, that react to their environment.",
+        "Prosthetic liners are a natural place for this: sensors embedded in the liner's own textile and fabric could measure different types of signals and forces for different applications."
+      ]
+    },
+    {
+      "title": "Maternal–fetal monitoring for low-resource settings",
+      "summary": "Low-cost, wearable monitoring for pregnancy, especially in underserved settings.",
+      "detail": [
+        "I'm interested in low-cost, gel-free wearable systems for continuous fetal heart rate monitoring at home using abdominal ECG, especially in late pregnancy, when stillbirth risk is highest and timely detection can still change outcomes.",
+        "Much of my interest is in the signal-processing and hardware challenges: extracting a fetal signal of tens of microvolts from a maternal ECG roughly ten times larger, overcoming the attenuation caused by the vernix, and doing it reliably on low-power devices without false alarms.",
+        "Building on the fetal monitor I designed and field-tested in rural Kenya, I also want to validate these systems against clinical cardiotocography and make them affordable in low-resource settings such as rural Kenya and Mexico."
+      ]
+    },
+    {
+      "title": "Low-cost, serviceable medical devices",
+      "summary": "Rethinking how medical devices are made so they reach underserved communities.",
+      "detail": [
+        "I'm interested in optimizing the processes behind medical devices, how they're designed, made and maintained, to widen where they can be used, so they reach underserved communities and low-resource environments."
+      ]
+    }
   ]
 }

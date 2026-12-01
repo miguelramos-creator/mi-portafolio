@@ -10,7 +10,17 @@ const bio = defineCollection({
 
 const research = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/about-research' }),
-  schema: z.object({ items: z.array(z.string()).min(1) }),
+  schema: z.object({
+    items: z
+      .array(
+        z.object({
+          title: z.string(),
+          summary: z.string(),
+          detail: z.array(z.string()).min(1),
+        }),
+      )
+      .min(1),
+  }),
 });
 
 const skills = defineCollection({

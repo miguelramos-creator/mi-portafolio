@@ -1,0 +1,178 @@
+---
+// Tarjeta de interés con detalle desplegable. Sin JS (html:not(.js)) el detalle queda
+// visible y el botón deshabilitado; con `html.js` el CSS lo cierra desde el primer pintado
+// y el script (left-brain.astro) marca `data-open` en la tarjeta.
+interface Props {
+  id: string;
+  title: string;
+  summary: string;
+  detail: string[];
+}
+const { id, title, summary, detail } = Astro.props;
+---
+
+<li class="rc" data-reveal>
+  <h3 class="rc-title">
+    <button
+      type="button"
+      class="rc-main"
+      disabled
+      aria-expanded="false"
+      aria-controls={`${id}-panel`}
+      aria-labelledby={`${id}-name`}
+      aria-describedby={`${id}-summary`}
+    >
+      <span class="rc-text">
+        <span class="rc-name" id={`${id}-name`}>{title}</span>
+        <span class="rc-summary" id={`${id}-summary`}>{summary}</span>
+      </span>
+      <span class="rc-icon" aria-hidden="true"></span>
+    </button>
+  </h3>
+  <div class="rc-panel" id={`${id}-panel`} role="region" aria-labelledby={`${id}-name`}>
+    <div class="rc-clip">
+      <div class="rc-detail">
+        {detail.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </div>
+</li>
+
+<style>
+  /* Una sola tarjeta: .rc es el rectángulo (fondo/borde/radio); el botón y el panel van dentro */
+  .rc {
+    --card-bg: #eeeeee;
+    --card-fg: #121212;
+    --card-muted: #4a4a4a;
+    --r: 16px;
+    list-style: none;
+    color: var(--card-fg);
+    background: var(--card-bg);
+    border: 1px solid transparent;
+    border-radius: var(--r);
+    transition: none;
+  }
+  :global(:root[data-theme='light']) .rc {
+    --card-bg: #ffffff;
+    border-color: var(--color-border);
+  }
+  .rc-icon {
+    transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+  }
+  .rc-main:hover:not(:disabled) .rc-icon {
+    transform: scale(1.12);
+  }
+  .rc-title {
+    font: inherit;
+    margin: 0;
+  }
+  .rc-main {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    color: var(--card-fg);
+    border-radius: var(--r);
+    cursor: pointer;
+  }
+  .rc-main:focus-visible {
+    outline: 3px solid var(--focus, var(--color-accent));
+    outline-offset: -5px;
+  }
+  .rc-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .rc-name {
+    font-family: var(--font-display, inherit);
+    font-weight: 700;
+    font-size: var(--fs-lead);
+    line-height: 1.25;
+  }
+  .rc-summary {
+    color: var(--card-muted);
+    line-height: 1.5;
+  }
+  .rc-icon {
+    flex: none;
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    margin-top: 2px;
+  }
+  .rc-icon::before,
+  .rc-icon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+    transition: transform 350ms var(--ease);
+  }
+  .rc-icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .rc-main[aria-expanded='true'] .rc-icon::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  /* Panel: crece hacia abajo dentro de la misma tarjeta (sin fondo ni borde propios) */
+  .rc-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 350ms var(--ease);
+  }
+  .rc-clip {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .rc-detail {
+    display: grid;
+    gap: var(--space-4);
+    padding: 0 var(--space-5) var(--space-5);
+    line-height: 1.6;
+    color: var(--card-fg);
+    opacity: 1;
+    transition: opacity 300ms var(--ease);
+  }
+
+  /* Sin JS: detalle visible, botón sin acción */
+  :global(html:not(.js)) .rc-main {
+    cursor: default;
+  }
+  :global(html:not(.js)) .rc-icon {
+    display: none;
+  }
+
+  /* Con JS: cerradas desde el primer pintado; data-open las abre */
+  :global(html.js) .rc:not([data-open]) .rc-panel {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 350ms var(--ease), visibility 0s linear 350ms;
+  }
+  :global(html.js) .rc:not([data-open]) .rc-detail {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rc,
+    .rc-icon::before,
+    .rc-icon::after,
+    .rc-panel,
+    .rc-detail,
+    :global(html.js) .rc:not([data-open]) .rc-panel {
+      transition: none;
+    }
+  }
+</style>
