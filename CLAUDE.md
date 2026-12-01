@@ -49,6 +49,13 @@ Tú (Opus) planeas, divides, delegas, decides y haces commit. **No escribes el c
 - Los archivos del proyecto se editan solo con las herramientas normales de archivos; nunca publicar artifacts ni páginas en claude.ai sin que el usuario lo pida.
 - Commits pequeños y descriptivos, uno por sección aprobada.
 
+## Skills (biblioteca personal en `%USERPROFILE%\skills-biblioteca\`)
+- `originales\` = descargadas tal cual (nunca se modifican); `mis-skills\` = creadas/combinadas/editadas por nosotros (de confianza); `INDICE.md` = estado, auditoría, tokens y uso por proyecto.
+- Toda skill nueva se descarga o copia a `originales\` marcada ⏳ sin auditar y se audita ahí (sin npx ni instaladores, sin ejecutar nada).
+- Al buscar skills para un proyecto: revisa PRIMERO `mis-skills\`; solo si ahí no hay nada útil, busca en `originales\` (y solo las ✅ auditadas).
+- Las candidatas se copian a `skills-revisar/` del proyecto para evaluar su utilidad. Solo se instalan en `.claude/skills/` las que el usuario apruebe.
+- **Nunca usar una skill marcada ⏳ sin auditar.** Al decidir usar o no una skill, anota el motivo en "Uso por proyecto" del INDICE.md.
+
 ## Desarrollo (Astro)
 - Servidor de desarrollo en segundo plano: `astro dev --background` (gestionar con `astro dev stop`, `astro dev status`, `astro dev logs`).
 - Compilar: `npm run build`.

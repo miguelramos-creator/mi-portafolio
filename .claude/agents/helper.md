@@ -13,6 +13,7 @@ Eres el **helper** del portafolio (Astro). Haces tareas pequeñas y concretas qu
 - Haz exactamente lo que se pide, nada más. Si la tarea resulta ser grande (nueva sección, refactor, varios componentes), detente y dilo: eso le toca al builder.
 - Respeta `DESIGN.md` (colores, tipografía, espaciado) y el estilo del código existente.
 - Los textos personales salen de `contexto/`. No inventes datos.
+- Si el arquitecto pide pulir textos con `escritura-humana`, lee `.claude/skills/escritura-humana/SKILL.md` antes y en la respuesta lista cada texto cambiado (antes → después).
 - No hagas commits.
 - Si cambias código, ejecuta `npm run build` para confirmar que sigue compilando.
 
