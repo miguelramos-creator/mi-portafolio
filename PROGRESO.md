@@ -37,4 +37,4 @@ Conectar Cloudflare (paso a paso con el usuario) → S9 Leadership → S10 Conta
 
 ## Problemas pendientes
 - PowerShell bloquea npm.ps1 → usar `npm.cmd`. Tras cambiar `content.config.ts`, si el dev muestra páginas/listas vacías (pero el build sí): `astro dev stop`, borrar `node_modules/.astro` y `.astro/data-store.json`, `astro dev --background`. Codex en Windows: rutas absolutas (error 267); `codex exec -i`: prompt ANTES de las `-i`.
-- Formulario de contacto necesita servicio de envío (decidir en tareas técnicas). Por confirmar: paper BMES "DIW PDMS" asociado a Microfluidic. Pendiente del usuario: fotos, CV_publico.pdf, prothesia-foot.glb, escritos, videos.
+- Dominio miguelramos-cabrera.com + Email Routing hello@ → Gmail del usuario (verificado): formulario con Worker `send_email` + Turnstile, sin servicio externo. **Pendiente del usuario:** Gmail "Enviar como" con hello@ y añadir `include:_spf.google.com` al SPF existente. Por confirmar: paper BMES "DIW PDMS" asociado a Microfluidic. Pendiente del usuario: fotos, CV_publico.pdf, prothesia-foot.glb, escritos, videos.

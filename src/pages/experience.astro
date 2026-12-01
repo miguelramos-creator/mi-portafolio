@@ -11,9 +11,9 @@ const d = entry!.data;
 
 // Títulos de proyectos para los enlaces relacionados
 const all = await getCollection('projects');
-const inLocale = all.filter((p) => p.id.startsWith(`${locale}/`));
-const pool = inLocale.length ? inLocale : all.filter((p) => p.id.startsWith('en/'));
-const projectTitle = (slug: string) => pool.find((p) => p.id.split('/')[1] === slug)?.data.title;
+const projectTitle = (slug: string) =>
+  (all.find((p) => p.id === `${locale}/${slug}`) ?? all.find((p) => p.id === `en/${slug}`))?.data
+    .title;
 
 // El botón de CV solo aparece como enlace si el PDF existe al compilar.
 const cvPath = '/cv/CV_publico.pdf';
@@ -78,16 +78,14 @@ const blocks = [
     <div class="actions" data-reveal>
       {
         hasCv ? (
-          <a class="btn solid" href={cvPath} download>
+          <a class="btn btn-solid" href={cvPath} download>
             {t(locale, 'experience.cv.download')}
           </a>
         ) : (
-          <span class="btn solid disabled" aria-disabled="true">
-            {t(locale, 'experience.cv.soon')}
-          </span>
+          <span class="btn btn-soon">{t(locale, 'experience.cv.soon')}</span>
         )
       }
-      <a class="btn line" href={localePath(locale, '/contact')}>{t(locale, 'experience.cv.contact')}</a>
+      <a class="btn btn-line"href={localePath(locale, '/contact')}>{t(locale, 'experience.cv.contact')}</a>
     </div>
   </div>
 </BaseLayout>
@@ -123,10 +121,12 @@ const blocks = [
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
-    padding-block: var(--space-7);
+    padding-block: var(--space-6);
     border-bottom: 1px solid var(--color-border);
   }
   .meta {
+    min-width: 0;
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
@@ -145,6 +145,7 @@ const blocks = [
     flex-direction: column;
     gap: var(--space-4);
     min-width: 0;
+    overflow-wrap: anywhere;
   }
   .related {
     list-style: none;
@@ -175,39 +176,5 @@ const blocks = [
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    padding-inline: var(--space-5);
-    border-radius: 999px;
-    border: 1.5px solid var(--color-text);
-    font-weight: 500;
-    text-decoration: none;
-    transition: opacity 200ms var(--ease), background-color 200ms var(--ease);
-  }
-  .solid {
-    background: var(--color-text);
-    color: var(--color-bg);
-  }
-  .line {
-    background: transparent;
-    color: var(--color-text);
-  }
-  a.solid:hover {
-    opacity: 0.85;
-  }
-  .line:hover {
-    background: var(--color-text);
-    color: var(--color-bg);
-  }
-  .btn.disabled {
-    background: transparent;
-    color: var(--color-muted);
-    border-color: var(--color-border);
-    border-style: dashed;
-    cursor: default;
   }
 </style>

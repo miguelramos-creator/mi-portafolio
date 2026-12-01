@@ -64,6 +64,11 @@
   --fs-small: clamp(0.8125rem, 0.8rem + 0.05vw, 0.875rem);
   --fs-metric: clamp(3rem, 2.4rem + 2vw, 4rem);
 
+  /* Botones */
+  --btn-radius: 999px;
+  --btn-height: 46px;
+  --btn-border: 1.5px;
+
   /* Movimiento */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -155,6 +160,44 @@ h3 {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+
+/* Botones píldora reutilizables (DESIGN: Botones) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--btn-height);
+  padding-inline: var(--space-5);
+  border-radius: var(--btn-radius);
+  border: var(--btn-border) solid var(--color-text);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  transition: opacity 200ms var(--ease), background-color 200ms var(--ease),
+    color 200ms var(--ease);
+}
+.btn-solid {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+a.btn-solid:hover {
+  opacity: 0.85;
+}
+.btn-line {
+  background: transparent;
+  color: var(--color-text);
+}
+.btn-line:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.btn-soon {
+  background: transparent;
+  color: var(--color-muted);
+  border-color: var(--color-border);
+  border-style: dashed;
+  cursor: default;
 }
 
 .container {
