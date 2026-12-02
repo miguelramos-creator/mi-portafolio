@@ -3,7 +3,7 @@
 > Última actualización: 2026-12-01
 
 ## Estado actual
-Secciones 1–11 + ajustes del 2026-12-01 (CV, Écriture, SHPE fundador, ilustración What I write) terminados y **publicados el 2026-12-01** (master = 4472ac9) en miguelramos-cabrera.com (GitHub público miguelramos-creator/mi-portafolio; Worker `miguelramos-cabrera`, `wrangler.jsonc`, assets ./dist). **PROGRESO.md y VERIFICAR.md son solo locales** (en .gitignore y borrados del historial antes de subir; respaldo en bundle). Usuario revisando con `VERIFICAR.md` (añadir cada sección nueva). Fotos con relleno. Nombre decidido: "miguel ramos" (se borró /prueba-inicio; `Home.astro` y la prop `noindex` de BaseLayout se quedan). S5 confirmada por el usuario.
+Secciones 1–11 + ajustes del 2026-12-01 (CV, Écriture, SHPE fundador, ilustración What I write) terminados y **publicados el 2026-12-01** (master = 4472ac9) en miguelramos-cabrera.com (GitHub público miguelramos-creator/mi-portafolio; Worker `miguelramos-cabrera`, `wrangler.jsonc`, assets ./dist). PROGRESO.md va en Git (repo público: nada privado aquí); VERIFICAR.md es solo local. Usuario revisando con `VERIFICAR.md` (añadir cada sección nueva). Fotos con relleno. Nombre decidido: "miguel ramos" (se borró /prueba-inicio; `Home.astro` y la prop `noindex` de BaseLayout se quedan). S5 confirmada por el usuario.
 
 ## Plan de construcción (aprobado 2026-11-30)
 1 Base · 2 Copia de fotos · 3 Inicio · 4 About · 5 Right brain · 6 Projects · 7 Página de proyecto + visor 3D · 8 Experience · 9 Leadership · 10 Contact (preguntar servicio de envío) · 11 Técnicas (404, SEO, sitemap) · 12 Revisión final.
