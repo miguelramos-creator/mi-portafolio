@@ -3,7 +3,7 @@
 > Última actualización: 2026-12-01
 
 ## Estado actual
-Secciones 1–11 terminadas. Publicado en miguelramos-cabrera.com (GitHub público miguelramos-creator/mi-portafolio; Worker `miguelramos-cabrera`, `wrangler.jsonc`, assets ./dist). **PROGRESO.md y VERIFICAR.md son solo locales** (en .gitignore y borrados del historial antes de subir; respaldo en bundle). Usuario revisando con `VERIFICAR.md` (añadir cada sección nueva). Fotos con relleno. Nombre decidido: "miguel ramos" (se borró /prueba-inicio; `Home.astro` y la prop `noindex` de BaseLayout se quedan). S5 confirmada por el usuario.
+Secciones 1–11 + ajustes del 2026-12-01 (CV, Écriture, SHPE fundador, ilustración What I write) terminados y **publicados el 2026-12-01** (master = 4472ac9) en miguelramos-cabrera.com (GitHub público miguelramos-creator/mi-portafolio; Worker `miguelramos-cabrera`, `wrangler.jsonc`, assets ./dist). **PROGRESO.md y VERIFICAR.md son solo locales** (en .gitignore y borrados del historial antes de subir; respaldo en bundle). Usuario revisando con `VERIFICAR.md` (añadir cada sección nueva). Fotos con relleno. Nombre decidido: "miguel ramos" (se borró /prueba-inicio; `Home.astro` y la prop `noindex` de BaseLayout se quedan). S5 confirmada por el usuario.
 
 ## Plan de construcción (aprobado 2026-11-30)
 1 Base · 2 Copia de fotos · 3 Inicio · 4 About · 5 Right brain · 6 Projects · 7 Página de proyecto + visor 3D · 8 Experience · 9 Leadership · 10 Contact (preguntar servicio de envío) · 11 Técnicas (404, SEO, sitemap) · 12 Revisión final.
@@ -33,7 +33,7 @@ Secciones 1–11 terminadas. Publicado en miguelramos-cabrera.com (GitHub públi
 - **Rutas (revisar en cada sección y antes de publicar):** ningún archivo del sitio (src/, public/, astro.config) apunta a `contexto/`, `referencias/` ni `skills-revisar/` (solo `scripts/copiar-fotos.mjs` lee contexto/fotos, y no es parte del sitio); nombres de archivo con mayúsculas/minúsculas idénticas al código (Cloudflare usa Linux; git aquí tiene `ignorecase=true`: renombrar solo mayúsculas con `git mv`). Verificado antes de publicar (2026-12-01): 0 refs privadas, 72 refs OK, 129 archivos en git iguales a disco, fotos sin EXIF.
 
 ## Siguiente paso
-Usuario: configurar Cloudflare (Turnstile + TURNSTILE_SECRET + PUBLIC_TURNSTILE_SITE_KEY), probar formulario en la vista previa de `desarrollo`, revisar VERIFICAR.md S8–S11 y S13 y decir "publica". Luego S12 revisión final (codex-visual).
+Usuario: configurar Cloudflare para Contact (Turnstile + secreto TURNSTILE_SECRET + PUBLIC_TURNSTILE_SITE_KEY; hasta entonces el form en vivo muestra el widget de prueba y no envía), probar el form, revisar VERIFICAR.md (S8–S13, S13 = ajustes 2026-12-01) y mandar fotos reales (quiere usar fotos de Instagram). Luego S12 revisión final (codex-visual).
 
 ## Problemas pendientes
 - PowerShell bloquea npm.ps1 → usar `npm.cmd`. Tras cambiar `content.config.ts`, si el dev muestra páginas/listas vacías (pero el build sí): `astro dev stop`, borrar `node_modules/.astro` y `.astro/data-store.json`, `astro dev --background`. Codex en Windows: rutas absolutas (error 267); `codex exec -i`: prompt ANTES de las `-i`.
