@@ -13,6 +13,7 @@
     // /about/ y /about sirven la misma página sin redirecciones raras.
     "html_handling": "auto-trailing-slash"
   },
+  "observability": { "enabled": true },
   // TURNSTILE_SECRET se crea como secreto en el panel de Cloudflare y se guarda fuera de este archivo.
   "send_email": [
     { "name": "EMAIL", "destination_address": "miguelramoscabrera12@gmail.com" }

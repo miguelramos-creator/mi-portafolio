@@ -254,7 +254,9 @@ export default {
     try {
       await env.EMAIL.send(createEmail(name, email, message));
       return respond(request);
-    } catch {
+    } catch (error) {
+      // Solo el mensaje del error de Cloudflare (nunca nombre, email ni texto del visitante).
+      console.error('send_email failed:', error instanceof Error ? error.message : 'unknown');
       return respond(request, 'send_failed');
     }
   },
