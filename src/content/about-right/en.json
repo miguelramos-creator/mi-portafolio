@@ -1,17 +1,17 @@
 {
   "intro": "Outside the lab, I play guitar, vihuela and guitarrón, read philosophy and psychology, and write about French history and literature. Here's what's on my desk right now.",
   "albums": [
-    { "title": "Hasta la Raíz", "lang": "es", "artist": "Natalia Lafourcade", "variant": "blue", "motif": "circle" },
-    { "title": "Future Nostalgia", "artist": "Dua Lipa", "variant": "pink", "motif": "stripes" },
-    { "title": "Discovery", "artist": "Daft Punk", "variant": "yellow", "motif": "dots" },
-    { "title": "Le Clique: Vida Rockstar (X)", "lang": "es", "artist": "Jhayco", "variant": "gray", "motif": "diagonal" }
+    { "title": "Hasta la Raíz", "image": "../../assets/portadas/album-hasta-la-raiz.jpg", "lang": "es", "artist": "Natalia Lafourcade", "variant": "blue", "motif": "circle" },
+    { "title": "Future Nostalgia", "image": "../../assets/portadas/album-future-nostalgia.jpg", "artist": "Dua Lipa", "variant": "pink", "motif": "stripes" },
+    { "title": "Discovery", "image": "../../assets/portadas/album-discovery.jpg", "artist": "Daft Punk", "variant": "yellow", "motif": "dots" },
+    { "title": "Le Clique: Vida Rockstar (X)", "image": "../../assets/portadas/album-le-clique-vida-rockstar.jpg", "lang": "es", "artist": "Jhayco", "variant": "gray", "motif": "diagonal" }
   ],
   "books": [
-    { "title": "Flow", "author": "Mihaly Csikszentmihalyi", "variant": "yellow", "motif": "circle" },
-    { "title": "Les mots et les choses", "author": "Michel Foucault", "lang": "fr", "variant": "gray", "motif": "stripes" },
-    { "title": "Abrégé de psychologie", "author": "Jean Delay & Pierre Pichot", "lang": "fr", "variant": "blush", "motif": "arc" },
-    { "title": "Livewired", "fullTitle": "Livewired: The Inside Story of the Ever-Changing Brain", "author": "David Eagleman", "variant": "blue", "motif": "dots" },
-    { "title": "Las mentiras de mis maestros", "author": "Luis González de Alba", "lang": "es", "variant": "pink", "motif": "diagonal" }
+    { "title": "Flow", "image": "../../assets/portadas/libro-flow.jpg", "author": "Mihaly Csikszentmihalyi", "variant": "yellow", "motif": "circle" },
+    { "title": "Les mots et les choses", "image": "../../assets/portadas/libro-les-mots-et-les-choses.jpg", "author": "Michel Foucault", "lang": "fr", "variant": "gray", "motif": "stripes" },
+    { "title": "Abrégé de psychologie", "image": "../../assets/portadas/libro-abrege-de-psychologie.jpg", "author": "Jean Delay & Pierre Pichot", "lang": "fr", "variant": "blush", "motif": "arc" },
+    { "title": "Livewired", "image": "../../assets/portadas/libro-livewired.jpg", "fullTitle": "Livewired: The Inside Story of the Ever-Changing Brain", "author": "David Eagleman", "variant": "blue", "motif": "dots" },
+    { "title": "Las mentiras de mis maestros", "image": "../../assets/portadas/libro-las-mentiras-de-mis-maestros.jpg", "author": "Luis González de Alba", "lang": "es", "variant": "pink", "motif": "diagonal" }
   ],
   "instruments": [
     { "name": "Guitar", "icon": "guitar", "mariachi": true },

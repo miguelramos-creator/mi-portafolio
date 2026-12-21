@@ -61,7 +61,7 @@ const others = d.instruments.filter((i) => !i.mariachi);
         {
           d.albums.map((a, i) => (
             <li data-reveal style={`--d: ${i * 80}ms`}>
-              <CoverArt title={a.title} ratio="1:1" variant={a.variant} motif={a.motif} />
+              <CoverArt title={a.title} ratio="1:1" variant={a.variant} motif={a.motif} image={a.image} />
               <p class="item-title" lang={a.lang}>{a.title}</p>
               <p class="item-sub">{a.artist}</p>
             </li>
@@ -76,7 +76,7 @@ const others = d.instruments.filter((i) => !i.mariachi);
         {
           d.books.map((b, i) => (
             <li data-reveal style={`--d: ${i * 80}ms`}>
-              <CoverArt title={b.title} ratio="2:3" variant={b.variant} motif={b.motif} />
+              <CoverArt title={b.title} ratio="2:3" variant={b.variant} motif={b.motif} image={b.image} />
               <p class="item-title" lang={b.lang}>
                 {b.fullTitle ?? b.title}
               </p>

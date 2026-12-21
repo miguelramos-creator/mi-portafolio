@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, type ImageFunction } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -38,20 +38,22 @@ const skills = defineCollection({
   }),
 });
 
-const cover = {
+// `image`: portada real (opcional). Sin ella se muestra la portada tipográfica.
+const cover = (image: ImageFunction) => ({
   title: z.string(),
   variant: z.enum(['blue', 'yellow', 'pink', 'gray', 'blush']),
   motif: z.enum(['circle', 'stripes', 'dots', 'diagonal', 'arc']),
-};
+  image: image().optional(),
+});
 
 const right = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/about-right' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     intro: z.string(),
-    albums: z.array(z.object({ ...cover, artist: z.string(), lang: z.string().optional() })),
+    albums: z.array(z.object({ ...cover(image), artist: z.string(), lang: z.string().optional() })),
     books: z.array(
       z.object({
-        ...cover,
+        ...cover(image),
         fullTitle: z.string().optional(),
         author: z.string(),
         lang: z.string().optional(),
