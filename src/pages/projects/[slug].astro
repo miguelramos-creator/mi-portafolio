@@ -79,19 +79,23 @@ const modelExists = modelPath
       </ul>
     </header>
 
-    <figure class="cover">
-      <Image
-        src={data.cover}
-        alt={data.coverAlt}
-        widths={[640, 1024, 1600]}
-        sizes="(min-width: 1344px) 1200px, calc(100vw - 12vw)"
-        width={1600}
-        height={1200}
-        loading="eager"
-        fetchpriority="high"
-        class="cover-img"
-      />
-    </figure>
+    {
+      !data.hideCoverOnPage && (
+        <figure class="cover">
+          <Image
+            src={data.cover}
+            alt={data.coverAlt}
+            widths={[640, 1024, 1600]}
+            sizes="(min-width: 1344px) 1200px, calc(100vw - 12vw)"
+            width={1600}
+            height={1200}
+            loading="eager"
+            fetchpriority="high"
+            class="cover-img"
+          />
+        </figure>
+      )
+    }
 
     {
       data.gallery && data.gallery.length > 0 && (
@@ -131,6 +135,7 @@ const modelExists = modelPath
                 data-src={modelPath}
                 alt={t(locale, 'projects.model.alt')}
                 camera-controls
+                camera-orbit={data.modelOrbit}
                 auto-rotate
                 touch-action="pan-y"
                 shadow-intensity="0.6"

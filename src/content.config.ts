@@ -146,6 +146,10 @@ const projects = defineCollection({
       coverAlt: z.string(),
       // Ruta pública de un .glb (visor 3D); opcional.
       model: z.string().optional(),
+      // Vista inicial del visor 3D (camera-orbit de model-viewer), p. ej. "30deg 40deg auto".
+      modelOrbit: z.string().optional(),
+      // true: la página del proyecto no repite la portada (sigue en la tarjeta de /projects).
+      hideCoverOnPage: z.boolean().optional(),
       // Fotos extra bajo la portada (opcional): hasta 3 en fila.
       gallery: z.array(z.object({ image: image(), alt: z.string(), caption: z.string() })).optional(),
     }),
