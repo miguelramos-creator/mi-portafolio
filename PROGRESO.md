@@ -3,7 +3,7 @@
 > Última actualización: 2026-12-21
 
 ## Estado actual
-Secciones 1–11 + Écriture terminadas. **En vivo (2026-12-21): master = 69d4e2b** en miguelramos-cabrera.com (GitHub público miguelramos-creator/mi-portafolio; Worker `miguelramos-cabrera`, assets ./dist). `desarrollo` va por delante SIN publicar: 1979de5 (fix Siteverify 400→not_configured) y 9dd4a30 (Microfluidic) + este PROGRESO. PROGRESO.md va en Git (repo público: nada privado); VERIFICAR.md solo local. Nombre: "miguel ramos". **Contact funciona en vivo** (Turnstile + `send_email`; los correos llegan al Gmail del usuario).
+Secciones 1–11 + Écriture terminadas. **En vivo (2026-12-21): master = e833a98** (todo publicado) en miguelramos-cabrera.com (GitHub público miguelramos-creator/mi-portafolio; Worker `miguelramos-cabrera`, assets ./dist). PROGRESO.md va en Git (repo público: nada privado); VERIFICAR.md solo local. Nombre: "miguel ramos". **Contact funciona en vivo** (Turnstile + `send_email`; los correos llegan al Gmail del usuario).
 
 ## Plan (aprobado 2026-11-30)
 1 Base · 2 Fotos · 3 Inicio · 4 About · 5 Right brain · 6 Projects · 7 Página de proyecto + visor 3D · 8 Experience · 9 Leadership · 10 Contact · 11 Técnicas · 12 Revisión final (pendiente).
@@ -25,7 +25,7 @@ Secciones 1–11 + Écriture terminadas. **En vivo (2026-12-21): master = 69d4e2
 - **STL→GLB:** `blender --background --python scripts/stl-a-glb.py -- in.stl out.glb` (Blender 5.2 en `C:\Program Files\Blender Foundation\Blender 5.2`).
 
 ## Siguiente paso
-Usuario: revisar `VERIFICAR.md` (S8–S13) y lo nuevo en el dev; pasar `prothesia-foot` (STL/.glb), más fotos reales, escritos y videos; decidir si publica 1979de5 + 9dd4a30; Gmail "Enviar como" hello@ y SPF `include:_spf.google.com`. Después S12 revisión final (codex-visual). Revisar fechas de Microfluidic ("Jan 2025 – May 2026", ¿"Present"?) y si se quita "Veracruz" de la tarjeta SHPE.
+Usuario: revisar `VERIFICAR.md` (S8–S13) y lo nuevo en el dev; pasar `prothesia-foot` (STL/.glb), más fotos reales, escritos y videos; Gmail "Enviar como" hello@ y SPF `include:_spf.google.com`. Después S12 revisión final (codex-visual). Revisar fechas de Microfluidic ("Jan 2025 – May 2026", ¿"Present"?) y si se quita "Veracruz" de la tarjeta SHPE.
 
 ## Problemas pendientes
 - PowerShell bloquea npm.ps1 → `npm.cmd`. Dev (Astro 7): `node node_modules/astro/bin/astro.mjs dev stop` / `dev --background`. Tras cambiar `content.config.ts` el dev muestra listas vacías (el build sí): parar, borrar `node_modules/.astro` y `.astro/data-store.json`, arrancar. Codex en Windows: rutas absolutas.
