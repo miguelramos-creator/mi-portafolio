@@ -34,7 +34,7 @@ Base: Juxto. Toques de color: Carter. **Oscuro por defecto** para todos los visi
 | About | `#49A5D9` azul | Carter |
 | Projects | `#FFF250` amarillo | Carter |
 | Experience | `#EA3598` rosa fuerte | Carter |
-| Leadership | `#A4A4A4` gris | Carter |
+| Leadership | `#4FC46E` verde (antes gris `#A4A4A4`, cambiado 2026-12-21) | Carter |
 | Contact | `#F2A7C5` rosa claro | Juxto (acento) |
 
 Reglas:
