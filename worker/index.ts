@@ -99,7 +99,10 @@ async function verifyTurnstile(
       body,
       signal: controller.signal,
     });
-    if (!response.ok) return 'verify_failed';
+    if (!response.ok) {
+      console.error('siteverify http status:', response.status);
+      return 'verify_failed';
+    }
     const result = await response.json() as {
       success?: unknown;
       action?: unknown;
@@ -107,9 +110,13 @@ async function verifyTurnstile(
       'error-codes'?: unknown;
     } | null;
     if (!result || typeof result !== 'object' || Array.isArray(result) ||
-        typeof result.success !== 'boolean') return 'verify_failed';
+        typeof result.success !== 'boolean') {
+      console.error('siteverify invalid response');
+      return 'verify_failed';
+    }
     if (!result.success) {
       const codes = result['error-codes'];
+      console.error('siteverify rejected:', JSON.stringify(codes));
       if (Array.isArray(codes)) {
         if (codes.includes('missing-input-secret') || codes.includes('invalid-input-secret')) return 'not_configured';
         if (codes.includes('internal-error') || codes.includes('bad-request')) return 'verify_failed';
@@ -120,7 +127,8 @@ async function verifyTurnstile(
     if (result.action !== 'contact') return 'captcha';
     if (typeof result.hostname !== 'string' || !allowedHostname(result.hostname)) return 'captcha';
     return undefined;
-  } catch {
+  } catch (error) {
+    console.error('siteverify exception:', error instanceof Error ? error.message : 'unknown');
     return 'verify_failed';
   } finally {
     clearTimeout(timer);
