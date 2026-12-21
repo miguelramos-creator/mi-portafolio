@@ -21,7 +21,7 @@ const collage = [
   { src: c2, kind: 'landscape' },
   { src: c3, kind: 'portrait' },
   { src: c4, kind: 'landscape' },
-  { src: c5, kind: 'portrait' },
+  { src: c5, kind: 'portrait', pos: '25% 50%' },
   { src: c6, kind: 'landscape' },
 ];
 ---
@@ -59,6 +59,7 @@ const collage = [
               <Image
                 src={item.src}
                 alt={t(locale, 'about.collage.alt', { n: i + 1 })}
+                style={item.pos ? `object-position: ${item.pos}` : undefined}
                 widths={[400, 800, 1200]}
                 sizes={
                   item.kind === 'portrait'
