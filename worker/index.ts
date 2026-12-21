@@ -100,7 +100,16 @@ async function verifyTurnstile(
       signal: controller.signal,
     });
     if (!response.ok) {
-      console.error('siteverify http status:', response.status);
+      // Siteverify responde 400 con error-codes (p. ej. invalid-input-secret): leerlos antes de rendirse.
+      const failure = await response.json().catch(() => null) as { 'error-codes'?: unknown } | null;
+      const failureCodes = Array.isArray(failure?.['error-codes']) ? failure['error-codes'] : [];
+      console.error('siteverify http status:', response.status, JSON.stringify(failureCodes));
+      if (failureCodes.includes('missing-input-secret') || failureCodes.includes('invalid-input-secret')) {
+        return 'not_configured';
+      }
+      if (failureCodes.includes('invalid-input-response') || failureCodes.includes('timeout-or-duplicate')) {
+        return 'captcha';
+      }
       return 'verify_failed';
     }
     const result = await response.json() as {
