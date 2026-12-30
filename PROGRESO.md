@@ -3,7 +3,7 @@
 > Última actualización: 2026-12-30
 
 ## Estado actual
-Secciones 1–11 + Écriture terminadas. **En vivo (2026-12-21): master = e833a98** (todo publicado) en miguelramos-cabrera.com (GitHub público miguelramos-creator/mi-portafolio; Worker `miguelramos-cabrera`, assets ./dist). PROGRESO.md va en Git (repo público: nada privado); VERIFICAR.md solo local. Nombre: "miguel ramos". **Contact funciona en vivo** (Turnstile + `send_email`; los correos llegan al Gmail del usuario).
+Secciones 1–11 + Écriture terminadas. **En vivo (2026-12-30): master = 0bf9112** en miguelramos-cabrera.com (GitHub público miguelramos-creator/mi-portafolio; Worker `miguelramos-cabrera`, assets ./dist). PROGRESO.md va en Git (repo público: nada privado); VERIFICAR.md solo local. Nombre: "miguel ramos". **Contact funciona en vivo** (Turnstile + `send_email`; los correos llegan al Gmail del usuario).
 
 ## Plan (aprobado 2026-11-30)
 1 Base · 2 Fotos · 3 Inicio · 4 About · 5 Right brain · 6 Projects · 7 Página de proyecto + visor 3D · 8 Experience · 9 Leadership · 10 Contact · 11 Técnicas · 12 Revisión final (pendiente).
