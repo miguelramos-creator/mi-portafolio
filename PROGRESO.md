@@ -28,6 +28,11 @@ Secciones 1–11 + Écriture terminadas. **En vivo (2026-12-21): master = e833a9
 Usuario: revisar `VERIFICAR.md` (S8–S13) y lo nuevo en el dev; pasar `prothesia-foot` (STL/.glb), más fotos reales, escritos y videos; Gmail "Enviar como" hello@ y SPF `include:_spf.google.com`. Después S12 revisión final (codex-visual). Revisar fechas de Microfluidic ("Jan 2025 – May 2026", ¿"Present"?). "Veracruz" en la tarjeta SHPE se queda (decisión del usuario).
 2026-12-30 (publicado): botones de regreso al final (`BackLink.astro`), CV incrustado en /experience ≥768px (`CvViewer.astro`, también en /cv, que ya nadie enlaza: decidir si se deja) y página del sensor MoS₂ con fotos nuevas y texto sin detalles técnicos. Codex falló al revisar los botones (EXIT=1). También publicado: CV nuevo (dic 2026) en `public/cv/`; el texto del sensor en Experience aún no coincide con ese CV.
 
+## Dónde nos quedamos (2026-12-30)
+- **En `desarrollo`, SIN publicar:** `/projects/gear-train` (Engineering): texto, 8 figuras (`ProjectFigures.astro`), reporte PDF en `public/docs/gear-train/` y portada render (`scripts/render-gear-train.py`). El usuario aún no la revisa.
+- **Gear train, falta:** modelo en Fusion 360 (primero configurar el conector) → `public/models/gear-train.glb`; revisión de Codex (su sesión caducó: `codex login`); ver si la portada se gira o acerca.
+- **Otros:** texto del sensor en Experience ≠ CV nuevo; página de First Stamps (el usuario tiene el mensaje para reunir material); subir conferencias a Google Scholar.
+
 ## Problemas pendientes
 - PowerShell bloquea npm.ps1 → `npm.cmd`. Dev (Astro 7): `node node_modules/astro/bin/astro.mjs dev stop` / `dev --background`. Tras cambiar `content.config.ts` el dev muestra listas vacías (el build sí): parar, borrar `node_modules/.astro` y `.astro/data-store.json`, arrancar. Codex en Windows: rutas absolutas.
 - Pendientes del usuario: alts/summaries por revisar (skills, Experience, Leadership), métricas con año de SHPE. Portadas de libros son escaneos pequeños (Las mentiras de mis maestros la peor); son carátulas con derechos de terceros.

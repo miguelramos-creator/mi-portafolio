@@ -1,0 +1,105 @@
+---
+// Figuras técnicas de un proyecto: se ven completas (sin recorte), sobre fondo blanco,
+// y al hacer clic se abren a tamaño completo en otra pestaña. Sin JavaScript.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { t } from '../i18n/utils';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  figures: { image: ImageMetadata; alt: string; caption: string }[];
+}
+const { locale, figures } = Astro.props;
+const items = await Promise.all(
+  figures.map(async (f) => ({
+    ...f,
+    full: (await getImage({ src: f.image, width: f.image.width, format: 'webp', quality: 90 })).src,
+  })),
+);
+---
+
+<section class="figures" aria-labelledby="figures-title">
+  <h2 id="figures-title" data-reveal>{t(locale, 'projects.figures.title')}</h2>
+  <ul class="list" role="list">
+    {
+      items.map((f, i) => (
+        <li data-reveal style={`--d: ${(i % 2) * 80}ms`}>
+          <figure>
+            <a class="frame" href={f.full} target="_blank" rel="noopener noreferrer" data-cursor="view">
+              <Image
+                src={f.image}
+                alt={f.alt}
+                width={1200}
+                widths={[600, 900, 1200, 1800]}
+                sizes="(min-width: 1344px) 588px, (min-width: 768px) calc((100vw - 12vw - 24px) / 2), calc(100vw - 40px)"
+                loading="lazy"
+                class="img"
+              />
+              <span class="visually-hidden">
+                {t(locale, 'projects.figures.open')} {t(locale, 'link.newTab')}
+              </span>
+            </a>
+            <figcaption>{f.caption}</figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .figures {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6) var(--space-5);
+    align-items: start;
+  }
+  .list > li {
+    min-width: 0;
+  }
+  figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  /* Blanco fijo en ambos temas: las figuras del reporte tienen texto negro. */
+  .frame {
+    display: block;
+    border-radius: 16px;
+    overflow: clip;
+    background: #fff;
+    border: 1px solid var(--color-border);
+  }
+  .img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    color: var(--color-muted);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (min-width: 768px) {
+    .list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

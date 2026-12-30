@@ -6,6 +6,7 @@ import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BackLink from '../../components/BackLink.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectFigures from '../../components/ProjectFigures.astro';
 import { getLocaleFromUrl, t, localePath } from '../../i18n/utils';
 
 export async function getStaticPaths() {
@@ -99,7 +100,7 @@ const modelExists = modelPath
     }
 
     {
-      data.gallery && data.gallery.length > 0 && (
+      !data.galleryFigures && data.gallery && data.gallery.length > 0 && (
         <ul class="gallery" role="list">
           {data.gallery.map((g, i) => (
             <li data-reveal style={`--d: ${(i % 3) * 80}ms`}>
@@ -134,7 +135,7 @@ const modelExists = modelPath
             <div class="model-box" data-model-box>
               <model-viewer
                 data-src={modelPath}
-                alt={t(locale, 'projects.model.alt')}
+                alt={data.modelAlt ?? t(locale, 'projects.model.alt')}
                 camera-controls
                 camera-orbit={data.modelOrbit}
                 auto-rotate
@@ -162,7 +163,23 @@ const modelExists = modelPath
 
     <div class="prose" data-reveal>
       <Content />
+      {
+        data.report && (
+          <p class="report">
+            <a class="btn btn-solid" href={data.report.href} target="_blank" rel="noopener noreferrer">
+              {t(locale, 'projects.report.read', { n: String(data.report.pages) })}
+              <span class="visually-hidden">&nbsp;{t(locale, 'link.newTab')}</span>
+            </a>
+          </p>
+        )
+      }
     </div>
+
+    {
+      data.galleryFigures && data.gallery && data.gallery.length > 0 && (
+        <ProjectFigures locale={locale} figures={data.gallery} />
+      )
+    }
 
     <section class="others" aria-labelledby="others-title">
       <h2 id="others-title" data-reveal>{t(locale, 'projects.other')}</h2>
@@ -440,6 +457,12 @@ const modelExists = modelPath
   }
   .prose :global(a) {
     text-decoration: underline;
+  }
+  .prose .report {
+    margin-top: var(--space-3);
+  }
+  .prose .report a {
+    text-decoration: none;
   }
 
   .others {
