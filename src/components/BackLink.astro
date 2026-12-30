@@ -1,0 +1,18 @@
+---
+// Enlace de regreso al final de una página (Home, About, Projects o Leadership).
+import { localePath, t } from '../i18n/utils';
+import type { Locale, UiKey } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  /** Ruta sin prefijo de idioma, p. ej. "/projects". */
+  path: string;
+  /** Clave del texto en ui.ts (ya incluye la flecha). */
+  labelKey: UiKey;
+}
+const { locale, path, labelKey } = Astro.props;
+---
+
+<p class="back-end">
+  <a class="btn btn-line" href={localePath(locale, path)}>{t(locale, labelKey)}</a>
+</p>

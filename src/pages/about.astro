@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BackLink from '../components/BackLink.astro';
 import BrainCard from '../components/BrainCard.astro';
 import { getLocaleFromUrl, t, localePath } from '../i18n/utils';
 import portrait from '../assets/fotos/yo/retrato.jpg';
@@ -93,6 +94,8 @@ const collage = [
         />
       </div>
     </section>
+
+    <BackLink locale={locale} path="/" labelKey="back.home" />
   </div>
 </BaseLayout>
 

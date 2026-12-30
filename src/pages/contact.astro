@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BackLink from '../components/BackLink.astro';
 import { getLocaleFromUrl, t } from '../i18n/utils';
 import { site } from '../config/site';
 
@@ -139,6 +140,8 @@ const msgs = {
         </noscript>
       </div>
     </div>
+
+    <BackLink locale={locale} path="/" labelKey="back.home" />
   </div>
 
   <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackLink from '../../components/BackLink.astro';
 import SkillIcon from '../../components/SkillIcon.astro';
 import ResearchCard from '../../components/ResearchCard.astro';
 import { getLocaleFromUrl, t, localePath } from '../../i18n/utils';
@@ -52,6 +53,8 @@ const skillList = skills?.data.items ?? [];
         }
       </ul>
     </section>
+
+    <BackLink locale={locale} path="/about" labelKey="about.back" />
   </div>
 </BaseLayout>
 

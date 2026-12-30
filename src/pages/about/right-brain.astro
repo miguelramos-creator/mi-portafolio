@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackLink from '../../components/BackLink.astro';
 import CoverArt from '../../components/CoverArt.astro';
 import { getLocaleFromUrl, t, localePath } from '../../i18n/utils';
 
@@ -201,6 +202,8 @@ const others = d.instruments.filter((i) => !i.mariachi);
         </span>
       </article>
     </section>
+
+    <BackLink locale={locale} path="/about" labelKey="about.back" />
   </div>
 </BaseLayout>
 

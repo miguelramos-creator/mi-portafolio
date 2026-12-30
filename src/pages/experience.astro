@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getEntry, getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BackLink from '../components/BackLink.astro';
+import CvViewer from '../components/CvViewer.astro';
 import { getLocaleFromUrl, t, localePath } from '../i18n/utils';
 
 const locale = getLocaleFromUrl(Astro.url);
@@ -76,21 +78,27 @@ const blocks = [
       ))
     }
 
-    <div class="actions" data-reveal>
-      {
-        hasCv && (
-          <>
-            <a class="btn btn-solid" href={localePath(locale, '/cv')}>
-              {t(locale, 'experience.cv.view')}
-            </a>
-            <a class="btn btn-line" href={cvPath} download="MiguelRamos_CV.pdf">
-              {t(locale, 'experience.cv.download')}
-            </a>
-          </>
-        )
-      }
-      <a class="btn btn-line" href={localePath(locale, '/contact')}>{t(locale, 'experience.cv.contact')}</a>
-    </div>
+    <section class="cv" aria-labelledby={hasCv ? 'cv-title' : undefined}>
+      {hasCv && <h2 id="cv-title" data-reveal>{t(locale, 'cv.title')}</h2>}
+      <div class="actions" data-reveal>
+        {
+          hasCv && (
+            <>
+              <a class="btn btn-solid" href={cvPath} target="_blank" rel="noopener noreferrer">
+                {t(locale, 'experience.cv.view')}
+              </a>
+              <a class="btn btn-line" href={cvPath} download="MiguelRamos_CV.pdf">
+                {t(locale, 'experience.cv.download')}
+              </a>
+            </>
+          )
+        }
+        <a class="btn btn-line" href={localePath(locale, '/contact')}>{t(locale, 'experience.cv.contact')}</a>
+      </div>
+      {hasCv && <CvViewer locale={locale} src={cvPath} />}
+    </section>
+
+    <BackLink locale={locale} path="/" labelKey="back.home" />
   </div>
 </BaseLayout>
 
@@ -173,6 +181,12 @@ const blocks = [
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-8);
     }
+  }
+
+  .cv {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
   }
 
   /* Botones (DESIGN: píldora, 46px, sólido + línea) */

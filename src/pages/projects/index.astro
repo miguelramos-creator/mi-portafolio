@@ -4,6 +4,7 @@ import path from 'node:path';
 import { getCollection, getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackLink from '../../components/BackLink.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getLocaleFromUrl, t } from '../../i18n/utils';
 
@@ -115,6 +116,8 @@ const works = (ecr?.data.items ?? []).map((w) => {
         }
       </ul>
     </section>
+
+    <BackLink locale={locale} path="/" labelKey="back.home" />
   </div>
 </BaseLayout>
 

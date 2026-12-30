@@ -180,7 +180,8 @@ Idiomas: **inglés principal** (`/`), español (`/es/`) y francés (`/fr/`), con
    - *Right brain* → gustos personales (Carter about-2): "What I'm listening to" (4 álbumes, cuadrados), "What I'm reading" (5 libros, 2:3; en escritorio fila de 5, en móvil 2 columnas), instrumentos, idiomas y "What I write" (lleva a la sección Écriture de Projects). Nombre y autor o año debajo de cada portada.
 3. **Projects**: intro centrada y proyectos en **3 grupos con su h2: Research, Engineering, Professional** (campo `group` de la colección), en tarjetas de solo imagen en filas de 3 (Marco engineering), con la tira-título en hover/foco y el cursor "VIEW". Al final, la sección Écriture.
    - **Página de cada proyecto** (Juxto atlas): título grande, texto que sale de detrás de las imágenes, **videos incrustados** (`<video>` propio o YouTube en modo lite), **visor 3D** en Prothesia Foot, y al final **"Other projects"** con las mismas tarjetas y efectos.
-4. **Experience**: entradas de CV a dos columnas (Juxto), primero Experience y luego Education (Juxto education). Al final, botones "Download CV" (PDF) y "Contact", con vista previa del CV como imagen en la página (Marco resume).
+4. **Experience**: entradas de CV a dos columnas (Juxto), primero Experience y luego Education (Juxto education). Al final, botones "View CV in new tab", "Download CV" (PDF) y "Contact", con el PDF incrustado en la página desde 768px (en móvil solo los botones).
+   - **Regreso al final de cada página** (botón de línea): About, Projects, Experience, Leadership y Contact → Home; Left/Right brain → About; cada proyecto → Projects; cada organización → Leadership.
 5. **Leadership**: carrusel de fotos con descripción (Marco + 3s). Debajo, tarjetas de cada organización.
    - **Página de cada organización** (estructura de Marco SHPE, con **tu propio contenido**): navegación entre organizaciones arriba, link de regreso, título grande serif, resumen y rol, foto principal con descripción, banda de métricas y galería de fotos, cada una con su descripción.
 6. **Contact** (Juxto): ver componente Contacto.
@@ -188,7 +189,7 @@ Idiomas: **inglés principal** (`/`), español (`/es/`) y francés (`/fr/`), con
 ## 8. Imágenes
 - Fotos propias en `src/assets/`, siempre con `<Image />` de Astro (WebP/AVIF automático) y `alt` descriptivo.
 - Proporciones: tarjetas 4:3, collage libre, portadas de libros 2:3, álbumes 1:1.
-- El CV en PDF va en `public/`, con una imagen de vista previa en `src/assets/`.
+- El CV en PDF va en `public/cv/`; se muestra incrustado, sin imagen de vista previa.
 - Nunca usar imágenes de `referencias/` en el sitio.
 
 ## 9. Idiomas (i18n) — estructura desde el inicio, contenido solo en inglés

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackLink from '../../components/BackLink.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getLocaleFromUrl, t, localePath } from '../../i18n/utils';
 
@@ -180,6 +181,8 @@ const modelExists = modelPath
         }
       </ul>
     </section>
+
+    <BackLink locale={locale} path="/projects" labelKey="projects.back" />
   </article>
 </BaseLayout>
 
